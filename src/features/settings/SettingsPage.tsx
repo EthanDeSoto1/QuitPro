@@ -1,5 +1,6 @@
 import type { StorageProtection } from '../../app/useStorageProtection'
 import { Page } from '../../ui/Page'
+import { BackupSection } from './BackupSection'
 
 const protectionMessages: Record<StorageProtection, string> = {
   checking: 'Checking…',
@@ -12,7 +13,8 @@ const protectionMessages: Record<StorageProtection, string> = {
 export function SettingsPage({ storageProtection }: { storageProtection: StorageProtection }) {
   return (
     <Page title="Settings">
-      <section className="rounded-xl border border-ink/15 bg-white p-5">
+      <BackupSection />
+      <section className="mt-5 rounded-xl border border-ink/15 bg-white p-5">
         <h2 className="text-2xl">Storage protection</h2>
         <p className="mt-1">{protectionMessages[storageProtection]}</p>
       </section>

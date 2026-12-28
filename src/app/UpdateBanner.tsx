@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { Button } from '../ui/Button'
+import { isEditorPath, useIsEditorOpen } from './useIsEditorOpen'
 
 function reloadWhenNewVersionTakesOver() {
   navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload(), {
@@ -10,11 +11,17 @@ function reloadWhenNewVersionTakesOver() {
 
 export function UpdateBanner() {
   const [registration, setRegistration] = useState<ServiceWorkerRegistration>()
+  const [isReloadWaiting, setIsReloadWaiting] = useState(false)
+  const isEditorOpen = useIsEditorOpen()
   const {
     needRefresh: [isUpdateReady, setIsUpdateReady],
     updateServiceWorker,
   } = useRegisterSW({
     onRegisteredSW: (_url, newRegistration) => setRegistration(newRegistration),
+    onNeedReload: () => {
+      if (isEditorPath(window.location.pathname)) setIsReloadWaiting(true)
+      else window.location.reload()
+    },
   })
 
   useEffect(() => {
@@ -26,9 +33,13 @@ export function UpdateBanner() {
     return () => document.removeEventListener('visibilitychange', checkForUpdate)
   }, [registration])
 
-  if (!isUpdateReady) return null
+  if (!isUpdateReady || isEditorOpen) return null
 
   const installUpdate = () => {
+    if (isReloadWaiting) {
+      window.location.reload()
+      return
+    }
     reloadWhenNewVersionTakesOver()
     void updateServiceWorker()
   }

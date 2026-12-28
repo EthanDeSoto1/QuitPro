@@ -1,4 +1,5 @@
 import type { Eighths, PiecedBlock, SlotId, Unit, UnitKind } from './types'
+import { brightness } from './colors'
 import { patchesForUnit, requireFinishedBlock, rotateUnit } from './pieces'
 import { formatInches, formatSize, unfinished } from './units'
 
@@ -159,14 +160,6 @@ function pictureAtAnyRotation(unit: Unit): string {
     turned = rotateUnit(turned, 0)
   }
   return pictures.sort()[0]!
-}
-
-function brightness(color: string): number {
-  const value = Number.parseInt(color.slice(1), 16)
-  const red = (value >> 16) & 255
-  const green = (value >> 8) & 255
-  const blue = value & 255
-  return red * 299 + green * 587 + blue * 114
 }
 
 function darkerSlot(block: PiecedBlock, unit: Unit): SlotId | null {

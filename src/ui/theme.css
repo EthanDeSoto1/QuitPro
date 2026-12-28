@@ -43,6 +43,7 @@
   h3 {
     font-family: var(--font-heading);
     font-weight: 700;
+    font-variant-numeric: lining-nums;
   }
 
   :focus-visible {
