@@ -27,7 +27,7 @@ async function startBlock(page: Page, url: string) {
   await openApp(page, url)
   await page.getByRole('button', { name: 'New block' }).tap()
   await page.getByRole('button', { name: 'Start designing' }).tap()
-  await expect(canvasOf(page)).toBeVisible()
+  await expect(canvasOf(page).locator('path').first()).toBeAttached()
 }
 
 type FakePointer = { type: string; id: number; pointerType: string; x: number; y: number }
