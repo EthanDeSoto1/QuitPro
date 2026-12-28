@@ -43,7 +43,7 @@ export function EditorHeader<T extends { name: string }>(props: EditorHeaderProp
 
   return (
     <header className="flex flex-wrap items-center gap-2 border-b border-ink/15 px-3 py-2 max-sm:gap-1 max-sm:px-2 max-sm:[&_button]:px-2.5">
-      <Button className="px-0" aria-label={backLabel} onClick={() => navigate(backTo)}>
+      <Button className="px-0 max-sm:mr-auto" aria-label={backLabel} onClick={() => navigate(backTo)}>
         <BackIcon />
       </Button>
       <input
@@ -57,7 +57,7 @@ export function EditorHeader<T extends { name: string }>(props: EditorHeaderProp
         }}
         onFocus={beginGesture}
         onBlur={endGesture}
-        className="min-h-11 min-w-32 flex-1 max-sm:order-last max-sm:basis-full rounded-xl border border-transparent bg-transparent px-2 font-heading text-3xl font-bold focus:border-ink/30 focus:bg-white"
+        className="min-h-11 min-w-32 flex-1 max-sm:order-1 max-sm:basis-2/3 rounded-xl border border-transparent bg-transparent px-2 font-heading text-3xl font-bold focus:border-ink/30 focus:bg-white"
       />
       <SaveMessage saveState={saveState} onRetry={saveNow} />
       <Button className="px-0" aria-label="Undo" disabled={past.length === 0} onClick={undo}>
@@ -80,7 +80,7 @@ function SaveMessage(props: { saveState: SaveState; onRetry: () => void }) {
     )
   }
   return (
-    <span role="status" className="min-w-14 text-right text-sm max-sm:flex-1">
+    <span role="status" className="min-w-14 text-right text-sm max-sm:order-2">
       {props.saveState === 'saved' ? 'Saved' : 'Saving…'}
     </span>
   )

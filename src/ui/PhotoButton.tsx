@@ -1,5 +1,4 @@
 import { type ChangeEvent, type ReactNode, useRef, useState } from 'react'
-import { savePhoto } from '../data/database'
 import type { Photo } from '../domain/types'
 import { Button } from './Button'
 import { photoFromFile } from './photos'
@@ -9,7 +8,7 @@ type PhotoButtonProps = {
   label: string
   tone?: 'plain' | 'confirm'
   children: ReactNode
-  onPhoto: (photo: Photo) => void
+  onPhoto: (photo: Photo) => void | Promise<void>
 }
 
 export function PhotoButton({ label, tone, children, onPhoto }: PhotoButtonProps) {
@@ -23,8 +22,7 @@ export function PhotoButton({ label, tone, children, onPhoto }: PhotoButtonProps
     setIsOpening(true)
     try {
       const photo = await photoFromFile(file)
-      await savePhoto(photo)
-      onPhoto(photo)
+      await onPhoto(photo)
     } catch {
       showToast('That picture could not be opened. Try a JPEG or PNG.')
     } finally {

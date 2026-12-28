@@ -34,7 +34,7 @@ export function FabricsPanel({ quilt, library, onChange }: FabricsPanelProps) {
               className="w-full !justify-start px-2"
               onClick={() => setSwapped(use)}
             >
-              <FabricSwatch color={use.color} />
+              <FabricSwatch color={use.color} fabricId={use.fabricId} />
               <span className="min-w-0 flex-1 truncate text-left">{use.name}</span>
               <span className="text-sm font-normal">Swap</span>
             </Button>

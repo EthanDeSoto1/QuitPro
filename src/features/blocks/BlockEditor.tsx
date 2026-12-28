@@ -47,6 +47,7 @@ import { showToast } from '../../ui/toasts'
 import { PlacementOutline } from '../applique/PlacementOutline'
 import { usePlacements } from '../applique/usePlacements'
 import { pickableFabrics } from '../fabric/FabricField'
+import { FabricSwatch } from '../fabric/FabricSwatch'
 import { BlockOptionsDialog } from './BlockOptionsDialog'
 import { BlockAppliquePanel } from './BlockAppliquePanel'
 import { BlockApplique, BlockPatches } from './BlockPicture'
@@ -299,10 +300,7 @@ export function BlockEditor({ original }: { original: Block }) {
                     className="px-2"
                     onClick={() => chooseSlot(slot.id)}
                   >
-                    <span
-                      className="size-7 rounded border border-ink/30"
-                      style={{ backgroundColor: slot.color }}
-                    />
+                    <FabricSwatch color={slot.color} fabricId={slot.defaultFabricId} />
                     {slot.label || slot.id}
                   </Button>
                 ))}

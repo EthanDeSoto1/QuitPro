@@ -4,6 +4,7 @@ import { Button } from '../../ui/Button'
 import { ColorPicker } from '../../ui/ColorPicker'
 import { Dialog } from '../../ui/Dialog'
 import { TextField } from '../../ui/TextField'
+import { FabricSwatch } from '../fabric/FabricSwatch'
 
 type SlotDialogProps = {
   slot: BlockSlot
@@ -37,10 +38,7 @@ export function SlotDialog({ slot, fabrics, onSave, onRemove, onClose }: SlotDia
                   setDraft({ ...draft, defaultFabricId: fabric.id, color: fabric.color })
                 }
               >
-                <span
-                  className="size-6 rounded border border-ink/30"
-                  style={{ backgroundColor: fabric.color }}
-                />
+                <FabricSwatch color={fabric.color} fabricId={fabric.id} />
                 {fabric.name}
               </Button>
             ))}

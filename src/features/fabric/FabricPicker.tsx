@@ -49,7 +49,7 @@ export function FabricPicker({ title, fabrics, chosenId, onPick, onClose }: Fabr
                 isSelected={fabric.id === chosenId}
                 onClick={() => onPick(fabric.id)}
               >
-                <FabricSwatch color={fabric.color} />
+                <FabricSwatch color={fabric.color} fabricId={fabric.id} />
                 {fabric.name}
               </Button>
             ))}

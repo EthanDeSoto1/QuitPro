@@ -26,7 +26,7 @@ import {
 } from './schemas'
 
 const BACKUP_FILE = 'quiltpro.json'
-const FORMAT_VERSION = 3
+const FORMAT_VERSION = 4
 const REMINDER_DAYS = 14
 const DAY = 24 * 60 * 60 * 1000
 
@@ -50,7 +50,7 @@ const headerSchema = z.object({ app: z.literal('QuiltPro'), formatVersion: z.num
 
 const backupSchema = z.strictObject({
   app: z.literal('QuiltPro'),
-  formatVersion: z.literal([1, 2, FORMAT_VERSION]),
+  formatVersion: z.literal([1, 2, 3, FORMAT_VERSION]),
   createdAt: z.iso.datetime(),
   blocks: z.array(blockSchema),
   fabrics: z.array(fabricSchema),

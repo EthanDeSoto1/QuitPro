@@ -1,14 +1,21 @@
+import { Fragment, useId } from 'react'
 import { piecePath } from '../../domain/applique'
 import type { Transform } from '../../domain/paths'
 import type { AppliquePiece, SlotId } from '../../domain/types'
+import { type FabricPrint, PrintPattern, spotFor } from '../fabric/prints'
 
 type AppliqueShapesProps = {
   pieces: AppliquePiece[]
   colors: ReadonlyMap<SlotId, string>
   transform?: Transform
+  prints?: ReadonlyMap<SlotId, FabricPrint>
+  scale?: number
+  isFlipped?: boolean
 }
 
-export function AppliqueShapes({ pieces, colors, transform }: AppliqueShapesProps) {
+export function AppliqueShapes(props: AppliqueShapesProps) {
+  const { pieces, colors, transform, prints, scale = 1, isFlipped } = props
+  const patternId = useId()
   const matrix =
     transform &&
     `matrix(${transform.a} ${transform.b} ${transform.c} ${transform.d} ${transform.e} ${transform.f})`
@@ -21,14 +28,28 @@ export function AppliqueShapes({ pieces, colors, transform }: AppliqueShapesProp
       strokeLinejoin="round"
       fillRule="evenodd"
     >
-      {pieces.map((piece) => (
-        <path
-          key={piece.id}
-          d={piecePath(piece)}
-          fill={colors.get(piece.slotId)}
-          vectorEffect="non-scaling-stroke"
-        />
-      ))}
+      {pieces.map((piece, index) => {
+        const print = prints?.get(piece.slotId)
+        const id = `${patternId}-${index}`
+        return (
+          <Fragment key={piece.id}>
+            {print && (
+              <PrintPattern
+                id={id}
+                print={print}
+                unitsPerInch={1 / scale}
+                spot={spotFor(piece.id)}
+                isFlipped={isFlipped}
+              />
+            )}
+            <path
+              d={piecePath(piece)}
+              fill={print ? `url(#${id})` : colors.get(piece.slotId)}
+              vectorEffect="non-scaling-stroke"
+            />
+          </Fragment>
+        )
+      })}
     </g>
   )
 }

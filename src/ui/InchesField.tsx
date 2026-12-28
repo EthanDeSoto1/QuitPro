@@ -4,13 +4,14 @@ import { TextField } from './TextField'
 
 type InchesFieldProps = {
   label: string
-  value: number
+  value: number | null
+  placeholder?: string
   min: number
   max: number
   onChange: (value: number) => void
 }
 
-export function InchesField({ label, value, min, max, onChange }: InchesFieldProps) {
+export function InchesField({ label, value, placeholder, min, max, onChange }: InchesFieldProps) {
   const [typed, setTyped] = useState<string | null>(null)
 
   const finish = () => {
@@ -18,14 +19,15 @@ export function InchesField({ label, value, min, max, onChange }: InchesFieldPro
     setTyped(null)
     if (size === null) return
     const allowed = Math.min(max, Math.max(min, size))
-    if (Math.abs(allowed - value) > 0.001) onChange(allowed)
+    if (value === null || Math.abs(allowed - value) > 0.001) onChange(allowed)
   }
 
   return (
     <TextField
       label={label}
       inputMode="decimal"
-      value={typed ?? formatDecimalInches(value)}
+      placeholder={placeholder}
+      value={typed ?? (value === null ? '' : formatDecimalInches(value))}
       onFocus={(event) => event.target.select()}
       onChange={(event) => setTyped(event.target.value)}
       onBlur={finish}

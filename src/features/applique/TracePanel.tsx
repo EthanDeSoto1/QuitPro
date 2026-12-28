@@ -1,3 +1,4 @@
+import { savePhoto } from '../../data/database'
 import type { AppliqueDesign, TracedPhoto } from '../../domain/types'
 import { Button } from '../../ui/Button'
 import { InchesField } from '../../ui/InchesField'
@@ -66,7 +67,8 @@ export function TracePanel({ design, isMoving, onMovingChange, change }: TracePa
       )}
       <PhotoButton
         label="Photo to trace"
-        onPhoto={(photo) =>
+        onPhoto={async (photo) => {
+          await savePhoto(photo)
           change((current) => {
             const width = Math.min(
               current.width,
@@ -84,7 +86,7 @@ export function TracePanel({ design, isMoving, onMovingChange, change }: TracePa
               },
             }
           })
-        }
+        }}
       >
         {trace ? 'Choose another photo' : 'Choose a photo'}
       </PhotoButton>

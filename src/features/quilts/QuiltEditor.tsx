@@ -1,7 +1,7 @@
 import { type ReactNode, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useStore } from 'zustand'
-import { type Library, saveQuilt } from '../../data/database'
+import { type Library, readSettings, saveQuilt } from '../../data/database'
 import { createDocumentEditor } from '../../data/documentEditor'
 import { copyQuilt } from '../../data/records'
 import {
@@ -19,7 +19,8 @@ import {
   rotateCell,
 } from '../../domain/quiltEditing'
 import { placeAt, type QuiltPlace } from '../../domain/quiltLayout'
-import type { Block, FabricId, Quilt, SlotId } from '../../domain/types'
+import { planQuilt, type StashChange, stashChanges } from '../../domain/quiltYardage'
+import type { Block, FabricId, Quilt, QuiltStatus, SlotId } from '../../domain/types'
 import { Button } from '../../ui/Button'
 import { CanvasControls } from '../../ui/canvas/CanvasControls'
 import { useCanvasView } from '../../ui/canvas/useCanvasGestures'
@@ -46,11 +47,14 @@ import type { QuiltLook } from './quiltPainter'
 import { RecolorDialog } from './RecolorDialog'
 import { blockSizeOf, canResize, findOrMakeResizedBlock } from './resizeBlocks'
 import { SizeDialog } from './SizeDialog'
+import { StashDialog } from './StashDialog'
+import { takeFromStash } from './stash'
 
 type Tool = 'place' | 'fillRow' | 'rotate' | 'recolor' | 'clear'
 type Panel = 'blocks' | 'layout' | 'fabrics' | 'applique'
 type OpenDialog =
   | { kind: 'options' | 'fill' | 'fixSizes' }
+  | { kind: 'stash'; changes: StashChange[] }
   | { kind: 'recolor'; place: QuiltPlace }
   | { kind: 'resizeBrush'; block: Block; use: (brush: QuiltBrush) => void }
   | { kind: 'needFabric'; use: (fabricId: FabricId) => void }
@@ -230,6 +234,20 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
     }
   }
 
+  const openYardage = async () => {
+    await saveNow()
+    await navigate(`/quilts/${quilt.id}/yardage`)
+  }
+
+  const changeStatus = async (status: QuiltStatus) => {
+    const isStartingToCut = status === 'cutting' && quilt.status === 'planning'
+    change((current) => ({ ...current, status }))
+    if (!isStartingToCut) return
+    const { needs } = planQuilt(quilt, library, await readSettings())
+    const changes = stashChanges(needs)
+    if (changes.length > 0) setDialog({ kind: 'stash', changes })
+  }
+
   const deleteQuilt = async () => {
     await saveNow()
     await deleteQuiltWithUndo(quilt)
@@ -246,6 +264,9 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
         namePlaceholder="Unnamed quilt"
       >
         <Button onClick={() => setDialog({ kind: 'options' })}>Options</Button>
+        <Button tone="confirm" className="!text-lg" onClick={() => void openYardage()}>
+          Yardage
+        </Button>
       </EditorHeader>
 
       <div className="flex min-h-0 flex-1 flex-col landscape:flex-row">
@@ -384,7 +405,7 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
             label="Where is this quilt now?"
             value={quilt.status}
             options={statusOptions}
-            onChange={(status) => change((current) => ({ ...current, status }))}
+            onChange={(status) => void changeStatus(status)}
           />
           <div className="mt-8 flex flex-wrap justify-between gap-3">
             <Button onClick={() => void openCopy()}>Make a copy</Button>
@@ -393,6 +414,17 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
             </Button>
           </div>
         </Dialog>
+      )}
+      {dialog?.kind === 'stash' && (
+        <StashDialog
+          changes={dialog.changes}
+          fabrics={library.fabrics}
+          onTake={() => {
+            void takeFromStash(dialog.changes)
+            setDialog(null)
+          }}
+          onClose={() => setDialog(null)}
+        />
       )}
       {dialog?.kind === 'fill' && brush && (
         <FillDialog

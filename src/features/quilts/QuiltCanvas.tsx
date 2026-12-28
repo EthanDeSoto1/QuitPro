@@ -9,6 +9,7 @@ import {
   useCanvasGestures,
 } from '../../ui/canvas/useCanvasGestures'
 import type { ScreenPoint } from '../../ui/canvas/viewport'
+import { usePrints } from '../fabric/prints'
 import { paintOutline, paintQuilt, type QuiltLook, type Stamps } from './quiltPainter'
 
 type QuiltCanvasProps = CanvasGestures & {
@@ -23,6 +24,7 @@ type QuiltCanvasProps = CanvasGestures & {
 
 export function QuiltCanvas(props: QuiltCanvasProps) {
   const { canvasView, quilt, library, look, outline, label, onDropBlock } = props
+  const prints = usePrints()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const stamps = useRef<Stamps>(new Map())
   const { view, screen, designPoint, handlers } = useCanvasGestures(
@@ -44,9 +46,9 @@ export function QuiltCanvas(props: QuiltCanvasProps) {
     if (canvas.width !== pixels.width) canvas.width = pixels.width
     if (canvas.height !== pixels.height) canvas.height = pixels.height
     const pixelView = { ...view, scale: view.scale * density }
-    paintQuilt(context, { quilt, library, look }, pixelView, pixels, stamps.current)
+    paintQuilt(context, { quilt, library, prints, look }, pixelView, pixels, stamps.current)
     if (outline) paintOutline(context, outline, pixelView, density)
-  }, [view, screen, quilt, library, look, outline])
+  }, [view, screen, quilt, library, prints, look, outline])
 
   const handleDrop = (event: DragEvent) => {
     event.preventDefault()

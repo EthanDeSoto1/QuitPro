@@ -134,6 +134,7 @@ export type Fabric = RecordBase & {
   color: string
   photoId: string | null
   pixelsPerInch: number | null
+  mirrorTiles: boolean
   yardsOwned: number
   directional: boolean
 }
