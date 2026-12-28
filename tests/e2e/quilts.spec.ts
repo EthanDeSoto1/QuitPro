@@ -95,9 +95,9 @@ test('plans a quilt by touch and finds it again offline', async ({ page, app, co
   await page.getByRole('textbox', { name: 'Quilt name' }).fill('For the baby')
   await expect(page.getByText('Saved', { exact: true })).toBeVisible()
 
+  const reopened = await context.newPage()
   await page.close()
   await app.server.stop()
-  const reopened = await context.newPage()
   await reopened.goto(`${app.url}/quilts`)
   const card = reopened.getByRole('link', { name: /For the baby/ })
   await expect(card).toContainText('48" × 62"')
