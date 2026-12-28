@@ -8,6 +8,7 @@ for (let run = 0; run < 160; run++) {
     await page.getByRole('button', { name: 'New quilt', exact: true }).tap()
     await page.getByRole('button', { name: /^Baby/ }).tap()
     await page.getByRole('button', { name: 'Start planning', exact: true }).tap()
+    await expect(page.getByRole('textbox', { name: 'Quilt name' })).toBeVisible()
     await page.evaluate(() => {
       const log: string[] = []
       ;(window as any).log = log
