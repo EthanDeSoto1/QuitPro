@@ -5,9 +5,14 @@ export function yardsText(eighthYards: number): string {
   return `${formatEighths(eighthYards)} yd`
 }
 
-export function neededText(needed: Yardage): string {
+function neededText(needed: Yardage): string {
   if (needed.status === 'ready') return yardsText(needed.eighthYards)
   return needed.status === 'needsWideFabric' ? 'Needs wide fabric' : 'Not supported yet'
+}
+
+export function yardageLine({ use, needed, owned, toBuy }: FabricNeed) {
+  const buyText = toBuy === 0 ? 'Nothing' : toBuy === null ? '?' : yardsText(toBuy)
+  return { use, needed: neededText(needed), owned: yardsText(owned), toBuy: buyText }
 }
 
 export function problemText({ needed, use }: FabricNeed): string | null {

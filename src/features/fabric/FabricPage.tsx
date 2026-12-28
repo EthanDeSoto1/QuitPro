@@ -97,7 +97,7 @@ export function FabricPage() {
                 {formatEighths(Math.round(fabric.yardsOwned * 8))} yd owned
               </span>
               {fabric.photoId && !fabric.pixelsPerInch && (
-                <span className="mt-1 inline-block rounded-full bg-rose px-2.5 py-0.5 text-sm font-semibold text-white">
+                <span className="mt-1 inline-block rounded-full bg-rose-deep px-2.5 py-0.5 text-sm font-semibold text-white">
                   Size not set
                 </span>
               )}

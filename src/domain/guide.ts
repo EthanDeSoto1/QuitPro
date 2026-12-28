@@ -48,7 +48,7 @@ export type GuideResult =
   | { status: 'directionalTriangles'; slotIds: SlotId[] }
   | Extract<AssemblyPlan, { status: 'partialSeam' }>
 
-const cutNotes: Record<CutUse, string | null> = {
+export const cutNotes: Record<CutUse, string | null> = {
   wholePiece: null,
   halfSquareTrianglePairs: 'Keep whole for half-square triangles',
   cutOnceDiagonally: 'Then cut corner to corner once',

@@ -7,8 +7,8 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const tones = {
   plain: 'border-ink/30 bg-white text-base font-semibold text-ink',
-  confirm: 'border-sage bg-sage text-xl font-bold text-white',
-  danger: 'border-rose bg-white text-base font-semibold text-[#8f3f3b]',
+  confirm: 'border-sage-deep bg-sage-deep text-xl font-bold text-white',
+  danger: 'border-rose bg-white text-base font-semibold text-rose-deep',
 }
 
 const selectedLook = 'border-rose bg-[#f6e3e0] text-base font-semibold text-ink ring-2 ring-rose'

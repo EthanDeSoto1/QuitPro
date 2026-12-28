@@ -30,7 +30,7 @@ export function BackupReminder() {
       <Button onClick={() => setIsHidden(true)}>Not now</Button>
       <Link
         to="/settings"
-        className="inline-flex min-h-11 items-center rounded-xl border border-sage bg-sage px-4 text-xl font-bold text-white"
+        className="inline-flex min-h-11 items-center rounded-xl border border-sage-deep bg-sage-deep px-4 text-xl font-bold text-white"
       >
         Back up
       </Link>
