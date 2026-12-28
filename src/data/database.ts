@@ -26,6 +26,13 @@ database.version(2).stores({ quilts: 'id, updatedAt' })
 
 database.version(3).stores({ designs: 'id, updatedAt', photos: 'id, updatedAt' })
 
+database
+  .version(4)
+  .stores({})
+  .upgrade((transaction) =>
+    transaction.table<Fabric>('fabrics').toCollection().modify({ mirrorTiles: false }),
+  )
+
 function newestFirst<T extends { updatedAt: string }>(records: T[]): T[] {
   return records.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
 }
@@ -59,6 +66,27 @@ export async function listFabrics(): Promise<Fabric[]> {
 
 export async function saveFabric(fabric: Fabric): Promise<void> {
   await database.fabrics.put({ ...fabric, updatedAt: now() })
+}
+
+export async function listAllFabrics(): Promise<Fabric[]> {
+  return database.fabrics.toArray()
+}
+
+export async function savePhotoFabric(fabric: Fabric, photo: Photo | null): Promise<void> {
+  await database.transaction('rw', database.fabrics, database.photos, async () => {
+    if (photo) await savePhoto(photo)
+    await saveFabric(fabric)
+  })
+}
+
+export async function changeYardsOwned(
+  changes: { fabricId: string; yardsOwned: number }[],
+): Promise<void> {
+  await database.transaction('rw', database.fabrics, async () => {
+    for (const { fabricId, yardsOwned } of changes) {
+      await database.fabrics.update(fabricId, { yardsOwned, updatedAt: now() })
+    }
+  })
 }
 
 export async function setFabricDeleted(id: string, isDeleted: boolean): Promise<void> {

@@ -25,7 +25,7 @@ export function FabricField(props: FabricFieldProps) {
         className="mt-1 w-full !justify-start px-2"
         onClick={() => setIsPicking(true)}
       >
-        <FabricSwatch color={fabric?.color ?? ownColor} />
+        <FabricSwatch color={fabric?.color ?? ownColor} fabricId={fabricId} />
         <span className="truncate">{fabric?.name ?? 'Choose'}</span>
       </Button>
       {isPicking && (

@@ -27,7 +27,14 @@ export function RecolorDialog({ cell, block, library, onApply, onClose }: Recolo
     slot,
     use: slotUse({ slotFabrics }, block, slot.id, library.fabrics),
   }))
-  const colored = { ...block, slots: uses.map(({ slot, use }) => ({ ...slot, color: use.color })) }
+  const colored = {
+    ...block,
+    slots: uses.map(({ slot, use }) => ({
+      ...slot,
+      color: use.color,
+      defaultFabricId: use.fabricId,
+    })),
+  }
   const usedSlots = slotsInUse(block)
 
   return (
@@ -49,7 +56,7 @@ export function RecolorDialog({ cell, block, library, onApply, onClose }: Recolo
                 className="!justify-start px-2"
                 onClick={() => setEditedSlot(slot.id)}
               >
-                <FabricSwatch color={use.color} />
+                <FabricSwatch color={use.color} fabricId={use.fabricId} />
                 <span>
                   {slot.label || slot.id}
                   {use.fabricId && <span className="font-normal">: {use.name}</span>}

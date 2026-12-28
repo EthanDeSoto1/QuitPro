@@ -6,6 +6,7 @@ import { formatInches } from '../../domain/units'
 import { BlockPicture } from '../blocks/BlockPicture'
 import { withFabricColors } from '../blocks/blockSlots'
 import { FabricPicker } from '../fabric/FabricPicker'
+import { FabricSwatch } from '../fabric/FabricSwatch'
 import { blockSizeOf } from './resizeBlocks'
 
 type BrushPickerProps = {
@@ -62,9 +63,10 @@ export const BrushPicker = memo(function BrushPicker(props: BrushPickerProps) {
         className={lookOf(chosen?.kind === 'plain')}
         onClick={() => setIsPickingFabric(true)}
       >
-        <span
-          className="block aspect-square w-full border border-ink/30"
-          style={{ backgroundColor: chosenFabric?.color ?? '#FFFFFF' }}
+        <FabricSwatch
+          color={chosenFabric?.color}
+          fabricId={chosenFabric?.id}
+          className="aspect-square w-full"
         />
         <span className="mt-1 line-clamp-2 break-words">
           {chosenFabric ? `Plain ${chosenFabric.name}` : 'Plain fabric'}

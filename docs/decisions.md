@@ -65,8 +65,19 @@ Baby and King do not change. Ethan has not confirmed this yet. To go back to the
 - **Photos** are stored as plain bytes, not a `Blob` as in the plan, because Safari cannot always keep a `Blob`. They are made smaller first, up to 1600 pixels.
 - **Repeated pieces.** Two pieces with the same shape and fabric share one template with a higher quantity. The placement guide tells them apart as 1a and 1b.
 - **Placed designs.** A design added to a block uses the block fabric of the same color, or adds a new one. A design added to a quilt keeps its own colors until fabrics are chosen.
-- **Cutting lists** leave appliqué pieces out and say so. Yardage for them comes with the yardage screen.
-- **Backup files** are now version 3, with designs and photos. Older files still restore.
+- **Cutting lists** leave appliqué pieces out and say so. The yardage screen counts them.
+- **Backup files** became version 3, with designs and photos. Older files still restore.
+
+## Fabric photos and yardage
+
+- **Photos without a size** are shown as if they were 8" wide, with a "Size not set" badge.
+- **Prints stay upright inside a block** and turn with the block in the quilt, because that is what happens to a sewn block. Diagrams in the instructions use the photo's average color, so the seams stay easy to see.
+- **One fabric in several places.** Pieces, borders and binding are added up and rounded once. Backing is rounded to a quarter yard on its own first, then added.
+- **Appliqué pieces** are counted by their box in the design plus ½" on every side, at the size they are placed.
+- **One-way prints in triangles.** That fabric shows "Not supported yet". The other fabrics in the quilt still get an amount.
+- **Not guessed.** Empty places and blocks with empty cells are left out, and the screen says so.
+- **Taking fabric off the stash** is offered when a quilt goes from planning to cutting. The app does not remember that it was done, so the yardage screen warns once a quilt is past planning.
+- **Backup files** are now version 4, with mirrored repeats. Older files still restore.
 
 ## Setup
 

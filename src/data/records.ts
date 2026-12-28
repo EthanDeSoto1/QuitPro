@@ -107,5 +107,5 @@ export function newPhoto(details: Pick<Photo, 'bytes' | 'width' | 'height'>): Ph
 export function newSolidFabric(
   details: Pick<Fabric, 'name' | 'color' | 'yardsOwned' | 'directional'>,
 ): Fabric {
-  return { ...newRecord(), ...details, photoId: null, pixelsPerInch: null }
+  return { ...newRecord(), ...details, photoId: null, pixelsPerInch: null, mirrorTiles: false }
 }

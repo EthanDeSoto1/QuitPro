@@ -79,6 +79,7 @@ export const fabricSchema: z.ZodType<Fabric> = z.strictObject({
   color,
   photoId: id.nullable(),
   pixelsPerInch: z.number().positive().nullable(),
+  mirrorTiles: z.boolean().default(false),
   yardsOwned: z.number().nonnegative().multipleOf(0.125),
   directional: z.boolean(),
 })

@@ -1,22 +1,40 @@
+import { Fragment, useId } from 'react'
 import { appliqueColors, type Designs, placementTransform } from '../../domain/applique'
 import { inOrder, scaleBy } from '../../domain/paths'
 import { patchesForBlock } from '../../domain/pieces'
 import type { Block, PiecedBlock } from '../../domain/types'
 import { EIGHTHS_PER_INCH } from '../../domain/units'
 import { AppliqueShapes } from '../applique/AppliqueShapes'
+import { PrintPattern, spotFor, usePrints } from '../fabric/prints'
 
 export function BlockPatches({ block }: { block: PiecedBlock }) {
-  const colors = new Map(block.slots.map((slot) => [slot.id, slot.color]))
+  const slots = new Map(block.slots.map((slot) => [slot.id, slot]))
+  const prints = usePrints()
+  const patternId = useId()
   return (
     <g stroke="#493A31" strokeOpacity="0.45" strokeWidth="1" strokeLinejoin="round">
-      {patchesForBlock(block).map((patch, index) => (
-        <polygon
-          key={`${patch.unitId}-${index}`}
-          points={patch.points.map(({ x, y }) => `${x},${y}`).join(' ')}
-          fill={colors.get(patch.slotId)}
-          vectorEffect="non-scaling-stroke"
-        />
-      ))}
+      {patchesForBlock(block).map((patch, index) => {
+        const slot = slots.get(patch.slotId)
+        const print = prints.get(slot?.defaultFabricId ?? '')
+        const key = `${patch.unitId}-${index}`
+        return (
+          <Fragment key={key}>
+            {print && (
+              <PrintPattern
+                id={`${patternId}-${index}`}
+                print={print}
+                unitsPerInch={EIGHTHS_PER_INCH}
+                spot={spotFor(key)}
+              />
+            )}
+            <polygon
+              points={patch.points.map(({ x, y }) => `${x},${y}`).join(' ')}
+              fill={print ? `url(#${patternId}-${index})` : slot?.color}
+              vectorEffect="non-scaling-stroke"
+            />
+          </Fragment>
+        )
+      })}
     </g>
   )
 }
@@ -24,15 +42,26 @@ export function BlockPatches({ block }: { block: PiecedBlock }) {
 type BlockAppliqueProps = { block: PiecedBlock & Pick<Block, 'applique'>; designs: Designs }
 
 export function BlockApplique({ block, designs }: BlockAppliqueProps) {
-  const colors = new Map(block.slots.map((slot) => [slot.id, slot.color]))
+  const slots = new Map(block.slots.map((slot) => [slot.id, slot]))
+  const prints = usePrints()
   return block.applique.map((placement) => {
     const design = designs.get(placement.designId)
     if (!design) return null
+    const slotPrints = new Map(
+      design.slots.flatMap(({ id }) => {
+        const slot = slots.get(placement.slotFabrics[id] ?? '')
+        const print = prints.get(slot?.defaultFabricId ?? '')
+        return print ? [[id, print] as const] : []
+      }),
+    )
     return (
       <AppliqueShapes
         key={placement.id}
         pieces={design.pieces}
-        colors={appliqueColors(design, placement.slotFabrics, (slotId) => colors.get(slotId))}
+        colors={appliqueColors(design, placement.slotFabrics, (slotId) => slots.get(slotId)?.color)}
+        prints={slotPrints}
+        scale={placement.scale}
+        isFlipped={placement.flipped}
         transform={inOrder(placementTransform(placement, design), scaleBy(EIGHTHS_PER_INCH))}
       />
     )
