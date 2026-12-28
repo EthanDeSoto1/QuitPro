@@ -9,8 +9,15 @@ import {
   readBackup,
   recordsToMerge,
 } from '../../src/data/backup'
-import { copyBlock, defaultSettings, newBlock, newSolidFabric } from '../../src/data/records'
-import type { Block, PiecedBlock } from '../../src/domain/types'
+import {
+  copyBlock,
+  defaultSettings,
+  newBlock,
+  newQuilt,
+  newSolidFabric,
+} from '../../src/data/records'
+import { placeInCell } from '../../src/domain/quiltEditing'
+import type { Block, PiecedBlock, Quilt } from '../../src/domain/types'
 import starterBlocks from '../../src/features/blocks/starterBlocks.json'
 import { randomBlock } from '../domain/randomBlock'
 import { sawtoothStar } from '../golden/sawtoothStar'
@@ -23,9 +30,20 @@ const fabric = newSolidFabric({
   directional: false,
 })
 
+const quilt: Quilt = {
+  ...placeInCell(
+    newQuilt('Baby quilt', { rows: 4, cols: 3, blockSize: 96 }),
+    { row: 0, col: 0 },
+    { kind: 'plain', fabricId: fabric.id },
+  ),
+  sashing: { width: 16, fabricId: fabric.id, cornerstoneFabricId: fabric.id },
+  borders: [{ width: 32, fabricId: fabric.id }],
+}
+
 const dataWith = (blocks: Block[]): AppData => ({
   blocks,
   fabrics: [fabric],
+  quilts: [quilt],
   settings: defaultSettings,
 })
 
@@ -65,6 +83,22 @@ describe('backup file', () => {
         reason: 'damaged',
       })
     }
+  })
+
+  test('a quilt with a missing place is rejected', () => {
+    const broken = { ...quilt, cells: quilt.cells.slice(1) }
+    const data = { ...dataWith([]), quilts: [broken] }
+    expect(readBackup(packBackup(data, createdAt))).toEqual({ status: 'failed', reason: 'damaged' })
+  })
+
+  test('a backup from before quilts existed still opens', () => {
+    const { quilts: _, ...older } = dataWith([newBlock('Star', sawtoothStar)])
+    const content = { app: 'QuiltPro', formatVersion: 1, createdAt, ...older }
+    const file = zipSync({ 'quiltpro.json': strToU8(JSON.stringify(content)) })
+    expect(readBackup(file)).toEqual({
+      status: 'ready',
+      backup: { ...older, quilts: [], createdAt },
+    })
   })
 
   test('other files and newer backups are named as such', () => {

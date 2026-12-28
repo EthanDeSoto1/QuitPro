@@ -1,4 +1,5 @@
-import type { Block, Fabric, PiecedBlock, RecordBase, Settings } from '../domain/types'
+import { emptyCells } from '../domain/quiltEditing'
+import type { Block, Fabric, PiecedBlock, Quilt, RecordBase, Settings } from '../domain/types'
 import {
   DEFAULT_BINDING_STRIP,
   DEFAULT_EXTRA_PERCENT,
@@ -43,6 +44,28 @@ export function newBlock(name: string, design: PiecedBlock): Block {
 
 export function copyBlock(block: Block): Block {
   return { ...structuredClone(block), ...newRecord(), name: `${block.name} copy` }
+}
+
+export function newQuilt(
+  name: string,
+  layout: Pick<Quilt, 'rows' | 'cols' | 'blockSize'>,
+): Quilt {
+  return {
+    ...newRecord(),
+    name,
+    status: 'planning',
+    ...layout,
+    sashing: null,
+    borders: [],
+    bindingFabricId: null,
+    backingFabricId: null,
+    cells: emptyCells(layout.rows, layout.cols),
+    applique: [],
+  }
+}
+
+export function copyQuilt(quilt: Quilt): Quilt {
+  return { ...structuredClone(quilt), ...newRecord(), name: `${quilt.name} copy` }
 }
 
 export function newSolidFabric(

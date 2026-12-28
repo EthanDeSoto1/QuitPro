@@ -1,4 +1,4 @@
-import type { Eighths, PiecedBlock, SlotId, Unit, UnitKind } from './types'
+import type { Block, Eighths, PiecedBlock, SlotId, Unit, UnitKind } from './types'
 import {
   type Cell,
   flipUnitSideways,
@@ -24,7 +24,6 @@ const mainPatches: Record<UnitKind, number[]> = {
   threeTriangle: [1],
   flyingGeese: [2],
 }
-
 
 function areasOverlap(a: Area, b: Area): boolean {
   return (
@@ -298,6 +297,20 @@ export function changeGrid<T extends PiecedBlock>(block: T, gridSize: number): T
     gridSize,
     units: block.units.filter((unit) => isInsideGrid(unit, gridSize)),
   }
+}
+
+export function resizeBlock<T extends PiecedBlock & Pick<Block, 'applique'>>(
+  block: T,
+  cell: Eighths,
+): T {
+  const factor = cell / block.cell
+  const applique = block.applique.map((placement) => ({
+    ...placement,
+    x: placement.x * factor,
+    y: placement.y * factor,
+    scale: placement.scale * factor,
+  }))
+  return { ...block, cell, applique }
 }
 
 export function countEmptyCells(block: PiecedBlock): number {

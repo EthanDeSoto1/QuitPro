@@ -90,6 +90,11 @@ function RestoreDialog(props: RestoreDialogProps) {
       here: countVisible(current.blocks),
     },
     {
+      name: 'Quilts',
+      counts: countRestore(current.quilts, backup.quilts),
+      here: countVisible(current.quilts),
+    },
+    {
       name: 'Fabrics',
       counts: countRestore(current.fabrics, backup.fabrics),
       here: countVisible(current.fabrics),
@@ -124,7 +129,7 @@ function RestoreDialog(props: RestoreDialogProps) {
         <section className="mt-6 rounded-xl border border-rose bg-white p-4">
           <p className="text-lg">
             This removes everything on this device now:{' '}
-            {rows.map(({ name, here }) => `${here} ${name.toLowerCase()}`).join(' and ')}. It cannot
+            {rows.map(({ name, here }) => `${here} ${name.toLowerCase()}`).join(', ')}. It cannot
             be undone.
           </p>
           <div className="mt-3 flex flex-wrap gap-3">

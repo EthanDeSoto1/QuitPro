@@ -5,6 +5,7 @@ import { BlocksPage } from '../features/blocks/BlocksPage'
 import { FabricPage } from '../features/fabric/FabricPage'
 import { BlockGuidePage } from '../features/guide/BlockGuidePage'
 import { SewingPage } from '../features/guide/SewingPage'
+import { QuiltEditorPage } from '../features/quilts/QuiltEditorPage'
 import { QuiltsPage } from '../features/quilts/QuiltsPage'
 import { SettingsPage } from '../features/settings/SettingsPage'
 import { ToastArea } from '../ui/toasts'
@@ -32,6 +33,7 @@ export function App() {
             <Route path="/blocks/:blockId/sew" element={<SewingPage />} />
             <Route path="/applique" element={<AppliquePage />} />
             <Route path="/quilts" element={<QuiltsPage />} />
+            <Route path="/quilts/:quiltId" element={<QuiltEditorPage />} />
             <Route path="/fabric" element={<FabricPage />} />
             <Route
               path="/settings"

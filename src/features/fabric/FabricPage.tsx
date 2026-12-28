@@ -1,9 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
-import { listFabrics, saveFabric, setFabricDeleted } from '../../data/database'
-import type { Fabric } from '../../domain/types'
+import { listFabrics, listQuiltsWithFabric, saveFabric, setFabricDeleted } from '../../data/database'
+import type { Fabric, Quilt } from '../../domain/types'
 import { formatEighths } from '../../domain/units'
 import { Button } from '../../ui/Button'
+import { DeleteUsedDialog } from '../quilts/DeleteUsedDialog'
 import { Page } from '../../ui/Page'
 import { showToast } from '../../ui/toasts'
 import { FabricDialog } from './FabricDialog'
@@ -11,6 +12,7 @@ import { FabricDialog } from './FabricDialog'
 export function FabricPage() {
   const fabrics = useLiveQuery(listFabrics)
   const [opened, setOpened] = useState<Fabric | 'new' | null>(null)
+  const [inUse, setInUse] = useState<{ fabric: Fabric; quilts: Quilt[] } | null>(null)
 
   const save = async (fabric: Fabric) => {
     try {
@@ -21,9 +23,16 @@ export function FabricPage() {
     }
   }
 
+  const askToRemove = async (fabric: Fabric) => {
+    const quilts = await listQuiltsWithFabric(fabric.id)
+    setOpened(null)
+    if (quilts.length > 0) setInUse({ fabric, quilts })
+    else await remove(fabric)
+  }
+
   const remove = async (fabric: Fabric) => {
     await setFabricDeleted(fabric.id, true)
-    setOpened(null)
+    setInUse(null)
     showToast(`${fabric.name} deleted`, {
       label: 'Undo',
       run: () => void setFabricDeleted(fabric.id, false),
@@ -38,8 +47,8 @@ export function FabricPage() {
 
       {fabrics?.length === 0 && (
         <p className="mt-8">
-          No fabrics yet. Add the solid colors you own, then use them in your blocks. Photos of
-          printed fabric come later.
+          No fabrics yet. Add the solid colors you own, then use them in your blocks and
+          quilts. Photos of printed fabric come later.
         </p>
       )}
 
@@ -66,8 +75,16 @@ export function FabricPage() {
         <FabricDialog
           fabric={opened === 'new' ? null : opened}
           onSave={(fabric) => void save(fabric)}
-          onDelete={(fabric) => void remove(fabric)}
+          onDelete={(fabric) => void askToRemove(fabric)}
           onClose={() => setOpened(null)}
+        />
+      )}
+      {inUse && (
+        <DeleteUsedDialog
+          name={inUse.fabric.name}
+          quilts={inUse.quilts}
+          onDelete={() => void remove(inUse.fabric)}
+          onClose={() => setInUse(null)}
         />
       )}
     </Page>

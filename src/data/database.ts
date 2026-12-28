@@ -1,10 +1,12 @@
 import Dexie, { type EntityTable, type Table } from 'dexie'
-import type { Block, Fabric, Settings } from '../domain/types'
+import { quiltUsesBlock, quiltUsesFabric } from '../domain/quiltEditing'
+import type { Block, Fabric, Quilt, Settings } from '../domain/types'
 import { defaultSettings, now } from './records'
 
 type Database = Dexie & {
   blocks: EntityTable<Block, 'id'>
   fabrics: EntityTable<Fabric, 'id'>
+  quilts: EntityTable<Quilt, 'id'>
   settings: Table<Settings, string>
 }
 
@@ -17,6 +19,8 @@ database.version(1).stores({
   fabrics: 'id, updatedAt',
   settings: '',
 })
+
+database.version(2).stores({ quilts: 'id, updatedAt' })
 
 function newestFirst<T extends { updatedAt: string }>(records: T[]): T[] {
   return records.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
@@ -59,6 +63,47 @@ export async function setFabricDeleted(id: string, isDeleted: boolean): Promise<
     deletedAt: isDeleted ? changedAt : null,
     updatedAt: changedAt,
   })
+}
+
+export async function listQuilts(): Promise<Quilt[]> {
+  const quilts = await database.quilts.filter((quilt) => quilt.deletedAt === null).toArray()
+  return newestFirst(quilts)
+}
+
+export async function findQuilt(id: string): Promise<Quilt | null> {
+  const quilt = await database.quilts.get(id)
+  return quilt && quilt.deletedAt === null ? quilt : null
+}
+
+export async function saveQuilt(quilt: Quilt): Promise<void> {
+  await database.quilts.put({ ...quilt, updatedAt: now() })
+}
+
+export async function setQuiltDeleted(id: string, isDeleted: boolean): Promise<void> {
+  const changedAt = now()
+  await database.quilts.update(id, {
+    deletedAt: isDeleted ? changedAt : null,
+    updatedAt: changedAt,
+  })
+}
+
+export async function listQuiltsWithBlock(blockId: string): Promise<Quilt[]> {
+  return (await listQuilts()).filter((quilt) => quiltUsesBlock(quilt, blockId))
+}
+
+export async function listQuiltsWithFabric(fabricId: string): Promise<Quilt[]> {
+  return (await listQuilts()).filter((quilt) => quiltUsesFabric(quilt, fabricId))
+}
+
+export type Library = { blocks: ReadonlyMap<string, Block>; fabrics: ReadonlyMap<string, Fabric> }
+
+export async function readLibrary(): Promise<Library> {
+  const blocks = await database.blocks.toArray()
+  const fabrics = await database.fabrics.toArray()
+  return {
+    blocks: new Map(blocks.map((block) => [block.id, block])),
+    fabrics: new Map(fabrics.map((fabric) => [fabric.id, fabric])),
+  }
 }
 
 export async function readSettings(): Promise<Settings> {

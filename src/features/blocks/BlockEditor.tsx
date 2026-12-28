@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useStore } from 'zustand'
 import { listFabrics, saveBlock } from '../../data/database'
@@ -27,27 +27,26 @@ import {
 import type { Block, BlockSlot, SlotId } from '../../domain/types'
 import { formatInches } from '../../domain/units'
 import { Button } from '../../ui/Button'
-import { CanvasControls, DesignCanvas, useCanvasView } from '../../ui/canvas/DesignCanvas'
+import { CanvasControls } from '../../ui/canvas/CanvasControls'
+import { DesignCanvas } from '../../ui/canvas/DesignCanvas'
+import { useCanvasView } from '../../ui/canvas/useCanvasGestures'
 import type { ScreenPoint } from '../../ui/canvas/viewport'
+import { EditorHeader } from '../../ui/EditorHeader'
 import {
-  BackIcon,
   EraseIcon,
   FillRowIcon,
   FlipIcon,
   PaintIcon,
   PlaceIcon,
-  RedoIcon,
   RotateIcon,
-  UndoIcon,
 } from '../../ui/icons'
 import { showToast } from '../../ui/toasts'
-import { useSaveOnLeave } from '../../ui/useSaveOnLeave'
-import { deleteBlockWithUndo } from './blockActions'
 import { BlockOptionsDialog } from './BlockOptionsDialog'
 import { BlockPatches } from './BlockPicture'
 import { nextSlot, withFabricColors } from './blockSlots'
 import { PlacePanel } from './PlacePanel'
 import { SlotDialog } from './SlotDialog'
+import { useDeleteBlock } from './useDeleteBlock'
 
 type Tool = 'place' | 'fillRow' | 'paint' | 'erase' | 'rotate' | 'flip'
 
@@ -72,9 +71,8 @@ const tools: { tool: Tool; label: string; hint: string; icon: ReactNode }[] = [
 
 export function BlockEditor({ original }: { original: Block }) {
   const [editor] = useState(() => createDocumentEditor(original, saveBlock))
-  const { document: block, past, future, saveState } = useStore(editor)
-  const { change, beginGesture, endGesture, cancelGesture, undo, redo, saveNow } =
-    editor.getState()
+  const block = useStore(editor, (state) => state.document)
+  const { change, beginGesture, endGesture, cancelGesture, saveNow } = editor.getState()
   const fabrics = useLiveQuery(listFabrics) ?? []
   const navigate = useNavigate()
 
@@ -87,23 +85,8 @@ export function BlockEditor({ original }: { original: Block }) {
   const [editedSlot, setEditedSlot] = useState<BlockSlot | null>(null)
   const [isShowingOptions, setIsShowingOptions] = useState(false)
   const canvasView = useCanvasView()
+  const { askToDelete, deleteDialog } = useDeleteBlock(() => void navigate('/blocks'))
   const placedIds = useRef(new Set<string>())
-
-  useSaveOnLeave(saveNow)
-
-  useEffect(() => {
-    const handleKey = (event: KeyboardEvent) => {
-      const isTyping = event.target instanceof HTMLInputElement
-      if (isTyping || !(event.metaKey || event.ctrlKey)) return
-      const key = event.key.toLowerCase()
-      if (key !== 'z' && key !== 'y') return
-      event.preventDefault()
-      if (key === 'y' || event.shiftKey) redo()
-      else undo()
-    }
-    window.addEventListener('keydown', handleKey)
-    return () => window.removeEventListener('keydown', handleKey)
-  }, [undo, redo])
 
   const slotIds = block.slots.map((slot) => slot.id)
   const keepKnownSlot = (slotId: SlotId) => (slotIds.includes(slotId) ? slotId : slotIds[0]!)
@@ -211,41 +194,24 @@ export function BlockEditor({ original }: { original: Block }) {
 
   const deleteBlock = async () => {
     await saveNow()
-    await deleteBlockWithUndo(block)
-    await navigate('/blocks')
+    setIsShowingOptions(false)
+    await askToDelete(block)
   }
 
   return (
     <div className="flex h-full flex-col">
-      <header className="flex flex-wrap items-center gap-2 border-b border-ink/15 px-3 py-2">
-        <Button className="px-0" aria-label="Back to blocks" onClick={() => navigate('/blocks')}>
-          <BackIcon />
-        </Button>
-        <input
-          aria-label="Block name"
-          value={block.name}
-          maxLength={60}
-          placeholder="Unnamed block"
-          onChange={(event) => {
-            const name = event.target.value
-            change((current) => ({ ...current, name }))
-          }}
-          onFocus={beginGesture}
-          onBlur={endGesture}
-          className="min-h-11 min-w-32 flex-1 max-sm:order-last max-sm:basis-full rounded-xl border border-transparent bg-transparent px-2 font-heading text-3xl font-bold focus:border-ink/30 focus:bg-white"
-        />
-        <SaveMessage saveState={saveState} onRetry={saveNow} />
-        <Button className="px-0" aria-label="Undo" disabled={past.length === 0} onClick={undo}>
-          <UndoIcon />
-        </Button>
-        <Button className="px-0" aria-label="Redo" disabled={future.length === 0} onClick={redo}>
-          <RedoIcon />
-        </Button>
+      <EditorHeader
+        editor={editor}
+        backTo="/blocks"
+        backLabel="Back to blocks"
+        nameLabel="Block name"
+        namePlaceholder="Unnamed block"
+      >
         <Button onClick={() => setIsShowingOptions(true)}>Options</Button>
         <Button tone="confirm" className="!text-lg" onClick={() => void openGuide()}>
           Instructions
         </Button>
-      </header>
+      </EditorHeader>
 
       <div className="flex min-h-0 flex-1 flex-col landscape:flex-row">
         <div className="min-h-0 min-w-0 flex-1">
@@ -362,22 +328,8 @@ export function BlockEditor({ original }: { original: Block }) {
           onClose={() => setIsShowingOptions(false)}
         />
       )}
+      {deleteDialog}
     </div>
-  )
-}
-
-function SaveMessage(props: { saveState: 'saved' | 'saving' | 'failed'; onRetry: () => void }) {
-  if (props.saveState === 'failed') {
-    return (
-      <Button tone="danger" onClick={props.onRetry}>
-        Not saved. Try again
-      </Button>
-    )
-  }
-  return (
-    <span role="status" className="min-w-14 text-right text-sm max-sm:flex-1">
-      {props.saveState === 'saved' ? 'Saved' : 'Saving…'}
-    </span>
   )
 }
 

@@ -9,17 +9,18 @@ import { formatInches } from '../../domain/units'
 import { Button } from '../../ui/Button'
 import { Page } from '../../ui/Page'
 import { showToast } from '../../ui/toasts'
-import { deleteBlockWithUndo } from './blockActions'
 import { BlockPicture } from './BlockPicture'
 import { withFabricColors } from './blockSlots'
 import { NewBlockDialog } from './NewBlockDialog'
 import { StarterDialog } from './StarterDialog'
+import { useDeleteBlock } from './useDeleteBlock'
 
 export function BlocksPage() {
   const [openDialog, setOpenDialog] = useState<'new' | 'starters' | null>(null)
   const blocks = useLiveQuery(listBlocks)
   const fabrics = useLiveQuery(listFabrics)
   const navigate = useNavigate()
+  const { askToDelete, deleteDialog } = useDeleteBlock()
 
   const createAndOpen = async (block: Block) => {
     try {
@@ -47,7 +48,11 @@ export function BlocksPage() {
 
       <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
         {blocks?.map((block) => (
-          <BlockCard key={block.id} block={withFabricColors(block, fabrics ?? [])} />
+          <BlockCard
+            key={block.id}
+            block={withFabricColors(block, fabrics ?? [])}
+            onDelete={() => void askToDelete(block)}
+          />
         ))}
       </ul>
 
@@ -57,11 +62,12 @@ export function BlocksPage() {
       {openDialog === 'starters' && (
         <StarterDialog onClose={() => setOpenDialog(null)} onCreate={createAndOpen} />
       )}
+      {deleteDialog}
     </Page>
   )
 }
 
-function BlockCard({ block }: { block: Block }) {
+function BlockCard({ block, onDelete }: { block: Block; onDelete: () => void }) {
   const name = block.name || 'Unnamed block'
   const isUnfinished = countEmptyCells(block) > 0
   const saveCopy = () => {
@@ -87,7 +93,7 @@ function BlockCard({ block }: { block: Block }) {
           className="flex-1 px-2"
           tone="danger"
           aria-label={`Delete ${name}`}
-          onClick={() => void deleteBlockWithUndo(block)}
+          onClick={onDelete}
         >
           Delete
         </Button>
