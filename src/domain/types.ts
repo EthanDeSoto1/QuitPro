@@ -44,6 +44,49 @@ export type RecordBase = {
   schemaVersion: number
 }
 
+export type PathNode = {
+  x: number
+  y: number
+  inX: number
+  inY: number
+  outX: number
+  outY: number
+}
+
+export type AppliquePiece = {
+  id: string
+  name: string
+  nodes: PathNode[]
+  holes: PathNode[][]
+  slotId: SlotId
+  groupId: string | null
+}
+
+export type TracedPhoto = {
+  photoId: string
+  x: number
+  y: number
+  width: number
+  opacity: number
+}
+
+export type AppliqueDesign = RecordBase & {
+  name: string
+  width: number
+  height: number
+  slots: { id: SlotId; label: string; color: string }[]
+  pieces: AppliquePiece[]
+  trace: TracedPhoto | null
+}
+
+export type Photo = RecordBase & {
+  bytes: Uint8Array<ArrayBuffer>
+  width: number
+  height: number
+}
+
+export type PrintDirection = 'mirrored' | 'notMirrored'
+
 export type AppliquePlacement = {
   id: string
   designId: string
@@ -101,5 +144,6 @@ export type Settings = {
   bindingStrip: Eighths
   paper: 'letter' | 'a4'
   printerCorrection: number
+  printDirection: PrintDirection | null
   lastBackupAt: string | null
 }

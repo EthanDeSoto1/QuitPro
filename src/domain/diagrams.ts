@@ -1,10 +1,12 @@
 import type { JoinStep, Region } from './assembly'
 import { HALF_TRIANGLE_EXTRA, QUARTER_TRIANGLE_EXTRA } from './cutting'
+import { type Designs, outlineOf, placementTransform } from './applique'
+import { inOrder, scaleBy, transformPoint } from './paths'
 import { type Patch, patchArea, patchesForBlock, patchesForUnit, type Point } from './pieces'
-import type { Eighths, PiecedBlock, SlotId, Unit } from './types'
-import { inches, unfinished } from './units'
+import type { AppliquePlacement, Eighths, PiecedBlock, SlotId, Unit } from './types'
+import { EIGHTHS_PER_INCH, inches, unfinished } from './units'
 
-export type DiagramShape = { slotId: SlotId; points: Point[] }
+export type DiagramShape = { slotId: SlotId; points: Point[]; holes?: Point[][] }
 export type DiagramLine = { from: Point; to: Point; kind: 'sew' | 'cut' }
 export type DiagramLabel = { text: string; slotId: SlotId; center: Point; size: number }
 export type DiagramOutline = { x: number; y: number; width: number; height: number }
@@ -242,4 +244,27 @@ export function outlinedBlockFrame(block: PiecedBlock, regions: Region[]): Diagr
       height: region.rowSpan * block.cell,
     })),
   }
+}
+
+export function appliqueShapes(
+  placements: AppliquePlacement[],
+  designs: Designs,
+  fallbackSlot: SlotId,
+): DiagramShape[] {
+  return placements.flatMap((placement) => {
+    const design = designs.get(placement.designId)
+    if (!design) return []
+    const transform = inOrder(placementTransform(placement, design), scaleBy(EIGHTHS_PER_INCH))
+    const place = (point: Point) => transformPoint(transform, point)
+    return design.pieces.map((piece) => ({
+      slotId: placement.slotFabrics[piece.slotId] ?? fallbackSlot,
+      points: outlineOf(piece.nodes).map(place),
+      holes: piece.holes.map((hole) => outlineOf(hole).map(place)),
+    }))
+  })
+}
+
+export function appliqueFrame(block: PiecedBlock, applique: DiagramShape[]): DiagramFrame {
+  const frame = outlinedBlockFrame(block, [])
+  return { ...frame, shapes: [...frame.shapes, ...applique] }
 }
