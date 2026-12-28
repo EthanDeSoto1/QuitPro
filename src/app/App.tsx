@@ -1,0 +1,37 @@
+import { Navigate, Route, Routes } from 'react-router'
+import { AppliquePage } from '../features/applique/AppliquePage'
+import { BlocksPage } from '../features/blocks/BlocksPage'
+import { FabricPage } from '../features/fabric/FabricPage'
+import { QuiltsPage } from '../features/quilts/QuiltsPage'
+import { SettingsPage } from '../features/settings/SettingsPage'
+import { InstallGuide } from './InstallGuide'
+import { TabBar } from './TabBar'
+import { UpdateBanner } from './UpdateBanner'
+import { useStorageProtection } from './useStorageProtection'
+
+export function App() {
+  const storageProtection = useStorageProtection()
+
+  return (
+    <div className="flex h-dvh flex-col-reverse lg:flex-row">
+      <TabBar />
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)]">
+        <UpdateBanner />
+        <InstallGuide />
+        <main className="min-h-0 flex-1 overflow-y-auto">
+          <Routes>
+            <Route path="/blocks" element={<BlocksPage />} />
+            <Route path="/applique" element={<AppliquePage />} />
+            <Route path="/quilts" element={<QuiltsPage />} />
+            <Route path="/fabric" element={<FabricPage />} />
+            <Route
+              path="/settings"
+              element={<SettingsPage storageProtection={storageProtection} />}
+            />
+            <Route path="*" element={<Navigate to="/blocks" replace />} />
+          </Routes>
+        </main>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,2572 @@
+[
+ {
+  "key": "nine-patch",
+  "finishedSize": 96,
+  "unfinishedSize": 100,
+  "patchCount": 9,
+  "unitCounts": {
+   "square": 9
+  },
+  "finishedAreaBySlot": {
+   "A": 5120.0,
+   "B": 4096.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 5,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 4,
+     "label": "4½\" × 4½\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 15,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 12,
+     "label": "4½\" × 4½\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 50,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 40,
+     "label": "4½\" × 4½\""
+    }
+   ]
+  },
+  "splitTree": {
+   "rows": [
+    {
+     "cols": [
+      "nine-patch-1",
+      "nine-patch-2",
+      "nine-patch-3"
+     ]
+    },
+    {
+     "cols": [
+      "nine-patch-4",
+      "nine-patch-5",
+      "nine-patch-6"
+     ]
+    },
+    {
+     "cols": [
+      "nine-patch-7",
+      "nine-patch-8",
+      "nine-patch-9"
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://quiltblockatlas.com/blocks/nine-patch/"
+  ]
+ },
+ {
+  "key": "shoo-fly",
+  "finishedSize": 96,
+  "unfinishedSize": 100,
+  "patchCount": 13,
+  "unitCounts": {
+   "square": 5,
+   "hst": 4
+  },
+  "finishedAreaBySlot": {
+   "A": 3072.0,
+   "B": 6144.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 1,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 4,
+     "label": "4½\" × 4½\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 6,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 3,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 6,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 12,
+     "label": "4½\" × 4½\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 20,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 10,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 20,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 40,
+     "label": "4½\" × 4½\""
+    }
+   ]
+  },
+  "splitTree": {
+   "rows": [
+    {
+     "cols": [
+      "shoo-fly-2",
+      "shoo-fly-6",
+      "shoo-fly-3"
+     ]
+    },
+    {
+     "cols": [
+      "shoo-fly-9",
+      "shoo-fly-1",
+      "shoo-fly-7"
+     ]
+    },
+    {
+     "cols": [
+      "shoo-fly-5",
+      "shoo-fly-8",
+      "shoo-fly-4"
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://quiltblockatlas.com/blocks/shoofly/"
+  ]
+ },
+ {
+  "key": "friendship-star",
+  "finishedSize": 96,
+  "unfinishedSize": 100,
+  "patchCount": 13,
+  "unitCounts": {
+   "square": 5,
+   "hst": 4
+  },
+  "finishedAreaBySlot": {
+   "A": 3072.0,
+   "B": 6144.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 1,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 4,
+     "label": "4½\" × 4½\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 6,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 3,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 6,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 12,
+     "label": "4½\" × 4½\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 20,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 10,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 20,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 40,
+     "label": "4½\" × 4½\""
+    }
+   ]
+  },
+  "splitTree": {
+   "rows": [
+    {
+     "cols": [
+      "friendship-star-6",
+      "friendship-star-2",
+      "friendship-star-7"
+     ]
+    },
+    {
+     "cols": [
+      "friendship-star-5",
+      "friendship-star-1",
+      "friendship-star-3"
+     ]
+    },
+    {
+     "cols": [
+      "friendship-star-9",
+      "friendship-star-4",
+      "friendship-star-8"
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://quiltblockatlas.com/blocks/friendship-star/"
+  ]
+ },
+ {
+  "key": "churn-dash",
+  "finishedSize": 96,
+  "unfinishedSize": 100,
+  "patchCount": 17,
+  "unitCounts": {
+   "square": 1,
+   "hst": 4,
+   "rectangle": 8
+  },
+  "finishedAreaBySlot": {
+   "A": 4096.0,
+   "B": 5120.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 20,
+     "quantity": 4,
+     "label": "4½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 1,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 20,
+     "quantity": 4,
+     "label": "4½\" × 2½\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 6,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 20,
+     "quantity": 12,
+     "label": "4½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 6,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 3,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 20,
+     "quantity": 12,
+     "label": "4½\" × 2½\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 20,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 20,
+     "quantity": 40,
+     "label": "4½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 20,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 10,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 20,
+     "quantity": 40,
+     "label": "4½\" × 2½\""
+    }
+   ]
+  },
+  "splitTree": {
+   "rows": [
+    {
+     "cols": [
+      "churn-dash-2",
+      {
+       "rows": [
+        "churn-dash-6",
+        "churn-dash-7"
+       ]
+      },
+      "churn-dash-3"
+     ]
+    },
+    {
+     "cols": [
+      "churn-dash-10",
+      "churn-dash-11",
+      "churn-dash-1",
+      "churn-dash-12",
+      "churn-dash-13"
+     ]
+    },
+    {
+     "cols": [
+      "churn-dash-5",
+      {
+       "rows": [
+        "churn-dash-8",
+        "churn-dash-9"
+       ]
+      },
+      "churn-dash-4"
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://quiltblockatlas.com/blocks/churn-dash/"
+  ]
+ },
+ {
+  "key": "ohio-star",
+  "finishedSize": 96,
+  "unfinishedSize": 100,
+  "patchCount": 21,
+  "unitCounts": {
+   "square": 5,
+   "qst": 4
+  },
+  "finishedAreaBySlot": {
+   "A": 3072.0,
+   "B": 6144.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 2,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 1,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 2,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 4,
+     "label": "4½\" × 4½\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 6,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 3,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 6,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 12,
+     "label": "4½\" × 4½\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 20,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 10,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "B",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 20,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 40,
+     "label": "4½\" × 4½\""
+    }
+   ]
+  },
+  "splitTree": {
+   "rows": [
+    {
+     "cols": [
+      "ohio-star-6",
+      "ohio-star-2",
+      "ohio-star-7"
+     ]
+    },
+    {
+     "cols": [
+      "ohio-star-5",
+      "ohio-star-1",
+      "ohio-star-3"
+     ]
+    },
+    {
+     "cols": [
+      "ohio-star-9",
+      "ohio-star-4",
+      "ohio-star-8"
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://quiltblockatlas.com/blocks/ohio-star/"
+  ]
+ },
+ {
+  "key": "pinwheel",
+  "finishedSize": 96,
+  "unfinishedSize": 100,
+  "patchCount": 8,
+  "unitCounts": {
+   "hst": 4
+  },
+  "finishedAreaBySlot": {
+   "A": 4608.0,
+   "B": 4608.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 55,
+     "height": 55,
+     "quantity": 2,
+     "label": "6⅞\" × 6⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 55,
+     "height": 55,
+     "quantity": 2,
+     "label": "6⅞\" × 6⅞\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 55,
+     "height": 55,
+     "quantity": 6,
+     "label": "6⅞\" × 6⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 55,
+     "height": 55,
+     "quantity": 6,
+     "label": "6⅞\" × 6⅞\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 55,
+     "height": 55,
+     "quantity": 20,
+     "label": "6⅞\" × 6⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 55,
+     "height": 55,
+     "quantity": 20,
+     "label": "6⅞\" × 6⅞\""
+    }
+   ]
+  },
+  "splitTree": {
+   "rows": [
+    {
+     "cols": [
+      "pinwheel-1",
+      "pinwheel-2"
+     ]
+    },
+    {
+     "cols": [
+      "pinwheel-4",
+      "pinwheel-3"
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://quiltblockatlas.com/blocks/pinwheel/"
+  ]
+ },
+ {
+  "key": "broken-dishes",
+  "finishedSize": 96,
+  "unfinishedSize": 100,
+  "patchCount": 32,
+  "unitCounts": {
+   "hst": 16
+  },
+  "finishedAreaBySlot": {
+   "A": 4608.0,
+   "B": 4608.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 31,
+     "height": 31,
+     "quantity": 8,
+     "label": "3⅞\" × 3⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 31,
+     "height": 31,
+     "quantity": 8,
+     "label": "3⅞\" × 3⅞\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 31,
+     "height": 31,
+     "quantity": 24,
+     "label": "3⅞\" × 3⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 31,
+     "height": 31,
+     "quantity": 24,
+     "label": "3⅞\" × 3⅞\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 31,
+     "height": 31,
+     "quantity": 80,
+     "label": "3⅞\" × 3⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 31,
+     "height": 31,
+     "quantity": 80,
+     "label": "3⅞\" × 3⅞\""
+    }
+   ]
+  },
+  "splitTree": {
+   "rows": [
+    {
+     "cols": [
+      "broken-dishes-1",
+      "broken-dishes-2",
+      "broken-dishes-5",
+      "broken-dishes-6"
+     ]
+    },
+    {
+     "cols": [
+      "broken-dishes-4",
+      "broken-dishes-3",
+      "broken-dishes-8",
+      "broken-dishes-7"
+     ]
+    },
+    {
+     "cols": [
+      "broken-dishes-9",
+      "broken-dishes-10",
+      "broken-dishes-13",
+      "broken-dishes-14"
+     ]
+    },
+    {
+     "cols": [
+      "broken-dishes-12",
+      "broken-dishes-11",
+      "broken-dishes-16",
+      "broken-dishes-15"
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://quiltblockatlas.com/blocks/broken-dishes/"
+  ]
+ },
+ {
+  "key": "sawtooth-star",
+  "finishedSize": 96,
+  "unfinishedSize": 100,
+  "patchCount": 17,
+  "unitCounts": {
+   "square": 5,
+   "flyingGeese": 4
+  },
+  "finishedAreaBySlot": {
+   "A": 4608.0,
+   "B": 4608.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 52,
+     "height": 52,
+     "quantity": 1,
+     "label": "6½\" × 6½\""
+    },
+    {
+     "slot": "A",
+     "use": "gooseFourSides",
+     "width": 31,
+     "height": 31,
+     "quantity": 4,
+     "label": "3⅞\" × 3⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "gooseFour",
+     "width": 58,
+     "height": 58,
+     "quantity": 1,
+     "label": "7¼\" × 7¼\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 28,
+     "height": 28,
+     "quantity": 4,
+     "label": "3½\" × 3½\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 52,
+     "height": 52,
+     "quantity": 3,
+     "label": "6½\" × 6½\""
+    },
+    {
+     "slot": "A",
+     "use": "gooseFourSides",
+     "width": 31,
+     "height": 31,
+     "quantity": 12,
+     "label": "3⅞\" × 3⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "gooseFour",
+     "width": 58,
+     "height": 58,
+     "quantity": 3,
+     "label": "7¼\" × 7¼\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 28,
+     "height": 28,
+     "quantity": 12,
+     "label": "3½\" × 3½\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 52,
+     "height": 52,
+     "quantity": 10,
+     "label": "6½\" × 6½\""
+    },
+    {
+     "slot": "A",
+     "use": "gooseFourSides",
+     "width": 31,
+     "height": 31,
+     "quantity": 40,
+     "label": "3⅞\" × 3⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "gooseFour",
+     "width": 58,
+     "height": 58,
+     "quantity": 10,
+     "label": "7¼\" × 7¼\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 28,
+     "height": 28,
+     "quantity": 40,
+     "label": "3½\" × 3½\""
+    }
+   ]
+  },
+  "splitTree": {
+   "rows": [
+    {
+     "cols": [
+      "sawtooth-star-2",
+      "sawtooth-star-6",
+      "sawtooth-star-3"
+     ]
+    },
+    {
+     "cols": [
+      "sawtooth-star-9",
+      "sawtooth-star-1",
+      "sawtooth-star-7"
+     ]
+    },
+    {
+     "cols": [
+      "sawtooth-star-5",
+      "sawtooth-star-8",
+      "sawtooth-star-4"
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://quiltblockatlas.com/blocks/sawtooth-star/",
+   "https://wtcquilt.com/quilting/blocks/sawtooth-star-quilt-block.html"
+  ]
+ },
+ {
+  "key": "dutchmans-puzzle",
+  "finishedSize": 96,
+  "unfinishedSize": 100,
+  "patchCount": 24,
+  "unitCounts": {
+   "flyingGeese": 8
+  },
+  "finishedAreaBySlot": {
+   "A": 2304.0,
+   "B": 2304.0,
+   "C": 4608.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "gooseFour",
+     "width": 58,
+     "height": 58,
+     "quantity": 1,
+     "label": "7¼\" × 7¼\""
+    },
+    {
+     "slot": "B",
+     "use": "gooseFour",
+     "width": 58,
+     "height": 58,
+     "quantity": 1,
+     "label": "7¼\" × 7¼\""
+    },
+    {
+     "slot": "C",
+     "use": "gooseFourSides",
+     "width": 31,
+     "height": 31,
+     "quantity": 8,
+     "label": "3⅞\" × 3⅞\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "gooseFour",
+     "width": 58,
+     "height": 58,
+     "quantity": 3,
+     "label": "7¼\" × 7¼\""
+    },
+    {
+     "slot": "B",
+     "use": "gooseFour",
+     "width": 58,
+     "height": 58,
+     "quantity": 3,
+     "label": "7¼\" × 7¼\""
+    },
+    {
+     "slot": "C",
+     "use": "gooseFourSides",
+     "width": 31,
+     "height": 31,
+     "quantity": 24,
+     "label": "3⅞\" × 3⅞\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "gooseFour",
+     "width": 58,
+     "height": 58,
+     "quantity": 10,
+     "label": "7¼\" × 7¼\""
+    },
+    {
+     "slot": "B",
+     "use": "gooseFour",
+     "width": 58,
+     "height": 58,
+     "quantity": 10,
+     "label": "7¼\" × 7¼\""
+    },
+    {
+     "slot": "C",
+     "use": "gooseFourSides",
+     "width": 31,
+     "height": 31,
+     "quantity": 80,
+     "label": "3⅞\" × 3⅞\""
+    }
+   ]
+  },
+  "splitTree": {
+   "rows": [
+    {
+     "cols": [
+      {
+       "rows": [
+        "dutchmans-puzzle-1",
+        "dutchmans-puzzle-2"
+       ]
+      },
+      "dutchmans-puzzle-3",
+      "dutchmans-puzzle-4"
+     ]
+    },
+    {
+     "cols": [
+      "dutchmans-puzzle-8",
+      "dutchmans-puzzle-7",
+      {
+       "rows": [
+        "dutchmans-puzzle-5",
+        "dutchmans-puzzle-6"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://www.americanquilter.com/blog/aqs-block-by-block-basics-dutchmans-puzzle-sponsored-by-accuquilt"
+  ]
+ },
+ {
+  "key": "jacobs-ladder",
+  "finishedSize": 96,
+  "unfinishedSize": 100,
+  "patchCount": 28,
+  "unitCounts": {
+   "square": 20,
+   "hst": 4
+  },
+  "finishedAreaBySlot": {
+   "A": 4608.0,
+   "B": 4608.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 10,
+     "label": "2½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 10,
+     "label": "2½\" × 2½\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 6,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 30,
+     "label": "2½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 6,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 30,
+     "label": "2½\" × 2½\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 20,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 100,
+     "label": "2½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 20,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 100,
+     "label": "2½\" × 2½\""
+    }
+   ]
+  },
+  "splitTree": {
+   "rows": [
+    {
+     "cols": [
+      {
+       "rows": [
+        "jacobs-ladder-1",
+        "jacobs-ladder-3"
+       ]
+      },
+      {
+       "rows": [
+        "jacobs-ladder-2",
+        "jacobs-ladder-4"
+       ]
+      },
+      "jacobs-ladder-21",
+      {
+       "rows": [
+        "jacobs-ladder-5",
+        "jacobs-ladder-7"
+       ]
+      },
+      {
+       "rows": [
+        "jacobs-ladder-6",
+        "jacobs-ladder-8"
+       ]
+      }
+     ]
+    },
+    {
+     "cols": [
+      "jacobs-ladder-23",
+      {
+       "rows": [
+        "jacobs-ladder-9",
+        "jacobs-ladder-11"
+       ]
+      },
+      {
+       "rows": [
+        "jacobs-ladder-10",
+        "jacobs-ladder-12"
+       ]
+      },
+      "jacobs-ladder-22"
+     ]
+    },
+    {
+     "cols": [
+      {
+       "rows": [
+        "jacobs-ladder-13",
+        "jacobs-ladder-15"
+       ]
+      },
+      {
+       "rows": [
+        "jacobs-ladder-14",
+        "jacobs-ladder-16"
+       ]
+      },
+      "jacobs-ladder-24",
+      {
+       "rows": [
+        "jacobs-ladder-17",
+        "jacobs-ladder-19"
+       ]
+      },
+      {
+       "rows": [
+        "jacobs-ladder-18",
+        "jacobs-ladder-20"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://www.adventuresofadiymom.com/2020/01/jacobs-ladder-quilt-block.html"
+  ]
+ },
+ {
+  "key": "rail-fence",
+  "finishedSize": 96,
+  "unfinishedSize": 100,
+  "patchCount": 12,
+  "unitCounts": {
+   "rectangle": 12
+  },
+  "finishedAreaBySlot": {
+   "A": 3072.0,
+   "B": 3072.0,
+   "C": 3072.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 4,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 4,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 4,
+     "label": "6½\" × 2½\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 12,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 12,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 12,
+     "label": "6½\" × 2½\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 40,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 40,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 40,
+     "label": "6½\" × 2½\""
+    }
+   ]
+  },
+  "splitTree": {
+   "rows": [
+    {
+     "cols": [
+      {
+       "rows": [
+        "rail-fence-1",
+        "rail-fence-2",
+        "rail-fence-3"
+       ]
+      },
+      "rail-fence-4",
+      "rail-fence-5",
+      "rail-fence-6"
+     ]
+    },
+    {
+     "cols": [
+      "rail-fence-7",
+      "rail-fence-8",
+      "rail-fence-9",
+      {
+       "rows": [
+        "rail-fence-10",
+        "rail-fence-11",
+        "rail-fence-12"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://quilterscache.com/R/RailFenceBlock.html"
+  ]
+ },
+ {
+  "key": "bears-paw",
+  "finishedSize": 112,
+  "unfinishedSize": 116,
+  "patchCount": 45,
+  "unitCounts": {
+   "square": 9,
+   "rectangle": 4,
+   "hst": 16
+  },
+  "finishedAreaBySlot": {
+   "A": 6400.0,
+   "B": 6144.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 4,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 23,
+     "height": 23,
+     "quantity": 8,
+     "label": "2⅞\" × 2⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 1,
+     "label": "2½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 4,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 23,
+     "height": 23,
+     "quantity": 8,
+     "label": "2⅞\" × 2⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 4,
+     "label": "2½\" × 2½\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 12,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 23,
+     "height": 23,
+     "quantity": 24,
+     "label": "2⅞\" × 2⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 3,
+     "label": "2½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 12,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 23,
+     "height": 23,
+     "quantity": 24,
+     "label": "2⅞\" × 2⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 12,
+     "label": "2½\" × 2½\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 36,
+     "height": 36,
+     "quantity": 40,
+     "label": "4½\" × 4½\""
+    },
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 23,
+     "height": 23,
+     "quantity": 80,
+     "label": "2⅞\" × 2⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 10,
+     "label": "2½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 40,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 23,
+     "height": 23,
+     "quantity": 80,
+     "label": "2⅞\" × 2⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 40,
+     "label": "2½\" × 2½\""
+    }
+   ]
+  },
+  "splitTree": {
+   "rows": [
+    {
+     "cols": [
+      {
+       "rows": [
+        "bears-paw-6",
+        "bears-paw-10",
+        "bears-paw-11"
+       ]
+      },
+      {
+       "rows": [
+        {
+         "cols": [
+          "bears-paw-8",
+          "bears-paw-9"
+         ]
+        },
+        "bears-paw-7"
+       ]
+      },
+      "bears-paw-2",
+      {
+       "rows": [
+        {
+         "cols": [
+          "bears-paw-17",
+          "bears-paw-16"
+         ]
+        },
+        "bears-paw-13"
+       ]
+      },
+      {
+       "rows": [
+        "bears-paw-12",
+        "bears-paw-14",
+        "bears-paw-15"
+       ]
+      }
+     ]
+    },
+    {
+     "cols": [
+      "bears-paw-4",
+      "bears-paw-1",
+      "bears-paw-5"
+     ]
+    },
+    {
+     "cols": [
+      {
+       "rows": [
+        "bears-paw-27",
+        "bears-paw-26",
+        "bears-paw-24"
+       ]
+      },
+      {
+       "rows": [
+        "bears-paw-25",
+        {
+         "cols": [
+          "bears-paw-28",
+          "bears-paw-29"
+         ]
+        }
+       ]
+      },
+      "bears-paw-3",
+      {
+       "rows": [
+        "bears-paw-19",
+        {
+         "cols": [
+          "bears-paw-21",
+          "bears-paw-20"
+         ]
+        }
+       ]
+      },
+      {
+       "rows": [
+        "bears-paw-23",
+        "bears-paw-22",
+        "bears-paw-18"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://wtcquilt.com/quilting/blocks/bears-paw-quilt-block.html",
+   "https://www.generations-quilt-patterns.com/bears-paw-quilt-block.html"
+  ]
+ },
+ {
+  "key": "log-cabin",
+  "finishedSize": 112,
+  "unfinishedSize": 116,
+  "patchCount": 13,
+  "unitCounts": {
+   "square": 2,
+   "rectangle": 11
+  },
+  "finishedAreaBySlot": {
+   "A": 256.0,
+   "B": 5376.0,
+   "C": 6912.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 1,
+     "label": "2½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 100,
+     "height": 20,
+     "quantity": 1,
+     "label": "12½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 84,
+     "height": 20,
+     "quantity": 1,
+     "label": "10½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 68,
+     "height": 20,
+     "quantity": 1,
+     "label": "8½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 1,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 20,
+     "quantity": 1,
+     "label": "4½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 1,
+     "label": "2½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 116,
+     "height": 20,
+     "quantity": 1,
+     "label": "14½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 100,
+     "height": 20,
+     "quantity": 1,
+     "label": "12½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 84,
+     "height": 20,
+     "quantity": 1,
+     "label": "10½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 68,
+     "height": 20,
+     "quantity": 1,
+     "label": "8½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 1,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 36,
+     "height": 20,
+     "quantity": 1,
+     "label": "4½\" × 2½\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 3,
+     "label": "2½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 100,
+     "height": 20,
+     "quantity": 3,
+     "label": "12½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 84,
+     "height": 20,
+     "quantity": 3,
+     "label": "10½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 68,
+     "height": 20,
+     "quantity": 3,
+     "label": "8½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 3,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 20,
+     "quantity": 3,
+     "label": "4½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 3,
+     "label": "2½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 116,
+     "height": 20,
+     "quantity": 3,
+     "label": "14½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 100,
+     "height": 20,
+     "quantity": 3,
+     "label": "12½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 84,
+     "height": 20,
+     "quantity": 3,
+     "label": "10½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 68,
+     "height": 20,
+     "quantity": 3,
+     "label": "8½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 3,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 36,
+     "height": 20,
+     "quantity": 3,
+     "label": "4½\" × 2½\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 10,
+     "label": "2½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 100,
+     "height": 20,
+     "quantity": 10,
+     "label": "12½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 84,
+     "height": 20,
+     "quantity": 10,
+     "label": "10½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 68,
+     "height": 20,
+     "quantity": 10,
+     "label": "8½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 10,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 36,
+     "height": 20,
+     "quantity": 10,
+     "label": "4½\" × 2½\""
+    },
+    {
+     "slot": "B",
+     "use": "piece",
+     "width": 20,
+     "height": 20,
+     "quantity": 10,
+     "label": "2½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 116,
+     "height": 20,
+     "quantity": 10,
+     "label": "14½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 100,
+     "height": 20,
+     "quantity": 10,
+     "label": "12½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 84,
+     "height": 20,
+     "quantity": 10,
+     "label": "10½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 68,
+     "height": 20,
+     "quantity": 10,
+     "label": "8½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 52,
+     "height": 20,
+     "quantity": 10,
+     "label": "6½\" × 2½\""
+    },
+    {
+     "slot": "C",
+     "use": "piece",
+     "width": 36,
+     "height": 20,
+     "quantity": 10,
+     "label": "4½\" × 2½\""
+    }
+   ]
+  },
+  "splitTree": {
+   "cols": [
+    "log-cabin-13",
+    {
+     "rows": [
+      {
+       "cols": [
+        {
+         "rows": [
+          "log-cabin-10",
+          {
+           "cols": [
+            "log-cabin-9",
+            {
+             "rows": [
+              {
+               "cols": [
+                {
+                 "rows": [
+                  "log-cabin-6",
+                  {
+                   "cols": [
+                    "log-cabin-5",
+                    {
+                     "rows": [
+                      {
+                       "cols": [
+                        {
+                         "rows": [
+                          "log-cabin-2",
+                          "log-cabin-1"
+                         ]
+                        },
+                        "log-cabin-3"
+                       ]
+                      },
+                      "log-cabin-4"
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                },
+                "log-cabin-7"
+               ]
+              },
+              "log-cabin-8"
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        "log-cabin-11"
+       ]
+      },
+      "log-cabin-12"
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://www.polkadotchair.com/how-to-make-a-log-cabin-quilt-block-for-the-quilt-block-challenge/"
+  ]
+ },
+ {
+  "key": "card-trick",
+  "finishedSize": 96,
+  "unfinishedSize": 100,
+  "patchCount": 24,
+  "unitCounts": {
+   "hst": 4,
+   "threeTriangle": 4,
+   "qst": 1
+  },
+  "finishedAreaBySlot": {
+   "A": 1536.0,
+   "B": 1536.0,
+   "C": 1536.0,
+   "D": 1536.0,
+   "E": 3072.0
+  },
+  "cuts": {
+   "1": [
+    {
+     "slot": "A",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 1,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 1,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "threeTriangleLarge",
+     "width": 39,
+     "height": 39,
+     "quantity": 1,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 1,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 1,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "threeTriangleLarge",
+     "width": 39,
+     "height": 39,
+     "quantity": 1,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "C",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 1,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "C",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 1,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "C",
+     "use": "threeTriangleLarge",
+     "width": 39,
+     "height": 39,
+     "quantity": 1,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "D",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 1,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "D",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 1,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "D",
+     "use": "threeTriangleLarge",
+     "width": 39,
+     "height": 39,
+     "quantity": 1,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "E",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 1,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "E",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 4,
+     "label": "4⅞\" × 4⅞\""
+    }
+   ],
+   "3": [
+    {
+     "slot": "A",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 2,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "threeTriangleLarge",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 2,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "threeTriangleLarge",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "C",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 2,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "C",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "C",
+     "use": "threeTriangleLarge",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "D",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 2,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "D",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "D",
+     "use": "threeTriangleLarge",
+     "width": 39,
+     "height": 39,
+     "quantity": 2,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "E",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 3,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "E",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 8,
+     "label": "4⅞\" × 4⅞\""
+    }
+   ],
+   "10": [
+    {
+     "slot": "A",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 5,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "A",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 5,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "A",
+     "use": "threeTriangleLarge",
+     "width": 39,
+     "height": 39,
+     "quantity": 5,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 5,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "B",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 5,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "B",
+     "use": "threeTriangleLarge",
+     "width": 39,
+     "height": 39,
+     "quantity": 5,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "C",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 5,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "C",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 5,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "C",
+     "use": "threeTriangleLarge",
+     "width": 39,
+     "height": 39,
+     "quantity": 5,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "D",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 5,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "D",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 5,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "D",
+     "use": "threeTriangleLarge",
+     "width": 39,
+     "height": 39,
+     "quantity": 5,
+     "label": "4⅞\" × 4⅞\""
+    },
+    {
+     "slot": "E",
+     "use": "quarterTriangles",
+     "width": 42,
+     "height": 42,
+     "quantity": 10,
+     "label": "5¼\" × 5¼\""
+    },
+    {
+     "slot": "E",
+     "use": "halfSquareTriangle",
+     "width": 39,
+     "height": 39,
+     "quantity": 20,
+     "label": "4⅞\" × 4⅞\""
+    }
+   ]
+  },
+  "splitTree": {
+   "rows": [
+    {
+     "cols": [
+      "card-trick-1",
+      "card-trick-5",
+      "card-trick-2"
+     ]
+    },
+    {
+     "cols": [
+      "card-trick-8",
+      "card-trick-9",
+      "card-trick-6"
+     ]
+    },
+    {
+     "cols": [
+      "card-trick-4",
+      "card-trick-7",
+      "card-trick-3"
+     ]
+    }
+   ]
+  },
+  "sources": [
+   "https://quiltblockatlas.com/blocks/card-trick/",
+   "https://media.rainpos.com/4819/8_card_trick.pdf"
+  ]
+ }
+]
