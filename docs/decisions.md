@@ -46,6 +46,15 @@ Baby and King do not change. Ethan has not confirmed this yet. To go back to the
 - **PDF text** uses the standard PDF fonts, so letters they lack, such as emoji in a block name, are left out.
 - **Buttons never sit on top of the design,** because they would cover cells on a phone.
 
+## Quilt planner
+
+- **Preset sizes.** Picking Baby to King sets the number of blocks that comes closest to that size, counting sashing and borders. The finished size shown is always the real one.
+- **Block sizes.** If blocks no longer match the size the quilt needs, the app offers to copy them in the right size. The original block never changes. If a matching copy already exists, it is used.
+- **Own colors.** A block in a quilt shows its own colors until fabrics are chosen for it, so swapping a fabric also works on plain colors.
+- **Deleting a block or fabric used in a quilt** asks first and names the quilts. Those quilts keep looking the same.
+- **New solid colors** picked in the planner are added to the fabric list with 0 yards owned.
+- **Backup files** are now version 2, with quilts. Version 1 files still restore.
+
 ## Setup
 
 - `@vitejs/plugin-react`, `@tailwindcss/vite` and the `@types` packages are not named in the plan. They are the standard connectors for tools that are.

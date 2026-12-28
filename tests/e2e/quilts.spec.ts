@@ -63,6 +63,14 @@ test('plans a quilt by touch and finds it again offline', async ({ page, app, co
   await expect(page.getByText('11 empty places')).toBeVisible()
   await expect.poll(() => colorAt(page, first)).not.toBe('255,255,255')
 
+  const dragged = await placePoint(page, baby, 3, 1)
+  const canvasBox = (await canvasOf(page).boundingBox())!
+  await tile(page, /Sawtooth Star/).dragTo(canvasOf(page), {
+    targetPosition: { x: dragged.x - canvasBox.x, y: dragged.y - canvasBox.y },
+  })
+  await expect(page.getByText('10 empty places')).toBeVisible()
+  await button(page, 'Undo').tap()
+
   await button(page, 'Fill row').tap()
   const second = await placePoint(page, baby, 1, 2)
   await page.touchscreen.tap(second.x, second.y)
@@ -76,7 +84,7 @@ test('plans a quilt by touch and finds it again offline', async ({ page, app, co
 
   await button(page, 'Layout').tap()
   await page.getByLabel('Sashing width').selectOption({ label: '2"' })
-  await button(page, 'Use Cream').or(page.getByRole('button', { name: /^Use / })).first().tap()
+  await page.getByRole('dialog').getByRole('button', { name: /^Use / }).tap()
   await expect(page.getByText('40" × 54" finished')).toBeVisible()
   await button(page, 'Add a border').tap()
   await expect(page.getByText('48" × 62" finished')).toBeVisible()
@@ -173,12 +181,12 @@ test('a king quilt of 81 blocks pans and zooms smoothly', async ({ page, app }) 
   await button(page, 'Use only Sawtooth Star').tap()
   await expect(page.getByText('Every place is filled')).toBeVisible()
 
-  const slowest = await canvasOf(page).evaluate(async (canvas) => {
+  const slowFrame = await canvasOf(page).evaluate(async (canvas) => {
     const { left, top, width, height } = canvas.getBoundingClientRect()
-    const frame = () => new Promise((resolve) => requestAnimationFrame(resolve))
-    const workTimes: number[] = []
+    const frame = () => new Promise<number>((resolve) => requestAnimationFrame(resolve))
+    const frameTimes: number[] = []
+    let previous = await frame()
     for (let step = 0; step < 60; step++) {
-      const started = performance.now()
       canvas.dispatchEvent(
         new WheelEvent('wheel', {
           deltaY: step < 30 ? -60 : 60,
@@ -187,12 +195,12 @@ test('a king quilt of 81 blocks pans and zooms smoothly', async ({ page, app }) 
           cancelable: true,
         }),
       )
-      await Promise.resolve()
-      workTimes.push(performance.now() - started)
-      await frame()
+      const now = await frame()
+      frameTimes.push(now - previous)
+      previous = now
     }
-    return workTimes.sort((a, b) => a - b)[Math.floor(workTimes.length * 0.9)]!
+    return frameTimes.sort((a, b) => a - b)[Math.floor(frameTimes.length * 0.9)]!
   })
-  console.log(`king quilt: 90% of steps took under ${slowest.toFixed(1)} ms`)
-  expect(slowest).toBeLessThan(50)
+  console.log(`king quilt: 90% of frames took under ${slowFrame.toFixed(1)} ms`)
+  expect(slowFrame).toBeLessThan(50)
 })

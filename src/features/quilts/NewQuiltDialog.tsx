@@ -30,9 +30,9 @@ export function NewQuiltDialog({ onCreate, onClose }: NewQuiltDialogProps) {
             className="!justify-start"
             onClick={() => setPresetName(name)}
           >
-            <span>
+            <span className="text-left">
               <span className="text-lg">{name}</span>, {describeSize(layout)}
-              <span className="block text-left text-sm font-normal">
+              <span className="block text-sm font-normal">
                 {layout.cols} blocks across, {layout.rows} down
               </span>
             </span>

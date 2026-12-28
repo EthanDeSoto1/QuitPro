@@ -30,7 +30,7 @@ export const BrushPicker = memo(function BrushPicker(props: BrushPickerProps) {
     chosen?.kind === 'plain' ? fabrics.find((fabric) => fabric.id === chosen.fabricId) : undefined
 
   return (
-    <div role="group" aria-label="Blocks to place" className="grid grid-cols-4 gap-2 landscape:grid-cols-3">
+    <div role="group" aria-label="Blocks to place" className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2">
       {blocks.map((block) => {
         const brush: QuiltBrush = { kind: 'block', blockId: block.id }
         const isChosen = chosen?.kind === 'block' && chosen.blockId === block.id

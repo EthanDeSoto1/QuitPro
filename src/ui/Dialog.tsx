@@ -5,6 +5,7 @@ type DialogProps = { title: string; onClose: () => void; children: ReactNode }
 
 export function Dialog({ title, onClose, children }: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const isBackdropPressed = useRef(false)
   const titleId = useId()
 
   useEffect(() => {
@@ -21,8 +22,11 @@ export function Dialog({ title, onClose, children }: DialogProps) {
         event.preventDefault()
         onClose()
       }}
+      onPointerDown={(event) => {
+        isBackdropPressed.current = event.target === event.currentTarget
+      }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose()
+        if (isBackdropPressed.current && event.target === event.currentTarget) onClose()
       }}
       className="m-auto max-h-[90dvh] w-[min(44rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl bg-linen p-0 text-ink shadow-xl backdrop:bg-ink/50"
     >

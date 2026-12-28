@@ -79,7 +79,7 @@ export function LayoutPanel({ quilt, library, onChange, onNeedFabric }: LayoutPa
     <div className="flex flex-col gap-5">
       <section>
         <h2 className="text-2xl">Size</h2>
-        <p className="text-sm">Pick the size to get as close to as whole blocks allow.</p>
+        <p className="text-sm">Each size sets the number of blocks that comes closest to it.</p>
         <div role="group" aria-label="Quilt size" className="mt-2 flex flex-wrap gap-2">
           {quiltPresets.map((preset) => (
             <Button key={preset.name} className="px-3" onClick={() => usePreset(preset)}>

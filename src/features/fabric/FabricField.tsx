@@ -24,7 +24,7 @@ export function FabricField({ label, fabricId, allFabrics, onChange }: FabricFie
         onClick={() => setIsPicking(true)}
       >
         <FabricSwatch color={fabric?.color} />
-        <span className="truncate">{fabric?.name ?? 'Choose a fabric'}</span>
+        <span className="truncate">{fabric?.name ?? 'Choose'}</span>
       </Button>
       {isPicking && (
         <FabricPicker
