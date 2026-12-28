@@ -2,9 +2,12 @@ import { z } from 'zod'
 import { findBlockProblems } from '../domain/pieces'
 import { MAX_BORDERS, MAX_ROWS } from '../domain/quiltLayout'
 import type {
+  AppliqueDesign,
   AppliquePlacement,
   Block,
   Fabric,
+  PathNode,
+  Photo,
   Quilt,
   QuiltCell,
   Settings,
@@ -119,11 +122,70 @@ export const quiltSchema: z.ZodType<Quilt> = z
     { message: 'The quilt layout is broken' },
   )
 
+const pathSchema: z.ZodType<PathNode[]> = z
+  .array(
+    z.strictObject({
+      x: z.number(),
+      y: z.number(),
+      inX: z.number(),
+      inY: z.number(),
+      outX: z.number(),
+      outY: z.number(),
+    }),
+  )
+  .min(2)
+
+export const appliqueDesignSchema: z.ZodType<AppliqueDesign> = z
+  .strictObject({
+    ...recordFields,
+    name: z.string(),
+    width: z.number().positive(),
+    height: z.number().positive(),
+    slots: z.array(z.strictObject({ id, label: z.string(), color })).min(1),
+    pieces: z.array(
+      z.strictObject({
+        id,
+        name: z.string(),
+        nodes: pathSchema,
+        holes: z.array(pathSchema),
+        slotId: id,
+        groupId: id.nullable(),
+      }),
+    ),
+    trace: z
+      .strictObject({
+        photoId: id,
+        x: z.number(),
+        y: z.number(),
+        width: z.number().positive(),
+        opacity: z.number().min(0).max(1),
+      })
+      .nullable(),
+  })
+  .refine(
+    ({ slots, pieces }) => {
+      const slotIds = new Set(slots.map((slot) => slot.id))
+      return (
+        hasUniqueIds(slots) &&
+        hasUniqueIds(pieces) &&
+        pieces.every((piece) => slotIds.has(piece.slotId))
+      )
+    },
+    { message: 'The appliqué design is broken' },
+  )
+
+export const photoDetailsSchema: z.ZodType<Omit<Photo, 'bytes'>> = z.strictObject({
+  ...recordFields,
+  width: wholeSize,
+  height: wholeSize,
+})
+
 export const settingsSchema: z.ZodType<Settings> = z.strictObject({
   usableWidth: wholeSize,
   extraPercent: z.number().int().nonnegative(),
   bindingStrip: wholeSize,
   paper: z.enum(['letter', 'a4']),
   printerCorrection: z.number().min(0.9).max(1.1),
+  printDirection: z.enum(['mirrored', 'notMirrored']).nullable().default(null),
   lastBackupAt: date.nullable(),
 })

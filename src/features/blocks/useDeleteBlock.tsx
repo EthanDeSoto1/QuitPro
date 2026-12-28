@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { listQuiltsWithBlock, setBlockDeleted } from '../../data/database'
-import type { Block, Quilt } from '../../domain/types'
+import { listBlockUses, setBlockDeleted } from '../../data/database'
+import type { Block } from '../../domain/types'
+import { DeleteUsedDialog } from '../../ui/DeleteUsedDialog'
 import { showToast } from '../../ui/toasts'
-import { DeleteUsedDialog } from '../quilts/DeleteUsedDialog'
 
 export function useDeleteBlock(onDeleted?: () => void) {
-  const [inUse, setInUse] = useState<{ block: Block; quilts: Quilt[] } | null>(null)
+  const [inUse, setInUse] = useState<{ block: Block; uses: string[] } | null>(null)
 
   const deleteWithUndo = async (block: Block) => {
     await setBlockDeleted(block.id, true)
@@ -18,15 +18,15 @@ export function useDeleteBlock(onDeleted?: () => void) {
   }
 
   const askToDelete = async (block: Block) => {
-    const quilts = await listQuiltsWithBlock(block.id)
-    if (quilts.length > 0) setInUse({ block, quilts })
+    const uses = await listBlockUses(block.id)
+    if (uses.length > 0) setInUse({ block, uses })
     else await deleteWithUndo(block)
   }
 
   const deleteDialog = inUse && (
     <DeleteUsedDialog
       name={inUse.block.name || 'Unnamed block'}
-      quilts={inUse.quilts}
+      uses={inUse.uses}
       onDelete={() => void deleteWithUndo(inUse.block)}
       onClose={() => setInUse(null)}
     />

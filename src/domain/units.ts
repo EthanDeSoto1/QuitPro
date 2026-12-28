@@ -31,6 +31,26 @@ export function formatEighths(eighths: number): string {
   return whole === 0 ? fraction : `${whole}${fraction}`
 }
 
+const wholeNumber = /^\d*\.?\d+$|^\d+\.$/
+const plainFraction = /^(?:(\d+)\s+)?(\d+)\s*[/⁄]\s*(\d+)$/
+
+export function readInches(text: string): number | null {
+  const typed = text
+    .replace(/["”″]\s*$/, '')
+    .replace(/[⅛¼⅜½⅝¾⅞]/, (symbol) => ` ${fractionLabels.indexOf(symbol)}/8`)
+    .trim()
+  if (wholeNumber.test(typed)) return Number(typed)
+  const match = plainFraction.exec(typed)
+  if (!match || Number(match[3]) === 0) return null
+  return Number(match[1] ?? 0) + Number(match[2]) / Number(match[3])
+}
+
+export function formatDecimalInches(size: number): string {
+  const eighths = Math.round(size * 8)
+  if (Math.abs(size * 8 - eighths) < 0.04) return formatInches(eighths)
+  return `${Number(size.toFixed(2))}"`
+}
+
 export function formatInches(size: Eighths): string {
   return `${formatEighths(size)}"`
 }

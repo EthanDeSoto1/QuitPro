@@ -15,8 +15,8 @@ type FabricsPanelProps = {
 
 export function FabricsPanel({ quilt, library, onChange }: FabricsPanelProps) {
   const [swapped, setSwapped] = useState<FabricUse | null>(null)
-  const { blocks, fabrics } = library
-  const uses = fabricsInQuilt(quilt, blocks, fabrics)
+  const { blocks, fabrics, designs } = library
+  const uses = fabricsInQuilt(quilt, blocks, fabrics, designs)
 
   return (
     <div className="flex flex-col gap-5">
@@ -69,7 +69,7 @@ export function FabricsPanel({ quilt, library, onChange }: FabricsPanelProps) {
           title={`Swap ${swapped.name}`}
           fabrics={pickableFabrics(fabrics).filter((fabric) => fabric.id !== swapped.fabricId)}
           onPick={(fabricId) => {
-            onChange((current) => swapFabric(current, swapped.key, fabricId, blocks, fabrics))
+            onChange((current) => swapFabric(current, swapped.key, fabricId, blocks, fabrics, designs))
             setSwapped(null)
           }}
           onClose={() => setSwapped(null)}

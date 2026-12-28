@@ -1,5 +1,5 @@
 import * as fc from 'fast-check'
-import { strToU8, zipSync } from 'fflate'
+import { strToU8, unzipSync, zipSync } from 'fflate'
 import { describe, expect, test } from 'vitest'
 import {
   type AppData,
@@ -12,12 +12,16 @@ import {
 import {
   copyBlock,
   defaultSettings,
+  newAppliqueDesign,
   newBlock,
+  newId,
+  newPhoto,
   newQuilt,
   newSolidFabric,
 } from '../../src/data/records'
+import { makeShape } from '../../src/domain/appliqueShapes'
 import { placeInCell } from '../../src/domain/quiltEditing'
-import type { Block, PiecedBlock, Quilt } from '../../src/domain/types'
+import type { AppliqueDesign, Block, PiecedBlock, Quilt } from '../../src/domain/types'
 import starterBlocks from '../../src/features/blocks/starterBlocks.json'
 import { randomBlock } from '../domain/randomBlock'
 import { sawtoothStar } from '../golden/sawtoothStar'
@@ -40,10 +44,19 @@ const quilt: Quilt = {
   borders: [{ width: 32, fabricId: fabric.id }],
 }
 
+const photo = newPhoto({ bytes: new Uint8Array([255, 216, 1, 2, 3]), width: 4, height: 3 })
+const design: AppliqueDesign = {
+  ...newAppliqueDesign('Flower', { width: 10, height: 10 }),
+  pieces: [makeShape('heart', { x: 5, y: 5 }, 'A', newId)],
+  trace: { photoId: photo.id, x: 0, y: 0, width: 10, opacity: 0.4 },
+}
+
 const dataWith = (blocks: Block[]): AppData => ({
   blocks,
   fabrics: [fabric],
   quilts: [quilt],
+  designs: [design],
+  photos: [photo],
   settings: defaultSettings,
 })
 
@@ -91,13 +104,24 @@ describe('backup file', () => {
     expect(readBackup(packBackup(data, createdAt))).toEqual({ status: 'failed', reason: 'damaged' })
   })
 
+  test('a backup with a missing photo is rejected', () => {
+    const { photos, ...rest } = dataWith([])
+    const { 'quiltpro.json': content } = unzipSync(packBackup({ ...rest, photos }, createdAt))
+    expect(readBackup(zipSync({ 'quiltpro.json': content! }))).toEqual({
+      status: 'failed',
+      reason: 'damaged',
+    })
+  })
+
   test('a backup from before quilts existed still opens', () => {
-    const { quilts: _, ...older } = dataWith([newBlock('Star', sawtoothStar)])
+    const { blocks, fabrics, settings } = dataWith([newBlock('Star', sawtoothStar)])
+    const { printDirection: _, ...olderSettings } = settings
+    const older = { blocks, fabrics, settings: olderSettings }
     const content = { app: 'QuiltPro', formatVersion: 1, createdAt, ...older }
     const file = zipSync({ 'quiltpro.json': strToU8(JSON.stringify(content)) })
     expect(readBackup(file)).toEqual({
       status: 'ready',
-      backup: { ...older, quilts: [], createdAt },
+      backup: { blocks, fabrics, settings, quilts: [], designs: [], photos: [], createdAt },
     })
   })
 

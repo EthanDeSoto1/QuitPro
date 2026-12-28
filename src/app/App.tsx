@@ -1,5 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router'
 import { AppliquePage } from '../features/applique/AppliquePage'
+import { DesignEditorPage } from '../features/applique/DesignEditorPage'
+import { DesignPrintPage } from '../features/applique/DesignPrintPage'
 import { BlockEditorPage } from '../features/blocks/BlockEditorPage'
 import { BlocksPage } from '../features/blocks/BlocksPage'
 import { FabricPage } from '../features/fabric/FabricPage'
@@ -32,6 +34,8 @@ export function App() {
             <Route path="/blocks/:blockId/guide" element={<BlockGuidePage />} />
             <Route path="/blocks/:blockId/sew" element={<SewingPage />} />
             <Route path="/applique" element={<AppliquePage />} />
+            <Route path="/applique/:designId" element={<DesignEditorPage />} />
+            <Route path="/applique/:designId/print" element={<DesignPrintPage />} />
             <Route path="/quilts" element={<QuiltsPage />} />
             <Route path="/quilts/:quiltId" element={<QuiltEditorPage />} />
             <Route path="/fabric" element={<FabricPage />} />

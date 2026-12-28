@@ -1,8 +1,22 @@
 import type { Library } from '../../data/database'
-import { patchesForBlock } from '../../domain/pieces'
+import {
+  appliqueColors,
+  type Designs,
+  piecePath,
+  placementTransform,
+} from '../../domain/applique'
+import { patchesForBlock, type Point } from '../../domain/pieces'
 import { slotColors } from '../../domain/quiltEditing'
 import { borderRects, cellRect, type Rect, sashingRects } from '../../domain/quiltLayout'
-import type { Block, FabricId, Quilt, SlotId } from '../../domain/types'
+import type {
+  AppliquePiece,
+  AppliquePlacement,
+  Block,
+  FabricId,
+  Quilt,
+  SlotId,
+} from '../../domain/types'
+import { EIGHTHS_PER_INCH } from '../../domain/units'
 import type { Size, Viewport } from '../../ui/canvas/viewport'
 
 export type QuiltLook = 'color' | 'gray' | 'outlines'
@@ -12,13 +26,21 @@ export type Stamps = Map<string, HTMLCanvasElement>
 type Scene = { quilt: Quilt; library: Library; look: QuiltLook }
 type Context = CanvasRenderingContext2D
 
+const savedPaths = new WeakMap<AppliquePiece, Path2D>()
+
 const LINE = 'rgba(73, 58, 49, 0.45)'
 const EMPTY = '#FFFFFF'
 const SMALLEST_STAMP = 64
 const LARGEST_STAMP = 1024
 const STAMP_PIXELS_KEPT = 24_000_000
 
-function drawBlock(context: Context, block: Block, colors: SlotColors | null, size: number) {
+function drawBlock(
+  context: Context,
+  block: Block,
+  designs: Designs,
+  colors: SlotColors | null,
+  size: number,
+) {
   const scale = size / (block.gridSize * block.cell)
   context.strokeStyle = LINE
   context.lineJoin = 'round'
@@ -32,6 +54,45 @@ function drawBlock(context: Context, block: Block, colors: SlotColors | null, si
     }
     context.stroke()
   }
+  const colorOf = colors && ((slotId: string) => colors.get(slotId))
+  for (const placement of block.applique) {
+    drawPlacement(context, placement, designs, colorOf, scale * EIGHTHS_PER_INCH)
+  }
+}
+
+function pathOf(piece: AppliquePiece): Path2D {
+  const saved = savedPaths.get(piece)
+  if (saved) return saved
+  const path = new Path2D(piecePath(piece))
+  savedPaths.set(piece, path)
+  return path
+}
+
+function drawPlacement(
+  context: Context,
+  placement: AppliquePlacement,
+  designs: Designs,
+  colorOf: ((id: string) => string | undefined) | null,
+  pixelsPerInch: number,
+) {
+  const design = designs.get(placement.designId)
+  if (!design) return
+  const colors = colorOf && appliqueColors(design, placement.slotFabrics, colorOf)
+  const { a, b, c, d, e, f } = placementTransform(placement, design)
+  const lineWidth = context.lineWidth
+  context.save()
+  context.scale(pixelsPerInch, pixelsPerInch)
+  context.transform(a, b, c, d, e, f)
+  context.lineWidth = lineWidth / (pixelsPerInch * placement.scale)
+  context.lineJoin = 'round'
+  context.strokeStyle = LINE
+  for (const piece of design.pieces) {
+    const path = pathOf(piece)
+    context.fillStyle = colors?.get(piece.slotId) ?? EMPTY
+    context.fill(path, 'evenodd')
+    context.stroke(path)
+  }
+  context.restore()
 }
 
 function stampSizeFor(size: number): number {
@@ -40,9 +101,16 @@ function stampSizeFor(size: number): number {
   return stampSize
 }
 
-function stampFor(stamps: Stamps, block: Block, colors: SlotColors | null, size: number) {
+function stampFor(
+  stamps: Stamps,
+  block: Block,
+  designs: Designs,
+  colors: SlotColors | null,
+  size: number,
+) {
   const colorKey = colors ? [...colors].join('|') : 'outlines'
-  const key = `${block.id} ${block.updatedAt} ${size} ${colorKey}`
+  const designKey = block.applique.map(({ designId }) => designs.get(designId)?.updatedAt)
+  const key = `${block.id} ${block.updatedAt} ${designKey.join()} ${size} ${colorKey}`
   const existing = stamps.get(key)
   if (existing) {
     stamps.delete(key)
@@ -55,7 +123,7 @@ function stampFor(stamps: Stamps, block: Block, colors: SlotColors | null, size:
   const context = stamp.getContext('2d')
   if (!context) return null
   context.lineWidth = Math.max(1.5, size / 170)
-  drawBlock(context, block, colors, size)
+  drawBlock(context, block, designs, colors, size)
   stamps.set(key, stamp)
   return stamp
 }
@@ -70,6 +138,25 @@ function removeOldStamps(stamps: Stamps, usedCount: number) {
     stamp.height = 0
     stamps.delete(key)
   }
+}
+
+export function paintOutline(
+  context: Context,
+  corners: Point[],
+  view: Viewport,
+  density: number,
+): void {
+  context.save()
+  context.beginPath()
+  for (const { x, y } of corners) {
+    context.lineTo((x - view.x) * view.scale, (y - view.y) * view.scale)
+  }
+  context.closePath()
+  context.strokeStyle = '#BE7B77'
+  context.lineWidth = 2.5 * density
+  context.setLineDash([7 * density, 5 * density])
+  context.stroke()
+  context.restore()
 }
 
 export function paintQuilt(
@@ -124,9 +211,9 @@ export function paintQuilt(
     context.translate(-size / 2, -area.height / 2)
     if (stampSize > LARGEST_STAMP) {
       context.lineWidth = 2
-      drawBlock(context, block, colors, size)
+      drawBlock(context, block, library.designs, colors, size)
     } else {
-      const stamp = stampFor(stamps, block, colors, stampSize)
+      const stamp = stampFor(stamps, block, library.designs, colors, stampSize)
       if (stamp) {
         usedStamps.add(stamp)
         context.drawImage(stamp, 0, 0, size, area.height)
@@ -134,5 +221,14 @@ export function paintQuilt(
     }
     context.restore()
   }
+
+  context.save()
+  context.translate(-view.x * view.scale, -view.y * view.scale)
+  const colorOf =
+    look === 'outlines' ? null : (fabricId: string) => library.fabrics.get(fabricId)?.color
+  for (const placement of quilt.applique) {
+    drawPlacement(context, placement, library.designs, colorOf, view.scale * EIGHTHS_PER_INCH)
+  }
+  context.restore()
   removeOldStamps(stamps, usedStamps.size)
 }

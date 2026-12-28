@@ -1,6 +1,6 @@
 # Decisions
 
-[PLAN.md](../PLAN.md) is the source of truth. This page lists the one place the app differs from it, and the choices it left open.
+[PLAN.md](../PLAN.md) is the source of truth. This page lists the places the app differs from it, and the choices it left open.
 
 ## Different from the plan
 
@@ -53,7 +53,20 @@ Baby and King do not change. Ethan has not confirmed this yet. To go back to the
 - **Own colors.** A block in a quilt shows its own colors until fabrics are chosen for it, so swapping a fabric also works on plain colors.
 - **Deleting a block or fabric used in a quilt** asks first and names the quilts. Those quilts keep looking the same.
 - **New solid colors** picked in the planner are added to the fabric list with 0 yards owned.
-- **Backup files** are now version 2, with quilts. Version 1 files still restore.
+- **Backup files** became version 2, with quilts. Version 1 files still restore.
+
+## Appliqué
+
+- **Measurements on every page.** The plan puts the 6" line on the first page only. The app prints it, and the 1" square, at the bottom of every page, so any page can be checked. That leaves 7½" × 8½" to draw on for letter paper instead of 7½" × 10".
+- **Printer correction.** Each measurement is applied on top of the correction already saved, because that is what the measured page was printed with.
+- **Size warnings.** Narrow parts and small overlaps are warnings only. Nothing stops her from printing.
+- **Curve handles** are stored as distances from their point, so moving a point moves its curve too.
+- **Letters** come from the Nunito Sans outlines, which the SIL Open Font License allows. They are stored in `src/domain/letterShapes.json`. Each letter is a normal piece that can be changed.
+- **Photos** are stored as plain bytes, not a `Blob` as in the plan, because Safari cannot always keep a `Blob`. They are made smaller first, up to 1600 pixels.
+- **Repeated pieces.** Two pieces with the same shape and fabric share one template with a higher quantity. The placement guide tells them apart as 1a and 1b.
+- **Placed designs.** A design added to a block uses the block fabric of the same color, or adds a new one. A design added to a quilt keeps its own colors until fabrics are chosen.
+- **Cutting lists** leave appliqué pieces out and say so. Yardage for them comes with the yardage screen.
+- **Backup files** are now version 3, with designs and photos. Older files still restore.
 
 ## Setup
 

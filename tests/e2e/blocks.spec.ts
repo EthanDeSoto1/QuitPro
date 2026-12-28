@@ -91,9 +91,9 @@ test('builds a Sawtooth Star by touch and finds it again offline', async ({
   await page.getByRole('textbox', { name: 'Block name' }).fill('My star')
   await expect(page.getByText('Saved', { exact: true })).toBeVisible()
 
+  const reopened = await context.newPage()
   await page.close()
   await app.server.stop()
-  const reopened = await context.newPage()
   await reopened.goto(app.url)
   await reopened.getByRole('link', { name: /My star/ }).tap()
   await expect(patchesOf(reopened)).toHaveCount(17)

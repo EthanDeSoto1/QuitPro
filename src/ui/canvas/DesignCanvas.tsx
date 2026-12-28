@@ -7,7 +7,7 @@ type DesignCanvasProps = CanvasGestures & {
   design: Size
   label: string
   isGray?: boolean
-  children: ReactNode
+  children: ReactNode | ((scale: number) => ReactNode)
 }
 
 export function DesignCanvas(props: DesignCanvasProps) {
@@ -30,7 +30,7 @@ export function DesignCanvas(props: DesignCanvasProps) {
         className={`absolute inset-0 h-full w-full touch-none select-none ${isGray ? 'grayscale' : ''}`}
         {...handlers}
       >
-        {view && children}
+        {view && (typeof children === 'function' ? children(view.scale) : children)}
       </svg>
     </div>
   )

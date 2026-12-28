@@ -27,14 +27,18 @@ import type { ScreenPoint } from '../../ui/canvas/viewport'
 import { Dialog } from '../../ui/Dialog'
 import { EditorHeader } from '../../ui/EditorHeader'
 import { EraseIcon, FillRowIcon, PaintIcon, PlaceIcon, RotateIcon } from '../../ui/icons'
+import { PanelTabs } from '../../ui/PanelTabs'
 import { SelectField } from '../../ui/SelectField'
 import { showToast } from '../../ui/toasts'
+import { placementCorners } from '../applique/PlacementOutline'
+import { usePlacements } from '../applique/usePlacements'
 import { pickableFabrics } from '../fabric/FabricField'
 import { FabricPicker } from '../fabric/FabricPicker'
 import { BrushPicker } from './BrushPicker'
 import { FabricsPanel } from './FabricsPanel'
 import { FillDialog } from './FillDialog'
 import { LayoutPanel } from './LayoutPanel'
+import { QuiltAppliquePanel } from './QuiltAppliquePanel'
 import { deleteQuiltWithUndo } from './quiltActions'
 import { QuiltCanvas } from './QuiltCanvas'
 import { describeSize, statusOptions } from './quiltLabels'
@@ -44,7 +48,7 @@ import { blockSizeOf, canResize, findOrMakeResizedBlock } from './resizeBlocks'
 import { SizeDialog } from './SizeDialog'
 
 type Tool = 'place' | 'fillRow' | 'rotate' | 'recolor' | 'clear'
-type Panel = 'blocks' | 'layout' | 'fabrics'
+type Panel = 'blocks' | 'layout' | 'fabrics' | 'applique'
 type OpenDialog =
   | { kind: 'options' | 'fill' | 'fixSizes' }
   | { kind: 'recolor'; place: QuiltPlace }
@@ -55,6 +59,7 @@ const panels: { panel: Panel; label: string }[] = [
   { panel: 'blocks', label: 'Blocks' },
   { panel: 'layout', label: 'Layout' },
   { panel: 'fabrics', label: 'Fabrics' },
+  { panel: 'applique', label: 'Appliqué' },
 ]
 
 const looks: { look: QuiltLook; label: string }[] = [
@@ -92,6 +97,8 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
   const { change, beginGesture, endGesture, cancelGesture, saveNow } = editor.getState()
   const navigate = useNavigate()
   const canvasView = useCanvasView()
+  const { designs } = library
+  const placements = usePlacements({ parent: quilt, designs, change })
 
   const [panel, setPanel] = useState<Panel>('blocks')
   const [tool, setTool] = useState<Tool>('place')
@@ -250,11 +257,19 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
             look={look}
             label={`${quilt.name || 'Unnamed quilt'}, ${quilt.cols} blocks across and ${quilt.rows} down`}
             onDropBlock={dropBlock}
-            onPress={(point) => {
+            outline={
+              panel === 'applique' && placements.chosen
+                ? placementCorners(placements.chosen, designs)
+                : null
+            }
+            onPress={(point, scale) => {
               beginGesture()
-              applyTool(point, false)
+              if (panel === 'applique') placements.press(point, scale)
+              else applyTool(point, false)
             }}
-            onDrag={(point) => applyTool(point, true)}
+            onDrag={(point) =>
+              panel === 'applique' ? placements.drag(point) : applyTool(point, true)
+            }
             onRelease={finishPress}
             onCancel={cancelGesture}
           />
@@ -297,19 +312,7 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
             </div>
           )}
 
-          <div role="group" aria-label="Panel" className="grid grid-cols-3 border-b border-ink/20">
-            {panels.map((choice) => (
-              <button
-                key={choice.panel}
-                type="button"
-                aria-pressed={panel === choice.panel}
-                className={`min-h-11 border-b-3 font-heading text-xl font-bold ${panel === choice.panel ? 'border-rose' : 'border-transparent'}`}
-                onClick={() => setPanel(choice.panel)}
-              >
-                {choice.label}
-              </button>
-            ))}
-          </div>
+          <PanelTabs chosen={panel} tabs={panels} onChoose={setPanel} />
 
           {panel === 'blocks' && (
             <>
@@ -342,6 +345,7 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
                   <BrushPicker
                     blocks={blocks}
                     fabrics={fabrics}
+                    designs={designs}
                     blockSize={blockSize}
                     chosen={brush}
                     onChoose={pickerActions.choose}
@@ -361,6 +365,15 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
           )}
           {panel === 'fabrics' && (
             <FabricsPanel quilt={quilt} library={library} onChange={change} />
+          )}
+          {panel === 'applique' && (
+            <QuiltAppliquePanel
+              quilt={quilt}
+              library={library}
+              placements={placements}
+              change={change}
+              onLeave={saveNow}
+            />
           )}
         </aside>
       </div>
@@ -386,6 +399,7 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
           brushName={nameOfBrush(brush)}
           blocks={blocks}
           fabrics={fabrics}
+          designs={designs}
           blockSize={blockSize}
           onFill={() => {
             change((current) => fillQuilt(current, brush))

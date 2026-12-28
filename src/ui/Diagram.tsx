@@ -1,5 +1,5 @@
 import { isDark } from '../domain/colors'
-import type { DiagramFrame } from '../domain/diagrams'
+import type { DiagramFrame, DiagramShape } from '../domain/diagrams'
 import type { SlotId } from '../domain/types'
 
 type DiagramProps = {
@@ -10,6 +10,12 @@ type DiagramProps = {
 }
 
 const ink = '#493A31'
+
+function shapePath({ points, holes = [] }: DiagramShape): string {
+  return [points, ...holes]
+    .map((ring) => `M${ring.map(({ x, y }) => `${x} ${y}`).join('L')}Z`)
+    .join('')
+}
 
 export function Diagram({ frame, colors, className = '', label }: DiagramProps) {
   const { width, height, shapes, lines, labels, outlines } = frame
@@ -24,9 +30,10 @@ export function Diagram({ frame, colors, className = '', label }: DiagramProps) 
     >
       <g stroke={ink} strokeOpacity="0.7" strokeLinejoin="round">
         {shapes.map((shape, index) => (
-          <polygon
+          <path
             key={index}
-            points={shape.points.map(({ x, y }) => `${x},${y}`).join(' ')}
+            d={shapePath(shape)}
+            fillRule="evenodd"
             fill={colors.get(shape.slotId)}
             vectorEffect="non-scaling-stroke"
           />

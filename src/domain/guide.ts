@@ -1,7 +1,11 @@
 import { type AssemblyPlan, planAssembly, type UnitStep } from './assembly'
 import { type Cut, type CutUse, needsForBlock, planCutting } from './cutting'
+import type { Designs } from './applique'
 import {
+  appliqueFrame,
+  appliqueShapes,
   type DiagramFrame,
+  type DiagramShape,
   finishedUnitFrame,
   fourGeeseFrames,
   halfSquareFrames,
@@ -13,7 +17,7 @@ import {
   threeTriangleFrames,
 } from './diagrams'
 import { countEmptyCells } from './editing'
-import type { Eighths, PiecedBlock, SlotId, Unit } from './types'
+import type { AppliquePlacement, Block, Eighths, PiecedBlock, SlotId, Unit } from './types'
 import { formatInches, formatSize, unfinished } from './units'
 
 export type CutRow = { id: string; quantity: number; size: string; note: string | null }
@@ -198,10 +202,30 @@ function splitSentences(text: string): { title: string; lines: string[] } {
   return { title: title.replace(/\.$/, ''), lines }
 }
 
-export function buildBlockGuide(
+function appliqueStep(
   block: PiecedBlock,
+  placements: AppliquePlacement[],
+  designs: Designs,
+  shapes: DiagramShape[],
+): GuideStep {
+  const names = [...new Set(placements.map(({ designId }) => designs.get(designId)!.name))]
+  return {
+    id: 'applique',
+    title: 'Add the appliqué',
+    lines: [
+      `Print the templates and the placement guide for ${names.join(', ')}. This cutting list does not include the appliqué pieces.`,
+      'Cut on the drawn line. Lay the pieces in place from the bottom layer to the top, then stitch around each edge by machine.',
+    ],
+    frames: [appliqueFrame(block, shapes)],
+    location: null,
+  }
+}
+
+export function buildBlockGuide(
+  block: PiecedBlock & Partial<Pick<Block, 'applique'>>,
   quantity: number,
   directionalSlots: ReadonlySet<SlotId> = new Set(),
+  designs: Designs = new Map(),
 ): GuideResult {
   const emptyCells = countEmptyCells(block)
   if (emptyCells > 0) return { status: 'unfinished', emptyCells }
@@ -226,13 +250,18 @@ export function buildBlockGuide(
     return [{ id, ...text, frames: joinFrames(block, step), location }]
   })
 
+  const placements = (block.applique ?? []).filter(({ designId }) => designs.has(designId))
+  const applique = appliqueShapes(placements, designs, block.slots[0]!.id)
+  if (applique.length > 0) steps.push(appliqueStep(block, placements, designs, applique))
+
+  const picture = labeledBlockFrame(block)
   const finishedSize = block.gridSize * block.cell
   return {
     status: 'ready',
     quantity,
     finishedSize,
     unfinishedSize: unfinished(finishedSize),
-    picture: labeledBlockFrame(block),
+    picture: { ...picture, shapes: [...picture.shapes, ...applique] },
     cutGroups: groupCuts(block, cutting.cuts),
     totalPieces: cutting.cuts.reduce((sum, cut) => sum + cut.quantity, 0),
     steps,

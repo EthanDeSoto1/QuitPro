@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
-import { findBlock, listFabrics } from '../../data/database'
+import { findBlock, listFabrics, readLibrary } from '../../data/database'
 import { buildBlockGuide } from '../../domain/guide'
 import { withFabricColors } from '../blocks/blockSlots'
 
@@ -16,7 +16,11 @@ export function useBlockGuide(blockId: string) {
   const [params, setParams] = useSearchParams()
   const quantity = readQuantity(params.get('blocks'))
   const saved = useLiveQuery(
-    async () => ({ block: await findBlock(blockId), fabrics: await listFabrics() }),
+    async () => ({
+      block: await findBlock(blockId),
+      fabrics: await listFabrics(),
+      designs: (await readLibrary()).designs,
+    }),
     [blockId],
   )
 
@@ -34,7 +38,12 @@ export function useBlockGuide(blockId: string) {
       block,
       name: block.name || 'Unnamed block',
       colors: new Map(block.slots.map((slot) => [slot.id, slot.color])),
-      guide: buildBlockGuide(block, quantity, new Set(directionalSlots.map((slot) => slot.id))),
+      guide: buildBlockGuide(
+        block,
+        quantity,
+        new Set(directionalSlots.map((slot) => slot.id)),
+        saved.designs,
+      ),
     }
   }, [saved, quantity])
 

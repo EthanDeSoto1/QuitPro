@@ -318,6 +318,14 @@ export function countEmptyCells(block: PiecedBlock): number {
   return block.gridSize ** 2 - covered
 }
 
-export function isSlotUsed(block: PiecedBlock, slotId: SlotId): boolean {
-  return block.units.some((unit) => unit.slots.includes(slotId))
+export function isSlotUsed(
+  block: PiecedBlock & Partial<Pick<Block, 'applique'>>,
+  slotId: SlotId,
+): boolean {
+  return (
+    block.units.some((unit) => unit.slots.includes(slotId)) ||
+    (block.applique ?? []).some((placement) =>
+      Object.values(placement.slotFabrics).includes(slotId),
+    )
+  )
 }

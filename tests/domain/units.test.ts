@@ -2,10 +2,12 @@ import { describe, expect, test } from 'vitest'
 import {
   blockSizesForGrid,
   cellForBlockSize,
+  formatDecimalInches,
   formatEighths,
   formatInches,
   formatSize,
   inches,
+  readInches,
 } from '../../src/domain/units'
 
 describe('fraction labels', () => {
@@ -48,4 +50,24 @@ describe('block sizes', () => {
     expect(cellForBlockSize(7, inches(12))).toBeNull()
     expect(cellForBlockSize(2, inches(18))).toBeNull()
   })
+})
+
+test.each([
+  ['6', 6],
+  ['5.75', 5.75],
+  ['5 3/4', 5.75],
+  ['5¾"', 5.75],
+  ['½', 0.5],
+  ['15/16', 0.9375],
+  ['', null],
+  ['six', null],
+  ['3/0', null],
+  ['-2', null],
+])('reads the typed size %s', (typed, size) => {
+  expect(readInches(typed)).toBe(size)
+})
+
+test('a decimal size prints as a fraction when it is one', () => {
+  expect(formatDecimalInches(2.5)).toBe('2½"')
+  expect(formatDecimalInches(2.33)).toBe('2.33"')
 })

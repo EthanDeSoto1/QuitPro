@@ -1,10 +1,10 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
-import { listFabrics, listQuiltsWithFabric, saveFabric, setFabricDeleted } from '../../data/database'
-import type { Fabric, Quilt } from '../../domain/types'
+import { listFabrics, listFabricUses, saveFabric, setFabricDeleted } from '../../data/database'
+import type { Fabric } from '../../domain/types'
 import { formatEighths } from '../../domain/units'
 import { Button } from '../../ui/Button'
-import { DeleteUsedDialog } from '../quilts/DeleteUsedDialog'
+import { DeleteUsedDialog } from '../../ui/DeleteUsedDialog'
 import { Page } from '../../ui/Page'
 import { showToast } from '../../ui/toasts'
 import { FabricDialog } from './FabricDialog'
@@ -12,7 +12,7 @@ import { FabricDialog } from './FabricDialog'
 export function FabricPage() {
   const fabrics = useLiveQuery(listFabrics)
   const [opened, setOpened] = useState<Fabric | 'new' | null>(null)
-  const [inUse, setInUse] = useState<{ fabric: Fabric; quilts: Quilt[] } | null>(null)
+  const [inUse, setInUse] = useState<{ fabric: Fabric; uses: string[] } | null>(null)
 
   const save = async (fabric: Fabric) => {
     try {
@@ -24,9 +24,9 @@ export function FabricPage() {
   }
 
   const askToRemove = async (fabric: Fabric) => {
-    const quilts = await listQuiltsWithFabric(fabric.id)
+    const uses = await listFabricUses(fabric.id)
     setOpened(null)
-    if (quilts.length > 0) setInUse({ fabric, quilts })
+    if (uses.length > 0) setInUse({ fabric, uses })
     else await remove(fabric)
   }
 
@@ -82,7 +82,7 @@ export function FabricPage() {
       {inUse && (
         <DeleteUsedDialog
           name={inUse.fabric.name}
-          quilts={inUse.quilts}
+          uses={inUse.uses}
           onDelete={() => void remove(inUse.fabric)}
           onClose={() => setInUse(null)}
         />

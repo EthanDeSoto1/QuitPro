@@ -7,11 +7,13 @@ import { FabricSwatch } from './FabricSwatch'
 type FabricFieldProps = {
   label: string
   fabricId: FabricId | null
+  ownColor?: string
   allFabrics: ReadonlyMap<FabricId, Fabric>
   onChange: (fabricId: FabricId) => void
 }
 
-export function FabricField({ label, fabricId, allFabrics, onChange }: FabricFieldProps) {
+export function FabricField(props: FabricFieldProps) {
+  const { label, fabricId, ownColor, allFabrics, onChange } = props
   const [isPicking, setIsPicking] = useState(false)
   const fabric = allFabrics.get(fabricId ?? '')
 
@@ -23,7 +25,7 @@ export function FabricField({ label, fabricId, allFabrics, onChange }: FabricFie
         className="mt-1 w-full !justify-start px-2"
         onClick={() => setIsPicking(true)}
       >
-        <FabricSwatch color={fabric?.color} />
+        <FabricSwatch color={fabric?.color ?? ownColor} />
         <span className="truncate">{fabric?.name ?? 'Choose'}</span>
       </Button>
       {isPicking && (

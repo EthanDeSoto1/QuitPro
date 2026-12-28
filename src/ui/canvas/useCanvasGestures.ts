@@ -17,8 +17,8 @@ export type CanvasView = {
 }
 
 export type CanvasGestures = {
-  onPress: (point: ScreenPoint) => void
-  onDrag: (point: ScreenPoint) => void
+  onPress: (point: ScreenPoint, scale: number) => void
+  onDrag: (point: ScreenPoint, scale: number) => void
   onRelease: () => void
   onCancel: () => void
 }
@@ -87,7 +87,7 @@ export function useCanvasGestures<T extends HTMLElement | SVGElement>(
 
   const startEdit = (event: PointerEvent) => {
     activity.current = { kind: 'edit', pointerId: event.pointerId }
-    onPress(designPoint(event))
+    onPress(designPoint(event), latest.current.view!.scale)
   }
 
   const cancelEdit = () => {
@@ -124,7 +124,9 @@ export function useCanvasGestures<T extends HTMLElement | SVGElement>(
     const current = activity.current
     if (current.kind === 'edit' && current.pointerId === event.pointerId) {
       const steps = event.nativeEvent.getCoalescedEvents?.() ?? []
-      for (const step of steps.length > 0 ? steps : [event.nativeEvent]) onDrag(designPoint(step))
+      for (const step of steps.length > 0 ? steps : [event.nativeEvent]) {
+        onDrag(designPoint(step), latest.current.view!.scale)
+      }
       return
     }
     if (current.kind !== 'navigate' || !touches.current.has(event.pointerId)) return

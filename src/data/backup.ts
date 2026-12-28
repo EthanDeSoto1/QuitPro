@@ -1,10 +1,32 @@
-import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate'
+import {
+  strFromU8,
+  strToU8,
+  type Unzipped,
+  unzipSync,
+  type Zippable,
+  zipSync,
+} from 'fflate'
 import { z } from 'zod'
-import type { Block, Fabric, Quilt, RecordBase, Settings } from '../domain/types'
-import { blockSchema, fabricSchema, quiltSchema, settingsSchema } from './schemas'
+import type {
+  AppliqueDesign,
+  Block,
+  Fabric,
+  Photo,
+  Quilt,
+  RecordBase,
+  Settings,
+} from '../domain/types'
+import {
+  appliqueDesignSchema,
+  blockSchema,
+  fabricSchema,
+  photoDetailsSchema,
+  quiltSchema,
+  settingsSchema,
+} from './schemas'
 
 const BACKUP_FILE = 'quiltpro.json'
-const FORMAT_VERSION = 2
+const FORMAT_VERSION = 3
 const REMINDER_DAYS = 14
 const DAY = 24 * 60 * 60 * 1000
 
@@ -12,6 +34,8 @@ export type AppData = {
   blocks: Block[]
   fabrics: Fabric[]
   quilts: Quilt[]
+  designs: AppliqueDesign[]
+  photos: Photo[]
   settings: Settings
 }
 export type Backup = AppData & { createdAt: string }
@@ -26,48 +50,65 @@ const headerSchema = z.object({ app: z.literal('QuiltPro'), formatVersion: z.num
 
 const backupSchema = z.strictObject({
   app: z.literal('QuiltPro'),
-  formatVersion: z.literal([1, FORMAT_VERSION]),
+  formatVersion: z.literal([1, 2, FORMAT_VERSION]),
   createdAt: z.iso.datetime(),
   blocks: z.array(blockSchema),
   fabrics: z.array(fabricSchema),
   quilts: z.array(quiltSchema).default([]),
+  designs: z.array(appliqueDesignSchema).default([]),
+  photos: z.array(photoDetailsSchema).default([]),
   settings: settingsSchema,
 })
 
+function photoPath(id: string): string {
+  return `photos/${id}.jpg`
+}
+
 export function packBackup(data: AppData, createdAt: string): Uint8Array<ArrayBuffer> {
-  const { blocks, fabrics, quilts, settings } = data
+  const { photos, ...records } = data
   const content = {
     app: 'QuiltPro',
     formatVersion: FORMAT_VERSION,
     createdAt,
-    blocks,
-    fabrics,
-    quilts,
-    settings,
+    ...records,
+    photos: photos.map(({ bytes: _, ...details }) => details),
   }
-  return new Uint8Array(zipSync({ [BACKUP_FILE]: strToU8(JSON.stringify(content)) }))
+  const files: Zippable = { [BACKUP_FILE]: strToU8(JSON.stringify(content)) }
+  for (const photo of photos) files[photoPath(photo.id)] = [photo.bytes, { level: 0 }]
+  return new Uint8Array(zipSync(files))
 }
 
-function readContent(bytes: Uint8Array): unknown {
+function openFile(file: Uint8Array): { files: Unzipped; content: unknown } | null {
   try {
-    const file = unzipSync(bytes)[BACKUP_FILE]
-    return file ? JSON.parse(strFromU8(file)) : null
+    const files = unzipSync(file)
+    const main = files[BACKUP_FILE]
+    return main ? { files, content: JSON.parse(strFromU8(main)) } : null
   } catch {
     return null
   }
 }
 
-export function readBackup(bytes: Uint8Array): BackupReading {
-  const content = readContent(bytes)
-  const header = headerSchema.safeParse(content)
-  if (!header.success) return { status: 'failed', reason: 'notABackup' }
+function attachPhotos(details: Omit<Photo, 'bytes'>[], files: Unzipped): Photo[] | null {
+  const photos = details.flatMap((photo) => {
+    const bytes = files[photoPath(photo.id)]
+    return bytes ? [{ ...photo, bytes: new Uint8Array(bytes) }] : []
+  })
+  return photos.length === details.length ? photos : null
+}
+
+export function readBackup(file: Uint8Array): BackupReading {
+  const opened = openFile(file)
+  const header = headerSchema.safeParse(opened?.content)
+  if (!opened || !header.success) return { status: 'failed', reason: 'notABackup' }
   if (header.data.formatVersion > FORMAT_VERSION) {
     return { status: 'failed', reason: 'madeByNewerApp' }
   }
-  const result = backupSchema.safeParse(content)
+  const result = backupSchema.safeParse(opened.content)
   if (!result.success) return { status: 'failed', reason: 'damaged' }
-  const { createdAt, blocks, fabrics, quilts, settings } = result.data
-  return { status: 'ready', backup: { createdAt, blocks, fabrics, quilts, settings } }
+  const { app: _, formatVersion: __, photos: details, ...records } = result.data
+  const photos = attachPhotos(details, opened.files)
+  if (!photos) return { status: 'failed', reason: 'damaged' }
+  return { status: 'ready', backup: { ...records, photos } }
 }
 
 export function recordsToMerge<T extends RecordBase>(current: T[], incoming: T[]): T[] {

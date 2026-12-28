@@ -1,14 +1,16 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { listBlocks, listFabrics, saveBlock } from '../../data/database'
+import { listBlocks, readLibrary, saveBlock } from '../../data/database'
 import { copyBlock } from '../../data/records'
+import type { Designs } from '../../domain/applique'
 import { countEmptyCells } from '../../domain/editing'
 import type { Block } from '../../domain/types'
 import { formatInches } from '../../domain/units'
 import { Button } from '../../ui/Button'
 import { Page } from '../../ui/Page'
 import { showToast } from '../../ui/toasts'
+import { pickableFabrics } from '../fabric/FabricField'
 import { BlockPicture } from './BlockPicture'
 import { withFabricColors } from './blockSlots'
 import { NewBlockDialog } from './NewBlockDialog'
@@ -18,7 +20,7 @@ import { useDeleteBlock } from './useDeleteBlock'
 export function BlocksPage() {
   const [openDialog, setOpenDialog] = useState<'new' | 'starters' | null>(null)
   const blocks = useLiveQuery(listBlocks)
-  const fabrics = useLiveQuery(listFabrics)
+  const library = useLiveQuery(readLibrary)
   const navigate = useNavigate()
   const { askToDelete, deleteDialog } = useDeleteBlock()
 
@@ -47,10 +49,11 @@ export function BlocksPage() {
       )}
 
       <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
-        {blocks?.map((block) => (
+        {library && blocks?.map((block) => (
           <BlockCard
             key={block.id}
-            block={withFabricColors(block, fabrics ?? [])}
+            block={withFabricColors(block, pickableFabrics(library.fabrics))}
+            designs={library.designs}
             onDelete={() => void askToDelete(block)}
           />
         ))}
@@ -67,7 +70,9 @@ export function BlocksPage() {
   )
 }
 
-function BlockCard({ block, onDelete }: { block: Block; onDelete: () => void }) {
+type BlockCardProps = { block: Block; designs: Designs; onDelete: () => void }
+
+function BlockCard({ block, designs, onDelete }: BlockCardProps) {
   const name = block.name || 'Unnamed block'
   const isUnfinished = countEmptyCells(block) > 0
   const saveCopy = () => {
@@ -78,7 +83,7 @@ function BlockCard({ block, onDelete }: { block: Block; onDelete: () => void }) 
   return (
     <li className="flex flex-col rounded-xl border border-ink/15 bg-white p-3">
       <Link to={`/blocks/${block.id}`} className="block flex-1">
-        <BlockPicture block={block} />
+        <BlockPicture block={block} designs={designs} />
         <span className="mt-2 block font-semibold break-words">{name}</span>
         <span className="text-sm">
           {formatInches(block.gridSize * block.cell)}

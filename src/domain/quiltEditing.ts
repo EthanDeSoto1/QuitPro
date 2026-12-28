@@ -1,6 +1,7 @@
+import { type Designs, isSlotInDesign } from './applique'
 import { turn } from './pieces'
 import type { QuiltPlace } from './quiltLayout'
-import type { Block, Fabric, FabricId, Quilt, QuiltCell, SlotId } from './types'
+import type { AppliquePlacement, Block, Fabric, FabricId, Quilt, QuiltCell, SlotId } from './types'
 
 export type QuiltBrush =
   | { kind: 'block'; blockId: string }
@@ -49,6 +50,7 @@ export function quiltUsesFabric(quilt: Quilt, fabricId: FabricId): boolean {
     quilt.sashing?.fabricId,
     quilt.sashing?.cornerstoneFabricId,
     ...quilt.borders.map((border) => border.fabricId),
+    ...quilt.applique.flatMap((placement) => Object.values(placement.slotFabrics)),
     quilt.bindingFabricId,
     quilt.backingFabricId,
   ].includes(fabricId)
@@ -148,8 +150,11 @@ function fabricUse(fabric: Fabric): FabricUse {
   return { key: fabric.id, fabricId: fabric.id, name: fabric.name, color: fabric.color }
 }
 
-export function slotsInUse(block: Pick<Block, 'slots' | 'units'>): SlotId[] {
-  const used = new Set(block.units.flatMap((unit) => unit.slots))
+export function slotsInUse(block: Pick<Block, 'slots' | 'units' | 'applique'>): SlotId[] {
+  const used = new Set([
+    ...block.units.flatMap((unit) => unit.slots),
+    ...block.applique.flatMap((placement) => Object.values(placement.slotFabrics)),
+  ])
   return block.slots.map((slot) => slot.id).filter((slotId) => used.has(slotId))
 }
 
@@ -163,10 +168,28 @@ export function slotColors(
   )
 }
 
+export function placementUses(
+  placement: AppliquePlacement,
+  fabrics: Lookup<Fabric>,
+  designs: Designs,
+): { slotId: SlotId; slotName: string; use: FabricUse }[] {
+  const design = designs.get(placement.designId)
+  if (!design) return []
+  return design.slots
+    .filter((slot) => isSlotInDesign(design, slot.id))
+    .map(({ id, label, color }) => {
+      const fabric = fabrics.get(placement.slotFabrics[id] ?? '')
+      const name = label || `Fabric ${id}`
+      const own = { key: `color:${color}`, fabricId: null, name, color }
+      return { slotId: id, slotName: name, use: fabric ? fabricUse(fabric) : own }
+    })
+}
+
 export function fabricsInQuilt(
   quilt: Quilt,
   blocks: Lookup<Block>,
   fabrics: Lookup<Fabric>,
+  designs: Designs = new Map(),
 ): FabricUse[] {
   const uses = new Map<string, FabricUse>()
   const add = (use: FabricUse) => {
@@ -182,6 +205,9 @@ export function fabricsInQuilt(
     if (block) slotsInUse(block).forEach((slotId) => add(slotUse(cell, block, slotId, fabrics)))
     addFabric(cell.plainFabricId)
   }
+  for (const placement of quilt.applique) {
+    placementUses(placement, fabrics, designs).forEach(({ use }) => add(use))
+  }
   addFabric(quilt.sashing?.fabricId)
   addFabric(quilt.sashing?.cornerstoneFabricId)
   quilt.borders.forEach((border) => addFabric(border.fabricId))
@@ -196,6 +222,7 @@ export function swapFabric(
   toId: FabricId,
   blocks: Lookup<Block>,
   fabrics: Lookup<Fabric>,
+  designs: Designs = new Map(),
 ): Quilt {
   const swapId = <T extends FabricId | null>(fabricId: T): T | FabricId =>
     fabricId === fromKey ? toId : fabricId
@@ -212,8 +239,18 @@ export function swapFabric(
     return { ...cell, slotFabrics: { ...cell.slotFabrics, ...changes } }
   }
 
+  const swapPlacement = (placement: AppliquePlacement): AppliquePlacement => {
+    const swapped = placementUses(placement, fabrics, designs).filter(
+      ({ use }) => use.key === fromKey,
+    )
+    if (swapped.length === 0) return placement
+    const changes = Object.fromEntries(swapped.map(({ slotId }) => [slotId, toId]))
+    return { ...placement, slotFabrics: { ...placement.slotFabrics, ...changes } }
+  }
+
   return {
     ...editCells(quilt, swapCell),
+    applique: quilt.applique.map(swapPlacement),
     sashing: quilt.sashing && {
       ...quilt.sashing,
       fabricId: swapId(quilt.sashing.fabricId),
