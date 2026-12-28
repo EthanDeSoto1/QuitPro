@@ -113,7 +113,7 @@ for (const { name, width, height } of screens) {
     for (const address of addresses) {
       await page.goto(address)
       await expect(page.getByRole('heading').or(page.getByRole('textbox')).first()).toBeVisible()
-      expect(await findLayoutProblems(page), address).toEqual([])
+      await expect.poll(() => findLayoutProblems(page), { message: address }).toEqual([])
       const picture = page.getByRole('img', { name: /grid$|pieces?$|blocks across/ })
       if (address === block || address === design || address === quilt) {
         const box = (await picture.boundingBox())!

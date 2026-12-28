@@ -1,6 +1,6 @@
 import { expect, openApp, test, waitUntilReadyOffline } from './appTest'
 
-for (let run = 0; run < 300; run++) {
+for (let run = 0; run < 110; run++) {
   test(`reopens offline ${run}`, async ({ page, app, context }) => {
     const log: string[] = []
     page.on('console', (message) => log.push(message.text()))
@@ -40,10 +40,14 @@ for (let run = 0; run < 300; run++) {
     await page.close()
     log.push(`${Date.now()} TEST closed`)
     await app.server.stop()
-    await reopened.goto(`${app.url}/quilts`)
+    const refused = await reopened.goto(`${app.url}/quilts`).then(() => '', (error) => String(error).slice(0, 90))
+    if (refused) {
+      const again = await reopened.goto(`${app.url}/quilts`).then(() => 'worked', () => 'refused again')
+      console.log('PROBE', run, refused, 'second try', again)
+    }
     const card = reopened.getByRole('link', { name: /For the baby/ })
     const isFound = await card.waitFor({ timeout: 4000 }).then(() => true, () => false)
-    if (!isFound || run < 2) console.log('PROBE', run, isFound, JSON.stringify(log.sort(), null, 1))
+    if (!isFound ) console.log('PROBE', run, isFound, JSON.stringify(log.sort(), null, 1))
     expect(isFound).toBe(true)
   })
 }

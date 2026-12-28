@@ -22,6 +22,4 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps webkit
-      - run: npm run test:e2e -- --project=ipad --project=ipad-landscape --project=iphone --grep-invert reopens
-      - if: always()
-        run: npx playwright test probe --project=ipad --workers=4 --timeout 40000
+      - run: npm run test:e2e -- --project=ipad --project=ipad-landscape --project=iphone
