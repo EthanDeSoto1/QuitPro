@@ -153,6 +153,16 @@ export function slotsInUse(block: Pick<Block, 'slots' | 'units'>): SlotId[] {
   return block.slots.map((slot) => slot.id).filter((slotId) => used.has(slotId))
 }
 
+export function slotColors(
+  cell: Pick<QuiltCell, 'slotFabrics'>,
+  block: Pick<Block, 'slots'>,
+  fabrics: Lookup<Fabric>,
+): Map<SlotId, string> {
+  return new Map(
+    block.slots.map(({ id }) => [id, slotUse(cell, block, id, fabrics).color]),
+  )
+}
+
 export function fabricsInQuilt(
   quilt: Quilt,
   blocks: Lookup<Block>,
