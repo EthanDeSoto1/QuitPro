@@ -1,6 +1,6 @@
 import { expect, openApp, test, waitUntilReadyOffline } from './appTest'
 
-for (let run = 0; run < 60; run++) {
+for (let run = 0; run < 160; run++) {
   test(`reopens offline ${run}`, async ({ page, app, context }) => {
     await openApp(page, app.url)
     await waitUntilReadyOffline(page)
@@ -8,8 +8,34 @@ for (let run = 0; run < 60; run++) {
     await page.getByRole('button', { name: 'New quilt', exact: true }).tap()
     await page.getByRole('button', { name: /^Baby/ }).tap()
     await page.getByRole('button', { name: 'Start planning', exact: true }).tap()
+    await page.evaluate(() => {
+      const log: string[] = []
+      ;(window as any).log = log
+      const start = performance.now()
+      const add = (text: string) => log.push(`${Math.round(performance.now() - start)} ${text}`)
+      const status = document.querySelector('header [role=status]')!
+      new MutationObserver(() => add(`status ${status.textContent}`)).observe(status, {
+        childList: true, characterData: true, subtree: true,
+      })
+      document.addEventListener('input', (e) => add(`input ${(e.target as HTMLInputElement).value}`), true)
+      ;(window as any).add = add
+    })
     await page.getByRole('textbox', { name: 'Quilt name' }).fill('For the baby')
     await expect(page.getByText('Saved', { exact: true })).toBeVisible()
+    const before = await page.evaluate(async () => {
+      ;(window as any).add('checked')
+      const log = [...(window as any).log]
+      const value = document.querySelector<HTMLInputElement>('header input')!.value
+      const status = document.querySelector('header [role=status]')!.textContent
+      const names = await new Promise((done) => {
+        const request = indexedDB.open('quiltpro')
+        request.onsuccess = () => {
+          const all = request.result.transaction('quilts').objectStore('quilts').getAll()
+          all.onsuccess = () => { done(all.result.map((q) => q.name)); request.result.close() }
+        }
+      })
+      return { log, value, status, names }
+    })
     const reopened = await context.newPage()
     const events: string[] = []
     reopened.on('console', (message) => events.push(`console ${message.text()}`))
@@ -47,7 +73,7 @@ for (let run = 0; run < 60; run++) {
     })
     await reopened.waitForTimeout(3000)
     const isLate = await card.isVisible()
-    console.log('PROBE', run, JSON.stringify({ state, isLate, events }, null, 1))
+    console.log('PROBE', run, JSON.stringify({ before, state, isLate }, null, 1))
     expect(isFound).toBe(true)
   })
 }
