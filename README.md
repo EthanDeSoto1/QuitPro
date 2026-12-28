@@ -32,7 +32,7 @@ Open <http://localhost:4173>. After the first load you can stop the command and 
 | `npm run typecheck` | Checks the types |
 | `npm run test:e2e` | Tests the built app in Safari's engine at iPad and iPhone size. Run `npm run build` and `npx playwright install webkit chromium` first |
 
-GitHub runs all of these on every pull request.
+Run these before merging. GitHub does not run them by itself. The `Checks` workflow is switched off, and can be started by hand once it is switched on again.
 
 ## Try it on the iPad before the server is back
 

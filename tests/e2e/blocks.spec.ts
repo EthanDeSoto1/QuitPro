@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, openApp, test, waitUntilReadyOffline } from './appTest'
+import { expect, openApp, test, waitUntilReadyOffline, waitUntilSaved } from './appTest'
 
 const canvasOf = (page: Page) => page.getByRole('img', { name: /by \d grid/ })
 const patchesOf = (page: Page) => canvasOf(page).locator('polygon')
@@ -89,10 +89,9 @@ test('builds a Sawtooth Star by touch and finds it again offline', async ({
   await expect(page.getByText('Every cell is filled')).toBeVisible()
   await expect(patchesOf(page)).toHaveCount(17)
   await page.getByRole('textbox', { name: 'Block name' }).fill('My star')
-  await expect(page.getByText('Saved', { exact: true })).toBeVisible()
+  await waitUntilSaved(page)
 
   const reopened = await context.newPage()
-  await page.close()
   await app.server.stop()
   await reopened.goto(app.url)
   await reopened.getByRole('link', { name: /My star/ }).tap()

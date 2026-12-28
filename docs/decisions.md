@@ -72,6 +72,8 @@ Baby and King do not change. Ethan has not confirmed this yet. To go back to the
 
 ## Fabric photos and yardage
 
+- **HEIC photos** open with the browser when it can, as Safari does. Elsewhere `libheif-js` reads them, in a worker so the screen stays responsive. It is saved with the rest of the app for offline use and adds about 2 MB. Its license is the LGPL, which allows this because it is used unchanged as its own file.
+- **iPhone colors.** iPhone photos use the Display P3 colors. The HEIC reader looks for that profile, so fabrics do not turn out duller than they are.
 - **Photos without a size** are shown as if they were 8" wide, with a "Size not set" badge.
 - **Prints stay upright inside a block** and turn with the block in the quilt, because that is what happens to a sewn block. Diagrams in the instructions use the photo's average color, so the seams stay easy to see.
 - **One fabric in several places.** Pieces, borders and binding are added up and rounded once. Backing is rounded to a quarter yard on its own first, then added.

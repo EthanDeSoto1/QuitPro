@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import type { Page } from '@playwright/test'
 import { PDFDocument } from 'pdf-lib'
-import { expect, openApp, test } from './appTest'
+import { expect, openApp, test, waitUntilSaved } from './appTest'
 
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: true })
@@ -88,7 +88,7 @@ for (const { name, width, height } of screens) {
     await openApp(page, app.url)
     await planBabyQuilt(page)
     await fillQuilt(page)
-    await expect(page.getByText('Saved', { exact: true })).toBeVisible()
+    await waitUntilSaved(page)
     const quilt = page.url()
     await page.getByRole('link', { name: 'Appliqué' }).tap()
     await button(page, 'New design').tap()
@@ -113,7 +113,7 @@ for (const { name, width, height } of screens) {
     for (const address of addresses) {
       await page.goto(address)
       await expect(page.getByRole('heading').or(page.getByRole('textbox')).first()).toBeVisible()
-      expect(await findLayoutProblems(page), address).toEqual([])
+      await expect.poll(() => findLayoutProblems(page), { message: address }).toEqual([])
       const picture = page.getByRole('img', { name: /grid$|pieces?$|blocks across/ })
       if (address === block || address === design || address === quilt) {
         const box = (await picture.boundingBox())!

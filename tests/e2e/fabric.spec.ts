@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, openApp, test } from './appTest'
+import { expect, openApp, test, waitUntilReadyOffline } from './appTest'
 
 const button = (page: Page, name: string | RegExp) =>
   page.getByRole('button', { name, exact: true })
@@ -80,6 +80,44 @@ test('a measured photo shows its print at the right size in a quilt', async ({ p
   await page.getByRole('dialog').getByRole('button', { name: /^Use only/ }).tap()
   await expect.poll(() => countStripes(page)).toBeGreaterThan(28)
   expect(await countStripes(page)).toBeLessThan(44)
+})
+
+test('opens an iPhone photo with no network, the right way up', async ({ page, app }) => {
+  await openApp(page, app.url)
+  await waitUntilReadyOffline(page)
+  await app.server.stop()
+  await page.getByRole('link', { name: 'Fabric' }).tap()
+  await page.getByLabel('Photo of the fabric').setInputFiles('tests/e2e/fixtures/stripes.heic')
+  await expect(page.getByRole('heading', { name: 'Measure the photo' })).toBeVisible()
+  const photo = page.getByRole('dialog').locator('svg image')
+  await expect(photo).toHaveAttribute('width', '1200')
+  await expect(photo).toHaveAttribute('height', '900')
+  const colors = await photo.evaluate(async (element) => {
+    const image = new Image()
+    image.src = element.getAttribute('href')!
+    await image.decode()
+    const canvas = document.createElement('canvas')
+    canvas.width = image.width
+    canvas.height = image.height
+    const context = canvas.getContext('2d')!
+    context.drawImage(image, 0, 0)
+    return [50, 150, 1150].map((x) => context.getImageData(x, 450, 1, 1).data[0]!)
+  })
+  expect(colors[0]).toBeLessThan(60)
+  expect(colors[1]).toBeGreaterThan(220)
+  expect(colors[2]).toBeGreaterThan(220)
+})
+
+test('says so when a file is not a picture', async ({ page, app }) => {
+  await openApp(page, app.url)
+  await page.getByRole('link', { name: 'Fabric' }).tap()
+  await page.getByLabel('Photo of the fabric').setInputFiles({
+    name: 'broken.heic',
+    mimeType: 'image/heic',
+    buffer: Buffer.from('\0\0\0\x18ftypheic\0\0\0\0not a picture'),
+  })
+  await expect(page.getByText('That picture could not be opened')).toBeVisible()
+  await expect(button(page, 'Add a photo')).toBeEnabled()
 })
 
 test('a photo without a ruler works as a preview until its size is set', async ({ page, app }) => {
