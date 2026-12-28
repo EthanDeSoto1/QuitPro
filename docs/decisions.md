@@ -39,7 +39,14 @@ Baby and King do not change. Ethan has not confirmed this yet. To go back to the
 - **Starter blocks.** The 14 blocks are a proposal until she picks her own. They are all in `src/features/blocks/starterBlocks.json`, and `tests/golden/starter-blocks-expected.json` holds their checked answers.
 - **Updates.** The update banner stays hidden while a design is open.
 
+## Block instructions
+
+- **Sewing methods.** The plan names the methods but not the wording for each unit. The app describes the usual way to sew the pieces the cutting list gives. The wording lives in `src/domain/guide.ts` and still needs a quilter to sew from it.
+- **Ticked steps** are kept on this device only and are not part of a backup.
+- **PDF text** uses the standard PDF fonts, so letters they lack, such as emoji in a block name, are left out.
+- **Buttons never sit on top of the design,** because they would cover cells on a phone.
+
 ## Setup
 
 - `@vitejs/plugin-react`, `@tailwindcss/vite` and the `@types` packages are not named in the plan. They are the standard connectors for tools that are.
-- The two fonts are stored as files, so they needed no extra package. Nunito Sans has no single characters for ⅛, ⅜, ⅝ and ⅞, so cutting lists should write them as `7⁄8` with the font's fraction feature.
+- The two fonts are stored as files, so they needed no extra package. Nunito Sans has no single characters for ⅛, ⅜, ⅝ and ⅞, so `src/ui/Fractions.tsx` writes them as `7⁄8` with the font's fraction feature.

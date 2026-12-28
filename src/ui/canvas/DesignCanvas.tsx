@@ -10,7 +10,15 @@ import {
   zoomAt,
 } from './viewport'
 
+export type CanvasView = {
+  movedView: Viewport | null
+  setMovedView: (view: Viewport | null) => void
+  isPencilMode: boolean
+  setIsPencilMode: (isPencilMode: boolean) => void
+}
+
 type DesignCanvasProps = {
+  canvasView: CanvasView
   design: Size
   label: string
   isGray?: boolean
@@ -25,14 +33,31 @@ type Activity = { kind: 'idle' } | { kind: 'edit'; pointerId: number } | { kind:
 
 const WHEEL_SPEED = 0.002
 
+export function useCanvasView(): CanvasView {
+  const [movedView, setMovedView] = useState<Viewport | null>(null)
+  const [isPencilMode, setIsPencilMode] = useState(false)
+  return { movedView, setMovedView, isPencilMode, setIsPencilMode }
+}
+
+export function CanvasControls({ canvasView }: { canvasView: CanvasView }) {
+  const { movedView, setMovedView, isPencilMode, setIsPencilMode } = canvasView
+  return (
+    <>
+      {isPencilMode && <Button onClick={() => setIsPencilMode(false)}>Use finger</Button>}
+      <Button disabled={!movedView} onClick={() => setMovedView(null)}>
+        Fit
+      </Button>
+    </>
+  )
+}
+
 export function DesignCanvas(props: DesignCanvasProps) {
+  const { movedView, setMovedView, isPencilMode, setIsPencilMode } = props.canvasView
   const { design, label, isGray = false, children, onPress, onDrag, onRelease, onCancel } = props
   const svgRef = useRef<SVGSVGElement>(null)
   const touches = useRef(new Map<number, ScreenPoint>())
   const activity = useRef<Activity>({ kind: 'idle' })
   const [screen, setScreen] = useState<Size | null>(null)
-  const [movedView, setMovedView] = useState<Viewport | null>(null)
-  const [isPencilMode, setIsPencilMode] = useState(false)
 
   const view = screen && (movedView ?? fitViewport(design, screen))
   const latest = useRef({ view, screen, design })
@@ -66,9 +91,9 @@ export function DesignCanvas(props: DesignCanvasProps) {
       observer.disconnect()
       svg.removeEventListener('wheel', zoomWithWheel)
     }
-  }, [])
+  }, [setMovedView])
 
-  useEffect(() => setMovedView(null), [design.width, design.height])
+  useEffect(() => setMovedView(null), [design.width, design.height, setMovedView])
 
   const designPoint = (event: { clientX: number; clientY: number }) =>
     toDesignPoint(latest.current.view!, screenPoint(event, svgRef.current!))
@@ -154,10 +179,6 @@ export function DesignCanvas(props: DesignCanvasProps) {
       >
         {view && children}
       </svg>
-      <div className="pointer-events-none absolute inset-x-2 bottom-2 flex justify-end gap-2 *:pointer-events-auto">
-        {isPencilMode && <Button onClick={() => setIsPencilMode(false)}>Use finger</Button>}
-        {movedView && <Button onClick={() => setMovedView(null)}>Fit to screen</Button>}
-      </div>
     </div>
   )
 }

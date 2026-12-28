@@ -27,7 +27,7 @@ import {
 import type { Block, BlockSlot, SlotId } from '../../domain/types'
 import { formatInches } from '../../domain/units'
 import { Button } from '../../ui/Button'
-import { DesignCanvas } from '../../ui/canvas/DesignCanvas'
+import { CanvasControls, DesignCanvas, useCanvasView } from '../../ui/canvas/DesignCanvas'
 import type { ScreenPoint } from '../../ui/canvas/viewport'
 import {
   BackIcon,
@@ -86,6 +86,7 @@ export function BlockEditor({ original }: { original: Block }) {
   const [isGray, setIsGray] = useState(false)
   const [editedSlot, setEditedSlot] = useState<BlockSlot | null>(null)
   const [isShowingOptions, setIsShowingOptions] = useState(false)
+  const canvasView = useCanvasView()
   const placedIds = useRef(new Set<string>())
 
   useSaveOnLeave(saveNow)
@@ -203,6 +204,11 @@ export function BlockEditor({ original }: { original: Block }) {
     }
   }
 
+  const openGuide = async () => {
+    await saveNow()
+    await navigate(`/blocks/${block.id}/guide`)
+  }
+
   const deleteBlock = async () => {
     await saveNow()
     await deleteBlockWithUndo(block)
@@ -236,11 +242,15 @@ export function BlockEditor({ original }: { original: Block }) {
           <RedoIcon />
         </Button>
         <Button onClick={() => setIsShowingOptions(true)}>Options</Button>
+        <Button tone="confirm" className="!text-lg" onClick={() => void openGuide()}>
+          Instructions
+        </Button>
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col landscape:flex-row">
         <div className="min-h-0 min-w-0 flex-1">
           <DesignCanvas
+            canvasView={canvasView}
             design={{ width: size, height: size }}
             label={`${block.name || 'Unnamed block'}, ${block.gridSize} by ${block.gridSize} grid`}
             isGray={isGray}
@@ -267,9 +277,12 @@ export function BlockEditor({ original }: { original: Block }) {
                   : `${emptyCells} empty ${emptyCells === 1 ? 'cell' : 'cells'}`}
               </span>
             </p>
-            <Button isSelected={isGray} onClick={() => setIsGray(!isGray)}>
-              Gray
-            </Button>
+            <div className="flex gap-2">
+              <CanvasControls canvasView={canvasView} />
+              <Button isSelected={isGray} onClick={() => setIsGray(!isGray)}>
+                Gray
+              </Button>
+            </div>
           </div>
 
           <div role="group" aria-label="Fabrics" className="flex flex-wrap gap-2">

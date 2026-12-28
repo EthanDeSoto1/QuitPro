@@ -66,7 +66,8 @@ To publish a new version later, pull the changes and run `npm ci` and `npm run b
 | `src/domain` | Quilt math. Plain functions with no screens and no browser features |
 | `src/app` | The frame around every screen: tabs, update banner, install guide |
 | `src/data` | Saving on the device, undo and redo, backup and restore |
-| `src/features` | One folder for each tab |
+| `src/pdf` | Printed guides |
+| `src/features` | One folder for each tab, and the block instructions in `guide` |
 | `src/ui` | Shared buttons, icons, fonts and colors |
 | `tests/golden` | Hand-checked blocks and quilts |
 | `tests/domain` | Tests for each math file, including random designs |

@@ -152,7 +152,7 @@ test('two fingers zoom without drawing, and a resting palm draws nothing', async
   ])
   await expect(patchesOf(page)).toHaveCount(0)
   expect(await viewBox()).not.toBe(fitted)
-  await page.getByRole('button', { name: 'Fit to screen' }).tap()
+  await page.getByRole('button', { name: 'Fit', exact: true }).tap()
   expect(await viewBox()).toBe(fitted)
 
   await sendPointers(page, [
