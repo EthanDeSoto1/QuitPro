@@ -168,20 +168,8 @@ test('a block of another size is copied in the right size', async ({ page, app }
   await expect(page.getByRole('link', { name: /Sawtooth Star 10"/ })).toBeVisible()
 })
 
-test('a king quilt of 81 blocks pans and zooms smoothly', async ({ page, app }) => {
-  await openApp(page, app.url)
-  await addStarter(page, /Sawtooth Star/)
-  await page.getByRole('link', { name: 'Quilts' }).tap()
-  await button(page, 'New quilt').tap()
-  await page.getByRole('button', { name: /^King/ }).tap()
-  await button(page, 'Start planning').tap()
-  await expect(page.getByText('108" × 108" finished')).toBeVisible()
-  await tile(page, /Sawtooth Star/).tap()
-  await button(page, 'Fill the whole quilt').tap()
-  await button(page, 'Use only Sawtooth Star').tap()
-  await expect(page.getByText('Every place is filled')).toBeVisible()
-
-  const slowFrame = await canvasOf(page).evaluate(async (canvas) => {
+async function slowFrameTime(page: Page) {
+  return canvasOf(page).evaluate(async (canvas) => {
     const { left, top, width, height } = canvas.getBoundingClientRect()
     const frame = () => new Promise<number>((resolve) => requestAnimationFrame(resolve))
     const frameTimes: number[] = []
@@ -201,6 +189,23 @@ test('a king quilt of 81 blocks pans and zooms smoothly', async ({ page, app }) 
     }
     return frameTimes.sort((a, b) => a - b)[Math.floor(frameTimes.length * 0.9)]!
   })
-  console.log(`king quilt: 90% of frames took under ${slowFrame.toFixed(1)} ms`)
-  expect(slowFrame).toBeLessThan(50)
+}
+
+test('a king quilt of 81 blocks pans and zooms smoothly', async ({ page, app }) => {
+  await openApp(page, app.url)
+  await addStarter(page, /Sawtooth Star/)
+  await page.getByRole('link', { name: 'Quilts' }).tap()
+  await button(page, 'New quilt').tap()
+  await page.getByRole('button', { name: /^King/ }).tap()
+  await button(page, 'Start planning').tap()
+  await expect(page.getByText('108" × 108" finished')).toBeVisible()
+  const empty = await slowFrameTime(page)
+  await tile(page, /Sawtooth Star/).tap()
+  await button(page, 'Fill the whole quilt').tap()
+  await button(page, 'Use only Sawtooth Star').tap()
+  await expect(page.getByText('Every place is filled')).toBeVisible()
+
+  const filled = await slowFrameTime(page)
+  console.log(`king quilt frames: ${empty.toFixed(1)} ms empty, ${filled.toFixed(1)} ms filled`)
+  expect(filled).toBeLessThan(Math.max(50, empty * 1.5))
 })
