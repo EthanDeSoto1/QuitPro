@@ -79,6 +79,15 @@ Baby and King do not change. Ethan has not confirmed this yet. To go back to the
 - **Taking fabric off the stash** is offered when a quilt goes from planning to cutting. The app does not remember that it was done, so the yardage screen warns once a quilt is past planning.
 - **Backup files** are now version 4, with mirrored repeats. Older files still restore.
 
+## Whole-quilt instructions
+
+- **Cutting matches the sewing steps.** Units are planned one block design at a time, then the cuts are added up. Flying geese from two different blocks are never pooled into one group of four, because the steps for each block could not say so.
+- **Same fabric in two slots.** Slots that use the same fabric in the quilt count as one, so the guide never tells two identical fabrics apart.
+- **Pressing.** Rows without sashing press left and right in turn, as in a block. With sashing, seams press toward the strips. Borders press toward the border.
+- **Borders and binding.** Border strips join with straight seams and binding strips with diagonal seams, because that is what the yardage counts.
+- **Appliqué on the quilt** goes on after the borders. Its place is given from the raw left and top edges, to the nearest ⅛".
+- **Steps show only once every place is filled.** The fabric table always shows.
+
 ## Setup
 
 - `@vitejs/plugin-react`, `@tailwindcss/vite` and the `@types` packages are not named in the plan. They are the standard connectors for tools that are.

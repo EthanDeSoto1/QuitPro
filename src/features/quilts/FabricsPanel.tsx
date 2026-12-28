@@ -11,9 +11,10 @@ type FabricsPanelProps = {
   quilt: Quilt
   library: Library
   onChange: (edit: (quilt: Quilt) => Quilt) => void
+  onSeeYardage: () => void
 }
 
-export function FabricsPanel({ quilt, library, onChange }: FabricsPanelProps) {
+export function FabricsPanel({ quilt, library, onChange, onSeeYardage }: FabricsPanelProps) {
   const [swapped, setSwapped] = useState<FabricUse | null>(null)
   const { blocks, fabrics, designs } = library
   const uses = fabricsInQuilt(quilt, blocks, fabrics, designs)
@@ -63,6 +64,8 @@ export function FabricsPanel({ quilt, library, onChange }: FabricsPanelProps) {
           />
         </div>
       </section>
+
+      <Button onClick={onSeeYardage}>See how much fabric to buy</Button>
 
       {swapped && (
         <FabricPicker

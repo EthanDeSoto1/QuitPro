@@ -9,8 +9,8 @@ import { PrintsProvider } from '../features/fabric/prints'
 import { BlockGuidePage } from '../features/guide/BlockGuidePage'
 import { SewingPage } from '../features/guide/SewingPage'
 import { QuiltEditorPage } from '../features/quilts/QuiltEditorPage'
+import { QuiltGuidePage } from '../features/quilts/QuiltGuidePage'
 import { QuiltsPage } from '../features/quilts/QuiltsPage'
-import { YardagePage } from '../features/quilts/YardagePage'
 import { SettingsPage } from '../features/settings/SettingsPage'
 import { ToastArea } from '../ui/toasts'
 import { BackupReminder } from './BackupReminder'
@@ -41,7 +41,7 @@ export function App() {
               <Route path="/applique/:designId/print" element={<DesignPrintPage />} />
               <Route path="/quilts" element={<QuiltsPage />} />
               <Route path="/quilts/:quiltId" element={<QuiltEditorPage />} />
-              <Route path="/quilts/:quiltId/yardage" element={<YardagePage />} />
+              <Route path="/quilts/:quiltId/guide" element={<QuiltGuidePage />} />
               <Route path="/fabric" element={<FabricPage />} />
               <Route
                 path="/settings"

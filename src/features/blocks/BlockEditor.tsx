@@ -260,7 +260,7 @@ export function BlockEditor({ original }: { original: Block }) {
           </DesignCanvas>
         </div>
 
-        <aside className="flex max-h-[48%] shrink-0 flex-col gap-4 overflow-y-auto border-t border-ink/15 p-3 landscape:max-h-none landscape:w-84 landscape:border-t-0 landscape:border-l">
+        <aside className="flex h-[46%] shrink-0 flex-col gap-4 overflow-y-auto border-t border-ink/15 p-3 landscape:h-auto landscape:w-84 landscape:border-t-0 landscape:border-l">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-semibold">
               {formatInches(size)} block, {formatInches(block.cell)} cells

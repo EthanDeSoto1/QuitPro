@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from '../ui/Button'
+import { useIsEditorOpen } from './useIsEditorOpen'
 
 function needsInstallGuide(): boolean {
   const isAppleTouchDevice =
@@ -11,7 +12,8 @@ function needsInstallGuide(): boolean {
 
 export function InstallGuide() {
   const [isVisible, setIsVisible] = useState(needsInstallGuide)
-  if (!isVisible) return null
+  const isEditorOpen = useIsEditorOpen()
+  if (!isVisible || isEditorOpen) return null
 
   return (
     <section

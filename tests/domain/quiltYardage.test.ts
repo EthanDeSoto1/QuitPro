@@ -148,4 +148,35 @@ describe('yardage for a whole quilt', () => {
     expect(need(4)).toEqual({ status: 'ready', eighthYards: 4 })
     expect(need(5)).toEqual({ status: 'ready', eighthYards: 6 })
   })
+
+  test('blocks are cut one design at a time, so the cuts match the steps for each block', () => {
+    const [red, blue, cream] = ['Red', 'Blue', 'Cream'].map((name) => fabric(name))
+    const quilt = newQuilt('Two', { rows: 1, cols: 2, blockSize: inches(12) })
+    const goose: Block = {
+      ...star,
+      id: 'goose',
+      gridSize: 2,
+      cell: inches(6),
+      units: [
+        { id: 'g1', kind: 'flyingGeese', row: 0, col: 0, rowSpan: 1, colSpan: 2, rotation: 0, slots: ['A', 'A', 'B'] },
+        { id: 'g2', kind: 'flyingGeese', row: 1, col: 0, rowSpan: 1, colSpan: 2, rotation: 0, slots: ['A', 'A', 'B'] },
+      ],
+    }
+    quilt.cells = quilt.cells.map((cell, index) => ({
+      ...cell,
+      blockId: index === 0 ? 'goose' : 'other',
+      slotFabrics: { A: red!.id, B: cream!.id },
+    }))
+    const other = { ...goose, id: 'other' }
+    const uses = plan(quilt, [goose, other], [red!, blue!, cream!]).pieceCuts.map(({ use }) => use)
+    expect(new Set(uses)).toEqual(new Set(['singleGooseCenter', 'singleGooseCorners']))
+  })
+
+  test('two slots with the same fabric become one', () => {
+    const red = fabric('Red')
+    const result = plan(starQuilt(1, 1, [red, red, red, red]), [star], [red])
+    const [group] = result.blockGroups
+    expect(group!.block.slots).toHaveLength(1)
+    expect(new Set(group!.block.units.flatMap((unit) => unit.slots)).size).toBe(1)
+  })
 })

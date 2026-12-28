@@ -234,9 +234,9 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
     }
   }
 
-  const openYardage = async () => {
+  const openGuide = async () => {
     await saveNow()
-    await navigate(`/quilts/${quilt.id}/yardage`)
+    await navigate(`/quilts/${quilt.id}/guide`)
   }
 
   const changeStatus = async (status: QuiltStatus) => {
@@ -264,8 +264,8 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
         namePlaceholder="Unnamed quilt"
       >
         <Button onClick={() => setDialog({ kind: 'options' })}>Options</Button>
-        <Button tone="confirm" className="!text-lg" onClick={() => void openYardage()}>
-          Yardage
+        <Button tone="confirm" className="!text-lg" onClick={() => void openGuide()}>
+          Instructions
         </Button>
       </EditorHeader>
 
@@ -296,7 +296,7 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
           />
         </div>
 
-        <aside className="flex max-h-[48%] shrink-0 flex-col gap-4 overflow-y-auto border-t border-ink/15 p-3 landscape:max-h-none landscape:w-84 landscape:border-t-0 landscape:border-l">
+        <aside className="flex h-[46%] shrink-0 flex-col gap-4 overflow-y-auto border-t border-ink/15 p-3 landscape:h-auto landscape:w-84 landscape:border-t-0 landscape:border-l">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-semibold">
               {describeSize(quilt)} finished
@@ -385,7 +385,12 @@ export function QuiltEditor({ original, library }: { original: Quilt; library: L
             />
           )}
           {panel === 'fabrics' && (
-            <FabricsPanel quilt={quilt} library={library} onChange={change} />
+            <FabricsPanel
+              quilt={quilt}
+              library={library}
+              onChange={change}
+              onSeeYardage={() => void openGuide()}
+            />
           )}
           {panel === 'applique' && (
             <QuiltAppliquePanel

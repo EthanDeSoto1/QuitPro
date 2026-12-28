@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useNavigate, useParams } from 'react-router'
-import type { BlockGuide, GuideStep } from '../../domain/guide'
+import type { BlockGuide } from '../../domain/guide'
 import type { SlotId } from '../../domain/types'
 import { formatInches } from '../../domain/units'
 import { Button } from '../../ui/Button'
@@ -11,6 +11,7 @@ import { shareFile } from '../../ui/shareFile'
 import { showToast } from '../../ui/toasts'
 import { GuideProblem } from './GuideProblem'
 import { QuantityField } from './QuantityField'
+import { StepCard } from './StepCard'
 import { useBlockGuide } from './useBlockGuide'
 import { useGuidePdf } from './useGuidePdf'
 
@@ -165,39 +166,5 @@ function Swatch({ color }: { color: string }) {
       className="size-7 shrink-0 rounded border border-ink/30"
       style={{ backgroundColor: color }}
     />
-  )
-}
-
-type StepCardProps = { step: GuideStep; number: number; colors: SlotColors }
-
-function StepCard({ step, number, colors }: StepCardProps) {
-  return (
-    <li className="rounded-xl border border-ink/15 bg-white p-4 sm:p-5">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h3 className="font-body text-xl">
-            <Fractions>{`${number}. ${step.title}`}</Fractions>
-          </h3>
-          {step.lines.map((line) => (
-            <p key={line} className="mt-1">
-              <Fractions>{line}</Fractions>
-            </p>
-          ))}
-        </div>
-        {step.location && (
-          <Diagram
-            frame={step.location}
-            colors={colors}
-            label="Where it goes in the block"
-            className="w-20 shrink-0"
-          />
-        )}
-      </div>
-      <div className="mt-4 flex flex-wrap items-center gap-6">
-        {step.frames.map((frame, index) => (
-          <Diagram key={index} frame={frame} colors={colors} className="h-32 max-w-full" />
-        ))}
-      </div>
-    </li>
   )
 }

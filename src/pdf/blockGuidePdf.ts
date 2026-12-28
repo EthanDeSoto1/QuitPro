@@ -55,11 +55,12 @@ function drawCuts(pdf: PdfWriter, guide: BlockGuide): void {
   for (const group of guide.cutGroups) drawCutGroup(pdf, group)
 }
 
-function drawCutGroup(pdf: PdfWriter, group: CutGroup): void {
+export function drawCutGroup(pdf: PdfWriter, group: CutGroup): void {
   pdf.keepTogether(44)
   pdf.y -= 20
   pdf.drawSwatch(group.color, pdf.left, pdf.y - 2, 12)
-  const [title = ''] = pdf.wrap(`${group.slotId}  ${group.name}`, pdf.contentWidth - 20, 12, 'bold')
+  const groupTitle = group.slotId ? `${group.slotId}  ${group.name}` : group.name
+  const [title = ''] = pdf.wrap(groupTitle, pdf.contentWidth - 20, 12, 'bold')
   pdf.writeAt(title, pdf.left + 20, pdf.y, 12, 'bold')
   pdf.y -= 6
   for (const row of group.rows) {
@@ -73,7 +74,7 @@ function drawCutGroup(pdf: PdfWriter, group: CutGroup): void {
   pdf.y -= 8
 }
 
-function drawStep(pdf: PdfWriter, step: GuideStep, number: number, colors: SlotColors): void {
+export function drawStep(pdf: PdfWriter, step: GuideStep, number: number, colors: SlotColors): void {
   const textX = pdf.left + 26
   const textWidth = pdf.contentWidth - 26 - (step.location ? LOCATION_SIZE + 16 : 0)
   const title = { size: 13, font: 'bold', x: textX, width: textWidth, gap: 2 } as const
@@ -86,6 +87,7 @@ function drawStep(pdf: PdfWriter, step: GuideStep, number: number, colors: SlotC
 
   const slotWidth = (pdf.contentWidth - 26 - FRAME_GAP * 2) / 3
   const frameHeight = Math.max(
+    0,
     ...step.frames.map(({ width, height }) =>
       Math.min(MAX_FRAME_HEIGHT, (slotWidth * height) / width),
     ),

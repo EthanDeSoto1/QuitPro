@@ -128,7 +128,7 @@ test('shows what to buy and takes used fabric off the stash', async ({ page, app
   await page.getByRole('button', { name: /^Star.*Swap/ }).tap()
   await page.getByRole('dialog').getByRole('button', { name: 'Barn red' }).tap()
 
-  await button(page, 'Yardage').tap()
+  await button(page, 'See how much fabric to buy').tap()
   await expect(page.getByRole('row', { name: /Barn red 1 yd 1 yd Nothing/ })).toBeVisible()
   await expect(page.getByRole('row', { name: /Background.* 1\s*¼ yd 0 yd 1\s*¼ yd/ })).toBeVisible()
   await expect(page.getByRole('row', { name: /Backing.* 2\s*½ yd/ })).toBeVisible()

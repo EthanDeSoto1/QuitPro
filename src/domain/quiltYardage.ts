@@ -6,12 +6,14 @@ import type {
   AppliqueDesign,
   AppliquePlacement,
   Block,
+  BlockSlot,
   Eighths,
   Fabric,
   FabricId,
   Quilt,
   QuiltCell,
   Settings,
+  SlotId,
 } from './types'
 import { EIGHTHS_PER_INCH, HALF_INCH } from './units'
 import {
@@ -47,6 +49,7 @@ export type FabricNeed = {
 export type QuiltPlan = {
   size: QuiltSize
   uses: ReadonlyMap<string, FabricUse>
+  blockGroups: BlockGroup[]
   pieceCuts: Cut[]
   sashingCuts: Cut[]
   appliqueCuts: Cut[]
@@ -103,10 +106,14 @@ function shapeCuts(
   })
 }
 
-type SameBlocks = { block: Block; cell: QuiltCell; quantity: number }
+export type BlockGroup = {
+  block: Block
+  keys: ReadonlyMap<SlotId, string>
+  quantity: number
+}
 
-function groupBlocks(quilt: Quilt, library: YardageLibrary): SameBlocks[] {
-  const groups = new Map<string, SameBlocks>()
+function groupBlocks(quilt: Quilt, library: YardageLibrary): BlockGroup[] {
+  const groups = new Map<string, BlockGroup>()
   for (const cell of quilt.cells) {
     const block = library.blocks.get(cell.blockId ?? '')
     if (!block) continue
@@ -114,9 +121,43 @@ function groupBlocks(quilt: Quilt, library: YardageLibrary): SameBlocks[] {
     const groupKey = [block.id, ...keys].join('|')
     const group = groups.get(groupKey)
     if (group) group.quantity += 1
-    else groups.set(groupKey, { block, cell, quantity: 1 })
+    else groups.set(groupKey, { ...withOneSlotPerFabric(block, cell, library), quantity: 1 })
   }
   return [...groups.values()]
+}
+
+function withOneSlotPerFabric(
+  block: Block,
+  cell: QuiltCell,
+  { fabrics }: YardageLibrary,
+): Pick<BlockGroup, 'block' | 'keys'> {
+  const firstSlots = new Map<string, SlotId>()
+  const newIds = new Map<SlotId, SlotId>()
+  const slots: BlockSlot[] = []
+  for (const slot of block.slots) {
+    const use = slotUse(cell, block, slot.id, fabrics)
+    const first = firstSlots.get(use.key)
+    newIds.set(slot.id, first ?? slot.id)
+    if (first) continue
+    firstSlots.set(use.key, slot.id)
+    slots.push({ ...slot, label: use.name, color: use.color, defaultFabricId: use.fabricId })
+  }
+  const firstId = slots[0]!.id
+  const newId = (slotId: SlotId | undefined) => newIds.get(slotId ?? '') ?? firstId
+  return {
+    keys: new Map([...firstSlots].map(([key, slotId]) => [slotId, key])),
+    block: {
+      ...block,
+      slots,
+      units: block.units.map((unit) => ({ ...unit, slots: unit.slots.map(newId) })),
+      applique: block.applique.map((placement) => ({
+        ...placement,
+        slotFabrics: Object.fromEntries(
+          Object.entries(placement.slotFabrics).map(([id, slotId]) => [id, newId(slotId)]),
+        ),
+      })),
+    },
+  }
 }
 
 export function planQuilt(
@@ -142,39 +183,44 @@ export function planQuilt(
     color: '#FFFFFF',
   }
 
-  const unitNeeds: UnitNeed[] = []
+  const groupNeeds: UnitNeed[][] = []
   const shapes: Cut[] = []
   const unfinishedBlocks = new Set<string>()
+  const blockGroups = groupBlocks(quilt, library)
 
-  for (const { block, cell, quantity } of groupBlocks(quilt, library)) {
+  for (const { block, keys, quantity } of blockGroups) {
     if (countEmptyCells(block) > 0) {
       unfinishedBlocks.add(block.name || 'Unnamed block')
       continue
     }
-    const keyForSlot = (slotId: string) => add(slotUse(cell, block, slotId, fabrics))
-    unitNeeds.push(...needsForBlock(block, quantity, keyForSlot))
+    const keyForSlot = (slotId: SlotId) => {
+      const { label, color, defaultFabricId } = block.slots.find(({ id }) => id === slotId)!
+      return add({ key: keys.get(slotId)!, fabricId: defaultFabricId, name: label, color })
+    }
+    groupNeeds.push(needsForBlock(block, quantity, keyForSlot))
     for (const placement of block.applique) {
       const design = designs.get(placement.designId)
       if (!design) continue
       shapes.push(
-        ...shapeCuts(design, placement.scale, quantity, (designSlot) => {
-          const blockSlot = placement.slotFabrics[designSlot]
-          return keyForSlot(blockSlot ?? block.slots[0]!.id)
-        }),
+        ...shapeCuts(design, placement.scale, quantity, (designSlot) =>
+          keyForSlot(placement.slotFabrics[designSlot] ?? block.slots[0]!.id),
+        ),
       )
     }
   }
 
-  for (const cell of quilt.cells) {
-    if (blocks.has(cell.blockId ?? '') || !cell.plainFabricId) continue
-    unitNeeds.push({
-      kind: 'square',
-      width: quilt.blockSize,
-      height: quilt.blockSize,
-      fabrics: [addFabric(cell.plainFabricId, noFabric)],
-      quantity: 1,
-    })
-  }
+  const plainSquares = quilt.cells
+    .filter((cell) => !blocks.has(cell.blockId ?? '') && cell.plainFabricId)
+    .map(
+      (cell): UnitNeed => ({
+        kind: 'square',
+        width: quilt.blockSize,
+        height: quilt.blockSize,
+        fabrics: [addFabric(cell.plainFabricId, noFabric)],
+        quantity: 1,
+      }),
+    )
+  groupNeeds.push(plainSquares)
 
   for (const placement of quilt.applique) {
     const design = designs.get(placement.designId)
@@ -186,7 +232,7 @@ export function planQuilt(
       .filter(({ fabricId }) => fabrics.get(fabricId ?? '')?.directional)
       .map(({ key }) => key),
   )
-  const { cuts: pieceCuts, unsupported } = cutsWithoutGuessing(unitNeeds, directional)
+  const { cuts: pieceCuts, unsupported } = cutsWithoutGuessing(groupNeeds, directional)
 
   const { sashing } = quilt
   const strips = sashing
@@ -257,6 +303,7 @@ export function planQuilt(
   return {
     size,
     uses,
+    blockGroups,
     pieceCuts,
     sashingCuts: combineCuts(strips),
     appliqueCuts,
@@ -286,19 +333,22 @@ function quiltShapeCuts(
 }
 
 function cutsWithoutGuessing(
-  needs: UnitNeed[],
+  groups: UnitNeed[][],
   directional: ReadonlySet<string>,
 ): { cuts: Cut[]; unsupported: ReadonlySet<string> } {
-  const plan = planCutting(needs, directional)
-  if (plan.status === 'ready') return { cuts: plan.cuts, unsupported: new Set() }
-  const unsupported = new Set(plan.fabricIds)
+  const unsupported = new Set(
+    groups.flatMap((needs) => {
+      const plan = planCutting(needs, directional)
+      return plan.status === 'notSupported' ? plan.fabricIds : []
+    }),
+  )
   const others = new Set([...directional].filter((key) => !unsupported.has(key)))
-  const otherPlan = planCutting(needs, others)
-  if (otherPlan.status !== 'ready') throw new Error('The cutting plan could not be made')
-  return {
-    cuts: otherPlan.cuts.filter((cut) => !unsupported.has(cut.fabricId)),
-    unsupported,
-  }
+  const cuts = groups.flatMap((needs) => {
+    const plan = planCutting(needs, others)
+    if (plan.status !== 'ready') throw new Error('The cutting plan could not be made')
+    return plan.cuts.filter((cut) => !unsupported.has(cut.fabricId))
+  })
+  return { cuts: combineCuts(cuts), unsupported }
 }
 
 export type StashChange = { fabricId: FabricId; before: number; after: number }
