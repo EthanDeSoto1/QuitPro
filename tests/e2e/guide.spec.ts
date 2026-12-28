@@ -45,6 +45,33 @@ test('ticked steps are still ticked after the app is reopened', async ({ page, a
   await expect(page.getByText('0 of 6 done')).toBeVisible()
 })
 
+test('ticking everything brings up congratulations and what to do next', async ({ page, app }) => {
+  await openStarterGuide(page, app.url, /Nine Patch/)
+  await page.getByRole('button', { name: 'Start sewing' }).tap()
+  const boxes = page.getByRole('checkbox')
+  await expect(boxes).toHaveCount(6)
+  for (let index = 0; index < 6; index++) {
+    await expect(page.getByRole('dialog')).toBeHidden()
+    await boxes.nth(index).tap()
+  }
+  const dialog = page.getByRole('dialog', { name: 'Congratulations!' })
+  await expect(dialog).toContainText('Your Nine Patch block is finished.')
+  await dialog.getByRole('button', { name: 'Close' }).tap()
+  await expect(page.getByText('6 of 6 done')).toBeVisible()
+
+  await page.reload()
+  const finished = page.getByRole('region', { name: 'Finished' })
+  await expect(finished).toBeVisible()
+  await expect(dialog).toBeHidden()
+  await finished.getByRole('button', { name: 'Sew it again' }).tap()
+  await expect(page.getByText('0 of 6 done')).toBeVisible()
+  await expect(finished).toBeHidden()
+
+  for (let index = 0; index < 6; index++) await boxes.nth(index).tap()
+  await dialog.getByRole('button', { name: 'Back to my blocks' }).tap()
+  await expect(page.getByRole('link', { name: /Nine Patch/ })).toBeVisible()
+})
+
 test('an unfinished block says what is missing', async ({ page, app }) => {
   await openApp(page, app.url)
   await page.getByRole('button', { name: 'New block' }).tap()
