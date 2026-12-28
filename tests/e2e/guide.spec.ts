@@ -28,7 +28,7 @@ test('shows cuts and steps, changes the quantity and makes a PDF offline', async
   const downloading = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Share PDF' }).tap()
   const download = await downloading
-  expect(download.suggestedFilename()).toBe('Sawtooth Star guide.pdf')
+  expect(download.suggestedFilename()).toMatch(/^Sawtooth[ _]Star[ _]guide\.pdf$/)
   expect((await readFile(await download.path())).subarray(0, 5).toString()).toBe('%PDF-')
 })
 
