@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import type { Page } from '@playwright/test'
 import { PDFDocument } from 'pdf-lib'
 import { fitViewport } from '../../src/ui/canvas/viewport'
-import { expect, openApp, test, waitUntilReadyOffline } from './appTest'
+import { expect, openApp, test, waitUntilReadyOffline, waitUntilSaved } from './appTest'
 
 type Point = { x: number; y: number }
 
@@ -71,11 +71,10 @@ test('draws pieces, cuts a hole and keeps them offline', async ({ page, app, con
 
   await addLetters(page, 'Ro')
   await expect(layers(page).getByRole('button')).toHaveCount(3)
-  await expect(page.getByText('Saved', { exact: true })).toBeVisible()
+  await waitUntilSaved(page)
 
   const address = page.url()
   const reopened = await context.newPage()
-  await page.close()
   await app.server.stop()
   await reopened.goto(address)
   await expect(layers(reopened).getByRole('button')).toHaveCount(3)
@@ -127,7 +126,7 @@ test('places a design on a block and a quilt', async ({ page, app }) => {
   await openApp(page, app.url)
   await startDesign(page, 'Name')
   await addLetters(page, 'Ro')
-  await expect(page.getByText('Saved', { exact: true })).toBeVisible()
+  await waitUntilSaved(page)
 
   await page.getByRole('link', { name: 'Blocks' }).tap()
   await button(page, 'Starter blocks').tap()

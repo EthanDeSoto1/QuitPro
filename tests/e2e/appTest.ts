@@ -14,6 +14,12 @@ export async function waitUntilReadyOffline(page: Page) {
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
 }
 
+export async function waitUntilSaved(page: Page) {
+  const nextFrame = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+  await page.evaluate(nextFrame)
+  await expect(page.getByText('Saved', { exact: true })).toBeVisible()
+}
+
 export async function openApp(page: Page, url: string) {
   await page.goto(url)
   const notNow = page.getByRole('button', { name: 'Not now' })

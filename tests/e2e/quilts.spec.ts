@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 import { fitViewport } from '../../src/ui/canvas/viewport'
-import { expect, openApp, test, waitUntilReadyOffline } from './appTest'
+import { expect, openApp, test, waitUntilReadyOffline, waitUntilSaved } from './appTest'
 
 const canvasOf = (page: Page) => page.getByRole('img', { name: /blocks across/ })
 const button = (page: Page, name: string | RegExp) =>
@@ -93,10 +93,9 @@ test('plans a quilt by touch and finds it again offline', async ({ page, app, co
   await page.getByLabel('Where is this quilt now?').selectOption('Sewing')
   await button(page, 'Close').tap()
   await page.getByRole('textbox', { name: 'Quilt name' }).fill('For the baby')
-  await expect(page.getByText('Saved', { exact: true })).toBeVisible()
+  await waitUntilSaved(page)
 
   const reopened = await context.newPage()
-  await page.close()
   await app.server.stop()
   await reopened.goto(`${app.url}/quilts`)
   const card = reopened.getByRole('link', { name: /For the baby/ })
@@ -208,4 +207,14 @@ test('a king quilt of 81 blocks pans and zooms smoothly', async ({ page, app }) 
   const filled = await slowFrameTime(page)
   console.log(`king quilt frames: ${empty.toFixed(1)} ms empty, ${filled.toFixed(1)} ms filled`)
   expect(filled).toBeLessThan(Math.max(50, empty * 1.5))
+})
+
+test('keeps a change made just before the app is closed', async ({ page, app, context }) => {
+  await openApp(page, app.url)
+  await startBabyQuilt(page)
+  await page.getByRole('textbox', { name: 'Quilt name' }).fill('Last moment')
+  const reopened = await context.newPage()
+  await page.close({ runBeforeUnload: true })
+  await reopened.goto(`${app.url}/quilts`)
+  await expect(reopened.getByRole('link', { name: /Last moment/ })).toBeVisible()
 })
