@@ -90,6 +90,11 @@ function RestoreDialog(props: RestoreDialogProps) {
       here: countVisible(current.blocks),
     },
     {
+      name: 'Appliqué designs',
+      counts: countRestore(current.designs, backup.designs),
+      here: countVisible(current.designs),
+    },
+    {
       name: 'Quilts',
       counts: countRestore(current.quilts, backup.quilts),
       here: countVisible(current.quilts),

@@ -1,3 +1,4 @@
+import type { Designs } from '../../domain/applique'
 import type { QuiltBrush } from '../../domain/quiltEditing'
 import type { Block, Eighths, Fabric } from '../../domain/types'
 import { Button } from '../../ui/Button'
@@ -8,6 +9,7 @@ type FillDialogProps = {
   brushName: string
   blocks: Block[]
   fabrics: Fabric[]
+  designs: Designs
   blockSize: Eighths
   onFill: () => void
   onAlternate: (second: QuiltBrush) => void
@@ -15,7 +17,7 @@ type FillDialogProps = {
 }
 
 export function FillDialog(props: FillDialogProps) {
-  const { brushName, blocks, fabrics, blockSize, onFill, onAlternate, onClose } = props
+  const { brushName, blocks, fabrics, designs, blockSize, onFill, onAlternate, onClose } = props
   return (
     <Dialog title="Fill the quilt" onClose={onClose}>
       <p className="text-lg">This replaces every block in the quilt. Undo brings them back.</p>
@@ -26,6 +28,7 @@ export function FillDialog(props: FillDialogProps) {
       <BrushPicker
         blocks={blocks}
         fabrics={fabrics}
+        designs={designs}
         blockSize={blockSize}
         chosen={null}
         onChoose={onAlternate}

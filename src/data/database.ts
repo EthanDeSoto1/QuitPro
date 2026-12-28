@@ -1,12 +1,14 @@
 import Dexie, { type EntityTable, type Table } from 'dexie'
 import { quiltUsesBlock, quiltUsesFabric } from '../domain/quiltEditing'
-import type { Block, Fabric, Quilt, Settings } from '../domain/types'
+import type { AppliqueDesign, Block, Fabric, Photo, Quilt, Settings } from '../domain/types'
 import { defaultSettings, now } from './records'
 
 type Database = Dexie & {
   blocks: EntityTable<Block, 'id'>
   fabrics: EntityTable<Fabric, 'id'>
   quilts: EntityTable<Quilt, 'id'>
+  designs: EntityTable<AppliqueDesign, 'id'>
+  photos: EntityTable<Photo, 'id'>
   settings: Table<Settings, string>
 }
 
@@ -21,6 +23,8 @@ database.version(1).stores({
 })
 
 database.version(2).stores({ quilts: 'id, updatedAt' })
+
+database.version(3).stores({ designs: 'id, updatedAt', photos: 'id, updatedAt' })
 
 function newestFirst<T extends { updatedAt: string }>(records: T[]): T[] {
   return records.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
@@ -87,22 +91,72 @@ export async function setQuiltDeleted(id: string, isDeleted: boolean): Promise<v
   })
 }
 
-export async function listQuiltsWithBlock(blockId: string): Promise<Quilt[]> {
-  return (await listQuilts()).filter((quilt) => quiltUsesBlock(quilt, blockId))
+export async function listDesigns(): Promise<AppliqueDesign[]> {
+  const designs = await database.designs.filter((design) => design.deletedAt === null).toArray()
+  return newestFirst(designs)
 }
 
-export async function listQuiltsWithFabric(fabricId: string): Promise<Quilt[]> {
-  return (await listQuilts()).filter((quilt) => quiltUsesFabric(quilt, fabricId))
+export async function findDesign(id: string): Promise<AppliqueDesign | null> {
+  const design = await database.designs.get(id)
+  return design && design.deletedAt === null ? design : null
 }
 
-export type Library = { blocks: ReadonlyMap<string, Block>; fabrics: ReadonlyMap<string, Fabric> }
+export async function saveDesign(design: AppliqueDesign): Promise<void> {
+  await database.designs.put({ ...design, updatedAt: now() })
+}
+
+export async function setDesignDeleted(id: string, isDeleted: boolean): Promise<void> {
+  const changedAt = now()
+  await database.designs.update(id, {
+    deletedAt: isDeleted ? changedAt : null,
+    updatedAt: changedAt,
+  })
+}
+
+export async function findPhoto(id: string): Promise<Photo | null> {
+  return (await database.photos.get(id)) ?? null
+}
+
+export async function savePhoto(photo: Photo): Promise<void> {
+  await database.photos.put(photo)
+}
+
+export async function listDesignUses(designId: string): Promise<string[]> {
+  const usesDesign = (record: Block | Quilt) =>
+    record.applique.some((placement) => placement.designId === designId)
+  const blocks = (await listBlocks()).filter(usesDesign)
+  const quilts = (await listQuilts()).filter(usesDesign)
+  return [
+    ...blocks.map((block) => block.name || 'Unnamed block'),
+    ...quilts.map((quilt) => quilt.name || 'Unnamed quilt'),
+  ]
+}
+
+export async function listBlockUses(blockId: string): Promise<string[]> {
+  const quilts = (await listQuilts()).filter((quilt) => quiltUsesBlock(quilt, blockId))
+  return quilts.map((quilt) => quilt.name || 'Unnamed quilt')
+}
+
+export async function listFabricUses(fabricId: string): Promise<string[]> {
+  const quilts = (await listQuilts()).filter((quilt) => quiltUsesFabric(quilt, fabricId))
+  return quilts.map((quilt) => quilt.name || 'Unnamed quilt')
+}
+
+export type Library = {
+  blocks: ReadonlyMap<string, Block>
+  fabrics: ReadonlyMap<string, Fabric>
+  designs: ReadonlyMap<string, AppliqueDesign>
+}
+
+function byId<T extends { id: string }>(records: T[]): ReadonlyMap<string, T> {
+  return new Map(records.map((record) => [record.id, record]))
+}
 
 export async function readLibrary(): Promise<Library> {
-  const blocks = await database.blocks.toArray()
-  const fabrics = await database.fabrics.toArray()
   return {
-    blocks: new Map(blocks.map((block) => [block.id, block])),
-    fabrics: new Map(fabrics.map((fabric) => [fabric.id, fabric])),
+    blocks: byId(await database.blocks.toArray()),
+    fabrics: byId(await database.fabrics.toArray()),
+    designs: byId(await database.designs.toArray()),
   }
 }
 

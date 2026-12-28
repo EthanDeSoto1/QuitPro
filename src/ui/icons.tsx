@@ -144,3 +144,38 @@ export function FillRowIcon() {
     </Icon>
   )
 }
+
+export function DrawIcon() {
+  return (
+    <Icon>
+      <path d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19z" />
+      <path d="M14 6.5l3.5 3.5" />
+    </Icon>
+  )
+}
+
+export function SelectIcon() {
+  return (
+    <Icon>
+      <path d="M6 3.5l12.5 9-5.8 1L9.6 19z" />
+    </Icon>
+  )
+}
+
+export function PointsIcon() {
+  return (
+    <Icon>
+      <path d="M5 17C5 8 11 6 17.5 6" />
+      <path d="M3 15.5h4v4H3zM16 4h4v4h-4z" />
+    </Icon>
+  )
+}
+
+export function HoleIcon() {
+  return (
+    <Icon>
+      <path d="M4 4h16v16H4z" />
+      <circle cx="12" cy="12" r="3.8" strokeDasharray="2.4 2" />
+    </Icon>
+  )
+}

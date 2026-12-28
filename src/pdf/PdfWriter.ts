@@ -1,8 +1,13 @@
 import {
+  clip,
   type Color,
+  endPath,
   PDFDocument,
   type PDFFont,
   type PDFPage,
+  popGraphicsState,
+  pushGraphicsState,
+  rectangle,
   rgb,
   StandardFonts,
 } from 'pdf-lib'
@@ -44,12 +49,21 @@ export function toPdfColor(color: string): Color {
   return rgb(((value >> 16) & 255) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255)
 }
 
+function clockwise(ring: { x: number; y: number }[]) {
+  const doubled = ring.reduce((sum, point, index) => {
+    const next = ring[(index + 1) % ring.length]!
+    return sum + point.x * next.y - next.x * point.y
+  }, 0)
+  return doubled >= 0 ? [...ring] : [...ring].reverse()
+}
+
 export class PdfWriter {
   readonly contentWidth: number
   readonly left = MARGIN
+  readonly pageWidth: number
   y: number
   private page: PDFPage
-  private readonly pageHeight: number
+  readonly pageHeight: number
 
   private constructor(
     private readonly document: PDFDocument,
@@ -58,6 +72,7 @@ export class PdfWriter {
   ) {
     const [width, height] = paperSizes[paper]
     this.contentWidth = width - MARGIN * 2
+    this.pageWidth = width
     this.pageHeight = height
     this.page = document.addPage([width, height])
     this.y = height - MARGIN
@@ -177,6 +192,40 @@ export class PdfWriter {
     this.page.drawRectangle({ x, y, width: size, height: size, borderColor: ink, borderWidth: 0.9 })
   }
 
+  drawPath(
+    points: { x: number; y: number }[],
+    options: { thickness?: number; dash?: number[] } = {},
+  ): void {
+    const path = points
+      .map(({ x, y }, index) => `${index === 0 ? 'M' : 'L'} ${x} ${this.pageHeight - y}`)
+      .join(' ')
+    this.page.drawSvgPath(path, {
+      x: 0,
+      y: this.pageHeight,
+      borderColor: ink,
+      borderWidth: options.thickness ?? 0.8,
+      borderDashArray: options.dash,
+    })
+  }
+
+  drawBox(x: number, y: number, width: number, height: number, isFilled = false): void {
+    this.page.drawRectangle({
+      x,
+      y,
+      width,
+      height,
+      borderColor: ink,
+      borderWidth: 0.8,
+      color: isFilled ? ink : undefined,
+    })
+  }
+
+  drawInside(x: number, y: number, width: number, height: number, draw: () => void): void {
+    this.page.pushOperators(pushGraphicsState(), rectangle(x, y, width, height), clip(), endPath())
+    draw()
+    this.page.pushOperators(popGraphicsState())
+  }
+
   drawRule(): void {
     this.page.drawLine({
       start: { x: this.left, y: this.y },
@@ -200,8 +249,10 @@ export class PdfWriter {
       y: originY - point.y * scale,
     })
 
-    for (const { slotId, points } of frame.shapes) {
-      const path = `M ${points.map(({ x, y }) => `${x * scale} ${y * scale}`).join(' L ')} Z`
+    for (const { slotId, points, holes = [] } of frame.shapes) {
+      const path = [clockwise(points), ...holes.map((hole) => clockwise(hole).reverse())]
+        .map((ring) => `M ${ring.map(({ x, y }) => `${x * scale} ${y * scale}`).join(' L ')} Z`)
+        .join(' ')
       this.page.drawSvgPath(path, {
         x: originX,
         y: originY,
@@ -239,6 +290,10 @@ export class PdfWriter {
     }
   }
 
+  async save(): Promise<Uint8Array<ArrayBuffer>> {
+    return new Uint8Array(await this.document.save())
+  }
+
   async finish(footer: string): Promise<Uint8Array<ArrayBuffer>> {
     const pages = this.document.getPages()
     pages.forEach((page, index) => {
@@ -249,6 +304,6 @@ export class PdfWriter {
       this.writeAt(footerLine, this.left, MARGIN - 8, 9)
       this.writeAt(pageText, this.left + this.contentWidth - width, MARGIN - 8, 9)
     })
-    return new Uint8Array(await this.document.save())
+    return this.save()
   }
 }

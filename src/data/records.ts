@@ -1,5 +1,14 @@
 import { emptyCells } from '../domain/quiltEditing'
-import type { Block, Fabric, PiecedBlock, Quilt, RecordBase, Settings } from '../domain/types'
+import type {
+  AppliqueDesign,
+  Block,
+  Fabric,
+  Photo,
+  PiecedBlock,
+  Quilt,
+  RecordBase,
+  Settings,
+} from '../domain/types'
 import {
   DEFAULT_BINDING_STRIP,
   DEFAULT_EXTRA_PERCENT,
@@ -14,6 +23,7 @@ export const defaultSettings: Settings = {
   bindingStrip: DEFAULT_BINDING_STRIP,
   paper: 'letter',
   printerCorrection: 1,
+  printDirection: null,
   lastBackupAt: null,
 }
 
@@ -66,6 +76,32 @@ export function newQuilt(
 
 export function copyQuilt(quilt: Quilt): Quilt {
   return { ...structuredClone(quilt), ...newRecord(), name: `${quilt.name} copy` }
+}
+
+export function newAppliqueDesign(
+  name: string,
+  size: Pick<AppliqueDesign, 'width' | 'height'>,
+): AppliqueDesign {
+  return {
+    ...newRecord(),
+    name,
+    ...size,
+    slots: [
+      { id: 'A', label: 'Main', color: '#B4535A' },
+      { id: 'B', label: 'Leaves', color: '#6E835C' },
+      { id: 'C', label: 'Center', color: '#D9A441' },
+    ],
+    pieces: [],
+    trace: null,
+  }
+}
+
+export function copyAppliqueDesign(design: AppliqueDesign): AppliqueDesign {
+  return { ...structuredClone(design), ...newRecord(), name: `${design.name} copy` }
+}
+
+export function newPhoto(details: Pick<Photo, 'bytes' | 'width' | 'height'>): Photo {
+  return { ...newRecord(), ...details }
 }
 
 export function newSolidFabric(

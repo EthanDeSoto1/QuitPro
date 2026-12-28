@@ -42,7 +42,7 @@ export function EditorHeader<T extends { name: string }>(props: EditorHeaderProp
   useUndoKeys(undo, redo)
 
   return (
-    <header className="flex flex-wrap items-center gap-2 border-b border-ink/15 px-3 py-2">
+    <header className="flex flex-wrap items-center gap-2 border-b border-ink/15 px-3 py-2 max-sm:gap-1 max-sm:px-2 max-sm:[&_button]:px-2.5">
       <Button className="px-0" aria-label={backLabel} onClick={() => navigate(backTo)}>
         <BackIcon />
       </Button>

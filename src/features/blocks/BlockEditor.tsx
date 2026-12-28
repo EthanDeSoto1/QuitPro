@@ -2,9 +2,10 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { type ReactNode, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useStore } from 'zustand'
-import { listFabrics, saveBlock } from '../../data/database'
+import { readLibrary, saveBlock } from '../../data/database'
 import { createDocumentEditor } from '../../data/documentEditor'
 import { copyBlock, newId } from '../../data/records'
+import type { Designs } from '../../domain/applique'
 import {
   cellAt,
   changeGrid,
@@ -18,6 +19,7 @@ import {
   paintPatch,
   placeUnit,
   repeatQuarter,
+  resizeBlock,
   rotatePlacedUnit,
   setMainSlot,
   type Symmetry,
@@ -40,14 +42,20 @@ import {
   PlaceIcon,
   RotateIcon,
 } from '../../ui/icons'
+import { PanelTabs } from '../../ui/PanelTabs'
 import { showToast } from '../../ui/toasts'
+import { PlacementOutline } from '../applique/PlacementOutline'
+import { usePlacements } from '../applique/usePlacements'
+import { pickableFabrics } from '../fabric/FabricField'
 import { BlockOptionsDialog } from './BlockOptionsDialog'
-import { BlockPatches } from './BlockPicture'
+import { BlockAppliquePanel } from './BlockAppliquePanel'
+import { BlockApplique, BlockPatches } from './BlockPicture'
 import { nextSlot, withFabricColors } from './blockSlots'
 import { PlacePanel } from './PlacePanel'
 import { SlotDialog } from './SlotDialog'
 import { useDeleteBlock } from './useDeleteBlock'
 
+type Panel = 'pieces' | 'applique'
 type Tool = 'place' | 'fillRow' | 'paint' | 'erase' | 'rotate' | 'flip'
 
 const tools: { tool: Tool; label: string; hint: string; icon: ReactNode }[] = [
@@ -69,11 +77,20 @@ const tools: { tool: Tool; label: string; hint: string; icon: ReactNode }[] = [
   { tool: 'flip', label: 'Flip', hint: 'Tap a piece to flip it.', icon: <FlipIcon /> },
 ]
 
+const panels: { panel: Panel; label: string }[] = [
+  { panel: 'pieces', label: 'Pieces' },
+  { panel: 'applique', label: 'Appliqué' },
+]
+
+const noDesigns: Designs = new Map()
+
 export function BlockEditor({ original }: { original: Block }) {
   const [editor] = useState(() => createDocumentEditor(original, saveBlock))
   const block = useStore(editor, (state) => state.document)
   const { change, beginGesture, endGesture, cancelGesture, saveNow } = editor.getState()
-  const fabrics = useLiveQuery(listFabrics) ?? []
+  const library = useLiveQuery(readLibrary)
+  const fabrics = library ? pickableFabrics(library.fabrics) : []
+  const designs = library?.designs ?? noDesigns
   const navigate = useNavigate()
 
   const [tool, setTool] = useState<Tool>('place')
@@ -84,7 +101,9 @@ export function BlockEditor({ original }: { original: Block }) {
   const [isGray, setIsGray] = useState(false)
   const [editedSlot, setEditedSlot] = useState<BlockSlot | null>(null)
   const [isShowingOptions, setIsShowingOptions] = useState(false)
+  const [panel, setPanel] = useState<Panel>('pieces')
   const canvasView = useCanvasView()
+  const placements = usePlacements({ parent: block, designs, change })
   const { askToDelete, deleteDialog } = useDeleteBlock(() => void navigate('/blocks'))
   const placedIds = useRef(new Set<string>())
 
@@ -220,16 +239,23 @@ export function BlockEditor({ original }: { original: Block }) {
             design={{ width: size, height: size }}
             label={`${block.name || 'Unnamed block'}, ${block.gridSize} by ${block.gridSize} grid`}
             isGray={isGray}
-            onPress={(point) => {
+            onPress={(point, scale) => {
               beginGesture()
-              applyTool(point, false)
+              if (panel === 'applique') placements.press(point, scale)
+              else applyTool(point, false)
             }}
-            onDrag={(point) => applyTool(point, true)}
+            onDrag={(point) =>
+              panel === 'applique' ? placements.drag(point) : applyTool(point, true)
+            }
             onRelease={endGesture}
             onCancel={cancelGesture}
           >
             <GridLines gridSize={block.gridSize} cell={block.cell} />
             <BlockPatches block={colored} />
+            <BlockApplique block={colored} designs={designs} />
+            {panel === 'applique' && placements.chosen && (
+              <PlacementOutline placement={placements.chosen} designs={designs} />
+            )}
           </DesignCanvas>
         </div>
 
@@ -251,54 +277,70 @@ export function BlockEditor({ original }: { original: Block }) {
             </div>
           </div>
 
-          <div role="group" aria-label="Fabrics" className="flex flex-wrap gap-2">
-            {colored.slots.map((slot) => (
-              <Button
-                key={slot.id}
-                isSelected={slot.id === activeSlot}
-                className="px-2"
-                onClick={() => chooseSlot(slot.id)}
-              >
-                <span
-                  className="size-7 rounded border border-ink/30"
-                  style={{ backgroundColor: slot.color }}
-                />
-                {slot.label || slot.id}
-              </Button>
-            ))}
-            <Button
-              onClick={() => setEditedSlot(colored.slots.find((slot) => slot.id === activeSlot)!)}
-            >
-              Change color
-            </Button>
-            {nextSlot(block.slots) && <Button onClick={addSlot}>Add fabric</Button>}
-          </div>
+          <PanelTabs chosen={panel} tabs={panels} onChoose={setPanel} />
 
-          <div>
-            <div role="group" aria-label="Tools" className="grid grid-cols-6 gap-1.5 landscape:grid-cols-3">
-              {tools.map((choice) => (
-                <Button
-                  key={choice.tool}
-                  isSelected={tool === choice.tool}
-                  className="flex-col !gap-0 px-1 !text-sm"
-                  onClick={() => setTool(choice.tool)}
-                >
-                  {choice.icon}
-                  {choice.label}
-                </Button>
-              ))}
-            </div>
-            <p className="mt-2 text-sm">{tools.find((choice) => choice.tool === tool)!.hint}</p>
-          </div>
-
-          {usesTemplate && (
-            <PlacePanel
-              block={colored}
-              template={template}
-              mainSlot={activeSlot}
-              backgroundSlot={backgroundSlot}
-              onChange={setChosenTemplate}
+          {panel === 'applique' && (
+            <BlockAppliquePanel
+              block={block}
+              designs={designs}
+              placements={placements}
+              change={change}
+              onLeave={saveNow}
             />
+          )}
+
+          {panel === 'pieces' && (
+            <>
+              <div role="group" aria-label="Fabrics" className="flex flex-wrap gap-2">
+                {colored.slots.map((slot) => (
+                  <Button
+                    key={slot.id}
+                    isSelected={slot.id === activeSlot}
+                    className="px-2"
+                    onClick={() => chooseSlot(slot.id)}
+                  >
+                    <span
+                      className="size-7 rounded border border-ink/30"
+                      style={{ backgroundColor: slot.color }}
+                    />
+                    {slot.label || slot.id}
+                  </Button>
+                ))}
+                <Button
+                  onClick={() => setEditedSlot(colored.slots.find((slot) => slot.id === activeSlot)!)}
+                >
+                  Change color
+                </Button>
+                {nextSlot(block.slots) && <Button onClick={addSlot}>Add fabric</Button>}
+              </div>
+
+              <div>
+                <div role="group" aria-label="Tools" className="grid grid-cols-6 gap-1.5 landscape:grid-cols-3">
+                  {tools.map((choice) => (
+                    <Button
+                      key={choice.tool}
+                      isSelected={tool === choice.tool}
+                      className="flex-col !gap-0 px-1 !text-sm"
+                      onClick={() => setTool(choice.tool)}
+                    >
+                      {choice.icon}
+                      {choice.label}
+                    </Button>
+                  ))}
+                </div>
+                <p className="mt-2 text-sm">{tools.find((choice) => choice.tool === tool)!.hint}</p>
+              </div>
+
+              {usesTemplate && (
+                <PlacePanel
+                  block={colored}
+                  template={template}
+                  mainSlot={activeSlot}
+                  backgroundSlot={backgroundSlot}
+                  onChange={setChosenTemplate}
+                />
+              )}
+            </>
           )}
         </aside>
       </div>
@@ -320,7 +362,7 @@ export function BlockEditor({ original }: { original: Block }) {
         <BlockOptionsDialog
           block={block}
           onSizeChange={(gridSize, cell) =>
-            change((current) => ({ ...changeGrid(current, gridSize), cell }))
+            change((current) => resizeBlock(changeGrid(current, gridSize), cell))
           }
           onRepeat={repeat}
           onCopy={() => void openCopy()}

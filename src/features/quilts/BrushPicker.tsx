@@ -1,4 +1,5 @@
 import { memo, useState } from 'react'
+import type { Designs } from '../../domain/applique'
 import type { QuiltBrush } from '../../domain/quiltEditing'
 import type { Block, Eighths, Fabric } from '../../domain/types'
 import { formatInches } from '../../domain/units'
@@ -10,6 +11,7 @@ import { blockSizeOf } from './resizeBlocks'
 type BrushPickerProps = {
   blocks: Block[]
   fabrics: Fabric[]
+  designs: Designs
   blockSize: Eighths
   chosen: QuiltBrush | null
   onChoose: (brush: QuiltBrush) => void
@@ -24,7 +26,7 @@ function lookOf(isChosen: boolean): string {
 }
 
 export const BrushPicker = memo(function BrushPicker(props: BrushPickerProps) {
-  const { blocks, fabrics, blockSize, chosen, onChoose, onDragStart } = props
+  const { blocks, fabrics, designs, blockSize, chosen, onChoose, onDragStart } = props
   const [isPickingFabric, setIsPickingFabric] = useState(false)
   const chosenFabric =
     chosen?.kind === 'plain' ? fabrics.find((fabric) => fabric.id === chosen.fabricId) : undefined
@@ -48,7 +50,7 @@ export const BrushPicker = memo(function BrushPicker(props: BrushPickerProps) {
               onDragStart?.(brush)
             }}
           >
-            <BlockPicture block={withFabricColors(block, fabrics)} />
+            <BlockPicture block={withFabricColors(block, fabrics)} designs={designs} />
             <span className="mt-1 line-clamp-2 break-words">{block.name || 'Unnamed block'}</span>
             {size !== blockSize && <span className="font-normal">{formatInches(size)}</span>}
           </button>

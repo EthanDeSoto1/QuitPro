@@ -34,7 +34,11 @@ export function RecolorDialog({ cell, block, library, onApply, onClose }: Recolo
     <Dialog title={`Fabrics in ${name}`} onClose={onClose}>
       <div className="flex flex-wrap items-start gap-5">
         <div className="w-44">
-          <BlockPicture block={colored} label={`${name} with these fabrics`} />
+          <BlockPicture
+            block={colored}
+            designs={library.designs}
+            label={`${name} with these fabrics`}
+          />
         </div>
         <div className="grid min-w-60 flex-1 gap-2">
           {uses
