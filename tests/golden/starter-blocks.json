@@ -1,0 +1,2539 @@
+[
+ {
+  "key": "nine-patch",
+  "name": "Nine Patch",
+  "gridSize": 3,
+  "cell": 32,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Main",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Background",
+    "defaultFabricId": null,
+    "color": "#F7F1E3"
+   }
+  ],
+  "units": [
+   {
+    "id": "nine-patch-1",
+    "kind": "square",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "nine-patch-2",
+    "kind": "square",
+    "row": 0,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "nine-patch-3",
+    "kind": "square",
+    "row": 0,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "nine-patch-4",
+    "kind": "square",
+    "row": 1,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "nine-patch-5",
+    "kind": "square",
+    "row": 1,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "nine-patch-6",
+    "kind": "square",
+    "row": 1,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "nine-patch-7",
+    "kind": "square",
+    "row": 2,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "nine-patch-8",
+    "kind": "square",
+    "row": 2,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "nine-patch-9",
+    "kind": "square",
+    "row": 2,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   }
+  ],
+  "applique": []
+ },
+ {
+  "key": "shoo-fly",
+  "name": "Shoo Fly",
+  "gridSize": 3,
+  "cell": 32,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Main",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Background",
+    "defaultFabricId": null,
+    "color": "#F7F1E3"
+   }
+  ],
+  "units": [
+   {
+    "id": "shoo-fly-1",
+    "kind": "square",
+    "row": 1,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "shoo-fly-2",
+    "kind": "hst",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "shoo-fly-3",
+    "kind": "hst",
+    "row": 0,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "shoo-fly-4",
+    "kind": "hst",
+    "row": 2,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 180,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "shoo-fly-5",
+    "kind": "hst",
+    "row": 2,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 270,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "shoo-fly-6",
+    "kind": "square",
+    "row": 0,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "shoo-fly-7",
+    "kind": "square",
+    "row": 1,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "shoo-fly-8",
+    "kind": "square",
+    "row": 2,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "shoo-fly-9",
+    "kind": "square",
+    "row": 1,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   }
+  ],
+  "applique": []
+ },
+ {
+  "key": "friendship-star",
+  "name": "Friendship Star",
+  "gridSize": 3,
+  "cell": 32,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Star",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Background",
+    "defaultFabricId": null,
+    "color": "#F7F1E3"
+   }
+  ],
+  "units": [
+   {
+    "id": "friendship-star-1",
+    "kind": "square",
+    "row": 1,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "friendship-star-2",
+    "kind": "hst",
+    "row": 0,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "friendship-star-3",
+    "kind": "hst",
+    "row": 1,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "friendship-star-4",
+    "kind": "hst",
+    "row": 2,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 180,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "friendship-star-5",
+    "kind": "hst",
+    "row": 1,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 270,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "friendship-star-6",
+    "kind": "square",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "friendship-star-7",
+    "kind": "square",
+    "row": 0,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "friendship-star-8",
+    "kind": "square",
+    "row": 2,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "friendship-star-9",
+    "kind": "square",
+    "row": 2,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   }
+  ],
+  "applique": []
+ },
+ {
+  "key": "churn-dash",
+  "name": "Churn Dash",
+  "gridSize": 6,
+  "cell": 16,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Main",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Background",
+    "defaultFabricId": null,
+    "color": "#F7F1E3"
+   }
+  ],
+  "units": [
+   {
+    "id": "churn-dash-1",
+    "kind": "square",
+    "row": 2,
+    "col": 2,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "churn-dash-2",
+    "kind": "hst",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "churn-dash-3",
+    "kind": "hst",
+    "row": 0,
+    "col": 4,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "churn-dash-4",
+    "kind": "hst",
+    "row": 4,
+    "col": 4,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 180,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "churn-dash-5",
+    "kind": "hst",
+    "row": 4,
+    "col": 0,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 270,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "churn-dash-6",
+    "kind": "rectangle",
+    "row": 0,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "churn-dash-7",
+    "kind": "rectangle",
+    "row": 1,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "churn-dash-8",
+    "kind": "rectangle",
+    "row": 4,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "churn-dash-9",
+    "kind": "rectangle",
+    "row": 5,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "churn-dash-10",
+    "kind": "rectangle",
+    "row": 2,
+    "col": 0,
+    "rowSpan": 2,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "churn-dash-11",
+    "kind": "rectangle",
+    "row": 2,
+    "col": 1,
+    "rowSpan": 2,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "churn-dash-12",
+    "kind": "rectangle",
+    "row": 2,
+    "col": 4,
+    "rowSpan": 2,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "churn-dash-13",
+    "kind": "rectangle",
+    "row": 2,
+    "col": 5,
+    "rowSpan": 2,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   }
+  ],
+  "applique": []
+ },
+ {
+  "key": "ohio-star",
+  "name": "Ohio Star",
+  "gridSize": 3,
+  "cell": 32,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Star",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Background",
+    "defaultFabricId": null,
+    "color": "#F7F1E3"
+   }
+  ],
+  "units": [
+   {
+    "id": "ohio-star-1",
+    "kind": "square",
+    "row": 1,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "ohio-star-2",
+    "kind": "qst",
+    "row": 0,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A",
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "ohio-star-3",
+    "kind": "qst",
+    "row": 1,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A",
+     "B",
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "ohio-star-4",
+    "kind": "qst",
+    "row": 2,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A",
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "ohio-star-5",
+    "kind": "qst",
+    "row": 1,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A",
+     "B",
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "ohio-star-6",
+    "kind": "square",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "ohio-star-7",
+    "kind": "square",
+    "row": 0,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "ohio-star-8",
+    "kind": "square",
+    "row": 2,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "ohio-star-9",
+    "kind": "square",
+    "row": 2,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   }
+  ],
+  "applique": []
+ },
+ {
+  "key": "pinwheel",
+  "name": "Pinwheel",
+  "gridSize": 2,
+  "cell": 48,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Main",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Background",
+    "defaultFabricId": null,
+    "color": "#F7F1E3"
+   }
+  ],
+  "units": [
+   {
+    "id": "pinwheel-1",
+    "kind": "hst",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "pinwheel-2",
+    "kind": "hst",
+    "row": 0,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 180,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "pinwheel-3",
+    "kind": "hst",
+    "row": 1,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 270,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "pinwheel-4",
+    "kind": "hst",
+    "row": 1,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A"
+    ]
+   }
+  ],
+  "applique": []
+ },
+ {
+  "key": "broken-dishes",
+  "name": "Broken Dishes",
+  "gridSize": 4,
+  "cell": 24,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Main",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Background",
+    "defaultFabricId": null,
+    "color": "#F7F1E3"
+   }
+  ],
+  "units": [
+   {
+    "id": "broken-dishes-1",
+    "kind": "hst",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "broken-dishes-2",
+    "kind": "hst",
+    "row": 0,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "broken-dishes-3",
+    "kind": "hst",
+    "row": 1,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "broken-dishes-4",
+    "kind": "hst",
+    "row": 1,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "broken-dishes-5",
+    "kind": "hst",
+    "row": 0,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "broken-dishes-6",
+    "kind": "hst",
+    "row": 0,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "broken-dishes-7",
+    "kind": "hst",
+    "row": 1,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "broken-dishes-8",
+    "kind": "hst",
+    "row": 1,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "broken-dishes-9",
+    "kind": "hst",
+    "row": 2,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "broken-dishes-10",
+    "kind": "hst",
+    "row": 2,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "broken-dishes-11",
+    "kind": "hst",
+    "row": 3,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "broken-dishes-12",
+    "kind": "hst",
+    "row": 3,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "broken-dishes-13",
+    "kind": "hst",
+    "row": 2,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "broken-dishes-14",
+    "kind": "hst",
+    "row": 2,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "broken-dishes-15",
+    "kind": "hst",
+    "row": 3,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "broken-dishes-16",
+    "kind": "hst",
+    "row": 3,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A"
+    ]
+   }
+  ],
+  "applique": []
+ },
+ {
+  "key": "sawtooth-star",
+  "name": "Sawtooth Star",
+  "gridSize": 4,
+  "cell": 24,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Star",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Background",
+    "defaultFabricId": null,
+    "color": "#F7F1E3"
+   }
+  ],
+  "units": [
+   {
+    "id": "sawtooth-star-1",
+    "kind": "square",
+    "row": 1,
+    "col": 1,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "sawtooth-star-2",
+    "kind": "square",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "sawtooth-star-3",
+    "kind": "square",
+    "row": 0,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "sawtooth-star-4",
+    "kind": "square",
+    "row": 3,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "sawtooth-star-5",
+    "kind": "square",
+    "row": 3,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "sawtooth-star-6",
+    "kind": "flyingGeese",
+    "row": 0,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 2,
+    "rotation": 180,
+    "slots": [
+     "A",
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "sawtooth-star-7",
+    "kind": "flyingGeese",
+    "row": 1,
+    "col": 3,
+    "rowSpan": 2,
+    "colSpan": 1,
+    "rotation": 270,
+    "slots": [
+     "A",
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "sawtooth-star-8",
+    "kind": "flyingGeese",
+    "row": 3,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "A",
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "sawtooth-star-9",
+    "kind": "flyingGeese",
+    "row": 1,
+    "col": 0,
+    "rowSpan": 2,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "A",
+     "A",
+     "B"
+    ]
+   }
+  ],
+  "applique": []
+ },
+ {
+  "key": "dutchmans-puzzle",
+  "name": "Dutchman's Puzzle",
+  "gridSize": 4,
+  "cell": 24,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Inner geese",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Outer geese",
+    "defaultFabricId": null,
+    "color": "#3F6E8C"
+   },
+   {
+    "id": "C",
+    "label": "Background",
+    "defaultFabricId": null,
+    "color": "#F7F1E3"
+   }
+  ],
+  "units": [
+   {
+    "id": "dutchmans-puzzle-1",
+    "kind": "flyingGeese",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "C",
+     "C",
+     "B"
+    ]
+   },
+   {
+    "id": "dutchmans-puzzle-2",
+    "kind": "flyingGeese",
+    "row": 1,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "C",
+     "C",
+     "A"
+    ]
+   },
+   {
+    "id": "dutchmans-puzzle-3",
+    "kind": "flyingGeese",
+    "row": 0,
+    "col": 2,
+    "rowSpan": 2,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "C",
+     "C",
+     "A"
+    ]
+   },
+   {
+    "id": "dutchmans-puzzle-4",
+    "kind": "flyingGeese",
+    "row": 0,
+    "col": 3,
+    "rowSpan": 2,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "C",
+     "C",
+     "B"
+    ]
+   },
+   {
+    "id": "dutchmans-puzzle-5",
+    "kind": "flyingGeese",
+    "row": 2,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 2,
+    "rotation": 180,
+    "slots": [
+     "C",
+     "C",
+     "A"
+    ]
+   },
+   {
+    "id": "dutchmans-puzzle-6",
+    "kind": "flyingGeese",
+    "row": 3,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 2,
+    "rotation": 180,
+    "slots": [
+     "C",
+     "C",
+     "B"
+    ]
+   },
+   {
+    "id": "dutchmans-puzzle-7",
+    "kind": "flyingGeese",
+    "row": 2,
+    "col": 1,
+    "rowSpan": 2,
+    "colSpan": 1,
+    "rotation": 270,
+    "slots": [
+     "C",
+     "C",
+     "A"
+    ]
+   },
+   {
+    "id": "dutchmans-puzzle-8",
+    "kind": "flyingGeese",
+    "row": 2,
+    "col": 0,
+    "rowSpan": 2,
+    "colSpan": 1,
+    "rotation": 270,
+    "slots": [
+     "C",
+     "C",
+     "B"
+    ]
+   }
+  ],
+  "applique": []
+ },
+ {
+  "key": "jacobs-ladder",
+  "name": "Jacob's Ladder",
+  "gridSize": 6,
+  "cell": 16,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Main",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Background",
+    "defaultFabricId": null,
+    "color": "#F7F1E3"
+   }
+  ],
+  "units": [
+   {
+    "id": "jacobs-ladder-1",
+    "kind": "square",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-2",
+    "kind": "square",
+    "row": 0,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-3",
+    "kind": "square",
+    "row": 1,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-4",
+    "kind": "square",
+    "row": 1,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-5",
+    "kind": "square",
+    "row": 0,
+    "col": 4,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-6",
+    "kind": "square",
+    "row": 0,
+    "col": 5,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-7",
+    "kind": "square",
+    "row": 1,
+    "col": 4,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-8",
+    "kind": "square",
+    "row": 1,
+    "col": 5,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-9",
+    "kind": "square",
+    "row": 2,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-10",
+    "kind": "square",
+    "row": 2,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-11",
+    "kind": "square",
+    "row": 3,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-12",
+    "kind": "square",
+    "row": 3,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-13",
+    "kind": "square",
+    "row": 4,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-14",
+    "kind": "square",
+    "row": 4,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-15",
+    "kind": "square",
+    "row": 5,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-16",
+    "kind": "square",
+    "row": 5,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-17",
+    "kind": "square",
+    "row": 4,
+    "col": 4,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-18",
+    "kind": "square",
+    "row": 4,
+    "col": 5,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-19",
+    "kind": "square",
+    "row": 5,
+    "col": 4,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-20",
+    "kind": "square",
+    "row": 5,
+    "col": 5,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-21",
+    "kind": "hst",
+    "row": 0,
+    "col": 2,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-22",
+    "kind": "hst",
+    "row": 2,
+    "col": 4,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-23",
+    "kind": "hst",
+    "row": 2,
+    "col": 0,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 90,
+    "slots": [
+     "A",
+     "B"
+    ]
+   },
+   {
+    "id": "jacobs-ladder-24",
+    "kind": "hst",
+    "row": 4,
+    "col": 2,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 90,
+    "slots": [
+     "A",
+     "B"
+    ]
+   }
+  ],
+  "applique": []
+ },
+ {
+  "key": "rail-fence",
+  "name": "Rail Fence",
+  "gridSize": 6,
+  "cell": 16,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Rail 1",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Rail 2",
+    "defaultFabricId": null,
+    "color": "#D9A441"
+   },
+   {
+    "id": "C",
+    "label": "Rail 3",
+    "defaultFabricId": null,
+    "color": "#3F6E8C"
+   }
+  ],
+  "units": [
+   {
+    "id": "rail-fence-1",
+    "kind": "rectangle",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 3,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "rail-fence-2",
+    "kind": "rectangle",
+    "row": 1,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 3,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "rail-fence-3",
+    "kind": "rectangle",
+    "row": 2,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 3,
+    "rotation": 0,
+    "slots": [
+     "C"
+    ]
+   },
+   {
+    "id": "rail-fence-4",
+    "kind": "rectangle",
+    "row": 0,
+    "col": 3,
+    "rowSpan": 3,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "rail-fence-5",
+    "kind": "rectangle",
+    "row": 0,
+    "col": 4,
+    "rowSpan": 3,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "rail-fence-6",
+    "kind": "rectangle",
+    "row": 0,
+    "col": 5,
+    "rowSpan": 3,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "C"
+    ]
+   },
+   {
+    "id": "rail-fence-7",
+    "kind": "rectangle",
+    "row": 3,
+    "col": 0,
+    "rowSpan": 3,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "rail-fence-8",
+    "kind": "rectangle",
+    "row": 3,
+    "col": 1,
+    "rowSpan": 3,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "rail-fence-9",
+    "kind": "rectangle",
+    "row": 3,
+    "col": 2,
+    "rowSpan": 3,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "C"
+    ]
+   },
+   {
+    "id": "rail-fence-10",
+    "kind": "rectangle",
+    "row": 3,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 3,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "rail-fence-11",
+    "kind": "rectangle",
+    "row": 4,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 3,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "rail-fence-12",
+    "kind": "rectangle",
+    "row": 5,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 3,
+    "rotation": 0,
+    "slots": [
+     "C"
+    ]
+   }
+  ],
+  "applique": []
+ },
+ {
+  "key": "bears-paw",
+  "name": "Bear's Paw",
+  "gridSize": 7,
+  "cell": 16,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Paws",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Background",
+    "defaultFabricId": null,
+    "color": "#F7F1E3"
+   }
+  ],
+  "units": [
+   {
+    "id": "bears-paw-1",
+    "kind": "square",
+    "row": 3,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-2",
+    "kind": "rectangle",
+    "row": 0,
+    "col": 3,
+    "rowSpan": 3,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "bears-paw-3",
+    "kind": "rectangle",
+    "row": 4,
+    "col": 3,
+    "rowSpan": 3,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "bears-paw-4",
+    "kind": "rectangle",
+    "row": 3,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 3,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "bears-paw-5",
+    "kind": "rectangle",
+    "row": 3,
+    "col": 4,
+    "rowSpan": 1,
+    "colSpan": 3,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "bears-paw-6",
+    "kind": "square",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "bears-paw-7",
+    "kind": "square",
+    "row": 1,
+    "col": 1,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-8",
+    "kind": "hst",
+    "row": 0,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-9",
+    "kind": "hst",
+    "row": 0,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-10",
+    "kind": "hst",
+    "row": 1,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-11",
+    "kind": "hst",
+    "row": 2,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-12",
+    "kind": "square",
+    "row": 0,
+    "col": 6,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "bears-paw-13",
+    "kind": "square",
+    "row": 1,
+    "col": 4,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-14",
+    "kind": "hst",
+    "row": 1,
+    "col": 6,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-15",
+    "kind": "hst",
+    "row": 2,
+    "col": 6,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-16",
+    "kind": "hst",
+    "row": 0,
+    "col": 5,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-17",
+    "kind": "hst",
+    "row": 0,
+    "col": 4,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-18",
+    "kind": "square",
+    "row": 6,
+    "col": 6,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "bears-paw-19",
+    "kind": "square",
+    "row": 4,
+    "col": 4,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-20",
+    "kind": "hst",
+    "row": 6,
+    "col": 5,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 180,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-21",
+    "kind": "hst",
+    "row": 6,
+    "col": 4,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 180,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-22",
+    "kind": "hst",
+    "row": 5,
+    "col": 6,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 180,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-23",
+    "kind": "hst",
+    "row": 4,
+    "col": 6,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 180,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-24",
+    "kind": "square",
+    "row": 6,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "bears-paw-25",
+    "kind": "square",
+    "row": 4,
+    "col": 1,
+    "rowSpan": 2,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-26",
+    "kind": "hst",
+    "row": 5,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 270,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-27",
+    "kind": "hst",
+    "row": 4,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 270,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-28",
+    "kind": "hst",
+    "row": 6,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 270,
+    "slots": [
+     "B",
+     "A"
+    ]
+   },
+   {
+    "id": "bears-paw-29",
+    "kind": "hst",
+    "row": 6,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 270,
+    "slots": [
+     "B",
+     "A"
+    ]
+   }
+  ],
+  "applique": []
+ },
+ {
+  "key": "log-cabin",
+  "name": "Log Cabin",
+  "gridSize": 7,
+  "cell": 16,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Center",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Light logs",
+    "defaultFabricId": null,
+    "color": "#F7F1E3"
+   },
+   {
+    "id": "C",
+    "label": "Dark logs",
+    "defaultFabricId": null,
+    "color": "#3F6E8C"
+   }
+  ],
+  "units": [
+   {
+    "id": "log-cabin-1",
+    "kind": "square",
+    "row": 3,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A"
+    ]
+   },
+   {
+    "id": "log-cabin-2",
+    "kind": "square",
+    "row": 2,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "log-cabin-3",
+    "kind": "rectangle",
+    "row": 2,
+    "col": 4,
+    "rowSpan": 2,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "log-cabin-4",
+    "kind": "rectangle",
+    "row": 4,
+    "col": 3,
+    "rowSpan": 1,
+    "colSpan": 2,
+    "rotation": 0,
+    "slots": [
+     "C"
+    ]
+   },
+   {
+    "id": "log-cabin-5",
+    "kind": "rectangle",
+    "row": 2,
+    "col": 2,
+    "rowSpan": 3,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "C"
+    ]
+   },
+   {
+    "id": "log-cabin-6",
+    "kind": "rectangle",
+    "row": 1,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 3,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "log-cabin-7",
+    "kind": "rectangle",
+    "row": 1,
+    "col": 5,
+    "rowSpan": 4,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "log-cabin-8",
+    "kind": "rectangle",
+    "row": 5,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 4,
+    "rotation": 0,
+    "slots": [
+     "C"
+    ]
+   },
+   {
+    "id": "log-cabin-9",
+    "kind": "rectangle",
+    "row": 1,
+    "col": 1,
+    "rowSpan": 5,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "C"
+    ]
+   },
+   {
+    "id": "log-cabin-10",
+    "kind": "rectangle",
+    "row": 0,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 5,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "log-cabin-11",
+    "kind": "rectangle",
+    "row": 0,
+    "col": 6,
+    "rowSpan": 6,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "B"
+    ]
+   },
+   {
+    "id": "log-cabin-12",
+    "kind": "rectangle",
+    "row": 6,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 6,
+    "rotation": 0,
+    "slots": [
+     "C"
+    ]
+   },
+   {
+    "id": "log-cabin-13",
+    "kind": "rectangle",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 7,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "C"
+    ]
+   }
+  ],
+  "applique": []
+ },
+ {
+  "key": "card-trick",
+  "name": "Card Trick",
+  "gridSize": 3,
+  "cell": 32,
+  "slots": [
+   {
+    "id": "A",
+    "label": "Card 1",
+    "defaultFabricId": null,
+    "color": "#B4535A"
+   },
+   {
+    "id": "B",
+    "label": "Card 2",
+    "defaultFabricId": null,
+    "color": "#3F6E8C"
+   },
+   {
+    "id": "C",
+    "label": "Card 3",
+    "defaultFabricId": null,
+    "color": "#D9A441"
+   },
+   {
+    "id": "D",
+    "label": "Card 4",
+    "defaultFabricId": null,
+    "color": "#5E7F5B"
+   },
+   {
+    "id": "E",
+    "label": "Background",
+    "defaultFabricId": null,
+    "color": "#F7F1E3"
+   }
+  ],
+  "units": [
+   {
+    "id": "card-trick-1",
+    "kind": "hst",
+    "row": 0,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "E",
+     "A"
+    ]
+   },
+   {
+    "id": "card-trick-2",
+    "kind": "hst",
+    "row": 0,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "E",
+     "B"
+    ]
+   },
+   {
+    "id": "card-trick-3",
+    "kind": "hst",
+    "row": 2,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 180,
+    "slots": [
+     "E",
+     "C"
+    ]
+   },
+   {
+    "id": "card-trick-4",
+    "kind": "hst",
+    "row": 2,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 270,
+    "slots": [
+     "E",
+     "D"
+    ]
+   },
+   {
+    "id": "card-trick-5",
+    "kind": "threeTriangle",
+    "row": 0,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 90,
+    "slots": [
+     "B",
+     "A",
+     "E"
+    ]
+   },
+   {
+    "id": "card-trick-6",
+    "kind": "threeTriangle",
+    "row": 1,
+    "col": 2,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 180,
+    "slots": [
+     "C",
+     "B",
+     "E"
+    ]
+   },
+   {
+    "id": "card-trick-7",
+    "kind": "threeTriangle",
+    "row": 2,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 270,
+    "slots": [
+     "D",
+     "C",
+     "E"
+    ]
+   },
+   {
+    "id": "card-trick-8",
+    "kind": "threeTriangle",
+    "row": 1,
+    "col": 0,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A",
+     "D",
+     "E"
+    ]
+   },
+   {
+    "id": "card-trick-9",
+    "kind": "qst",
+    "row": 1,
+    "col": 1,
+    "rowSpan": 1,
+    "colSpan": 1,
+    "rotation": 0,
+    "slots": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ]
+   }
+  ],
+  "applique": []
+ }
+]
