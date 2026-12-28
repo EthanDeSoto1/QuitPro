@@ -1,14 +1,19 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate'
 import { z } from 'zod'
-import type { Block, Fabric, RecordBase, Settings } from '../domain/types'
-import { blockSchema, fabricSchema, settingsSchema } from './schemas'
+import type { Block, Fabric, Quilt, RecordBase, Settings } from '../domain/types'
+import { blockSchema, fabricSchema, quiltSchema, settingsSchema } from './schemas'
 
 const BACKUP_FILE = 'quiltpro.json'
-const FORMAT_VERSION = 1
+const FORMAT_VERSION = 2
 const REMINDER_DAYS = 14
 const DAY = 24 * 60 * 60 * 1000
 
-export type AppData = { blocks: Block[]; fabrics: Fabric[]; settings: Settings }
+export type AppData = {
+  blocks: Block[]
+  fabrics: Fabric[]
+  quilts: Quilt[]
+  settings: Settings
+}
 export type Backup = AppData & { createdAt: string }
 
 export type BackupReading =
@@ -21,21 +26,23 @@ const headerSchema = z.object({ app: z.literal('QuiltPro'), formatVersion: z.num
 
 const backupSchema = z.strictObject({
   app: z.literal('QuiltPro'),
-  formatVersion: z.literal(FORMAT_VERSION),
+  formatVersion: z.literal([1, FORMAT_VERSION]),
   createdAt: z.iso.datetime(),
   blocks: z.array(blockSchema),
   fabrics: z.array(fabricSchema),
+  quilts: z.array(quiltSchema).default([]),
   settings: settingsSchema,
 })
 
 export function packBackup(data: AppData, createdAt: string): Uint8Array<ArrayBuffer> {
-  const { blocks, fabrics, settings } = data
+  const { blocks, fabrics, quilts, settings } = data
   const content = {
     app: 'QuiltPro',
     formatVersion: FORMAT_VERSION,
     createdAt,
     blocks,
     fabrics,
+    quilts,
     settings,
   }
   return new Uint8Array(zipSync({ [BACKUP_FILE]: strToU8(JSON.stringify(content)) }))
@@ -59,8 +66,8 @@ export function readBackup(bytes: Uint8Array): BackupReading {
   }
   const result = backupSchema.safeParse(content)
   if (!result.success) return { status: 'failed', reason: 'damaged' }
-  const { createdAt, blocks, fabrics, settings } = result.data
-  return { status: 'ready', backup: { createdAt, blocks, fabrics, settings } }
+  const { createdAt, blocks, fabrics, quilts, settings } = result.data
+  return { status: 'ready', backup: { createdAt, blocks, fabrics, quilts, settings } }
 }
 
 export function recordsToMerge<T extends RecordBase>(current: T[], incoming: T[]): T[] {

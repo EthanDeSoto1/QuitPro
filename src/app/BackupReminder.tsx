@@ -7,8 +7,8 @@ import { Button } from '../ui/Button'
 import { useIsEditorOpen } from './useIsEditorOpen'
 
 async function isBackupDue(): Promise<boolean> {
-  const { blocks, fabrics, settings } = await readAllData()
-  return needsBackupReminder([...blocks, ...fabrics], settings.lastBackupAt, new Date())
+  const { blocks, fabrics, quilts, settings } = await readAllData()
+  return needsBackupReminder([...blocks, ...fabrics, ...quilts], settings.lastBackupAt, new Date())
 }
 
 export function BackupReminder() {

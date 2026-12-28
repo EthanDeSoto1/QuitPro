@@ -42,7 +42,7 @@ test('a backup restores onto a second device', async ({ page, app, browser }) =>
   await otherPage.getByRole('link', { name: 'Settings' }).click()
   await input.setInputFiles(file)
   await otherPage.getByRole('button', { name: 'Replace everything' }).click()
-  await expect(otherPage.getByText('2 blocks and 0 fabrics')).toBeVisible()
+  await expect(otherPage.getByText('2 blocks, 0 quilts, 0 fabrics')).toBeVisible()
   await otherPage.getByRole('button', { name: 'Remove and replace' }).click()
   await otherPage.getByRole('link', { name: 'Blocks' }).click()
   await expect(otherPage.getByRole('link', { name: /Card Trick/ })).toHaveCount(1)

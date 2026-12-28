@@ -61,6 +61,31 @@ export type Block = RecordBase &
     applique: AppliquePlacement[]
   }
 
+export type QuiltCell = {
+  row: number
+  col: number
+  blockId: string | null
+  plainFabricId: string | null
+  rotation: Rotation
+  slotFabrics: Record<SlotId, FabricId>
+}
+
+export type QuiltStatus = 'planning' | 'cutting' | 'sewing' | 'quilting' | 'finished'
+
+export type Quilt = RecordBase & {
+  name: string
+  status: QuiltStatus
+  rows: number
+  cols: number
+  blockSize: Eighths
+  sashing: { width: Eighths; fabricId: FabricId; cornerstoneFabricId: FabricId } | null
+  borders: { width: Eighths; fabricId: FabricId }[]
+  bindingFabricId: FabricId | null
+  backingFabricId: FabricId | null
+  cells: QuiltCell[]
+  applique: AppliquePlacement[]
+}
+
 export type Fabric = RecordBase & {
   name: string
   color: string

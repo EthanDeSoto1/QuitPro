@@ -45,8 +45,8 @@ export function BackupSection() {
     <section className="rounded-xl border border-ink/15 bg-white p-5">
       <h2 className="text-2xl">Backup</h2>
       <p className="mt-1">
-        A backup is one file with all your blocks and fabrics. Save it to Files or iCloud Drive, not
-        only on this device.
+        A backup is one file with all your blocks, quilts and fabrics. Save it to Files or iCloud Drive,
+        not only on this device.
       </p>
       <p className="mt-2 font-semibold">
         {settings?.lastBackupAt

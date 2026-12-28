@@ -1,6 +1,15 @@
 import { z } from 'zod'
 import { findBlockProblems } from '../domain/pieces'
-import type { AppliquePlacement, Block, Fabric, Settings, Unit } from '../domain/types'
+import { MAX_BORDERS, MAX_ROWS } from '../domain/quiltLayout'
+import type {
+  AppliquePlacement,
+  Block,
+  Fabric,
+  Quilt,
+  QuiltCell,
+  Settings,
+  Unit,
+} from '../domain/types'
 import { SCHEMA_VERSION } from './records'
 
 const id = z.string().min(1)
@@ -70,6 +79,45 @@ export const fabricSchema: z.ZodType<Fabric> = z.strictObject({
   yardsOwned: z.number().nonnegative().multipleOf(0.125),
   directional: z.boolean(),
 })
+
+const quiltCellSchema: z.ZodType<QuiltCell> = z
+  .strictObject({
+    row: z.number().int().nonnegative(),
+    col: z.number().int().nonnegative(),
+    blockId: id.nullable(),
+    plainFabricId: id.nullable(),
+    rotation: z.literal([0, 90, 180, 270]),
+    slotFabrics: z.record(z.string(), id),
+  })
+  .refine((cell) => cell.blockId === null || cell.plainFabricId === null, {
+    message: 'A place holds a block or a plain fabric, not both',
+  })
+
+export const quiltSchema: z.ZodType<Quilt> = z
+  .strictObject({
+    ...recordFields,
+    name: z.string(),
+    status: z.enum(['planning', 'cutting', 'sewing', 'quilting', 'finished']),
+    rows: wholeSize.max(MAX_ROWS),
+    cols: wholeSize.max(MAX_ROWS),
+    blockSize: wholeSize,
+    sashing: z
+      .strictObject({ width: wholeSize, fabricId: id, cornerstoneFabricId: id })
+      .nullable(),
+    borders: z.array(z.strictObject({ width: wholeSize, fabricId: id })).max(MAX_BORDERS),
+    bindingFabricId: id.nullable(),
+    backingFabricId: id.nullable(),
+    cells: z.array(quiltCellSchema),
+    applique: z.array(placementSchema),
+  })
+  .refine(
+    ({ rows, cols, cells }) => {
+      const places = new Set(cells.map(({ row, col }) => `${row},${col}`))
+      const isInside = cells.every(({ row, col }) => row < rows && col < cols)
+      return isInside && cells.length === rows * cols && places.size === cells.length
+    },
+    { message: 'The quilt layout is broken' },
+  )
 
 export const settingsSchema: z.ZodType<Settings> = z.strictObject({
   usableWidth: wholeSize,
