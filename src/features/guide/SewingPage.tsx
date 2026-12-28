@@ -1,11 +1,13 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import type { BlockGuide } from '../../domain/guide'
 import type { SlotId } from '../../domain/types'
 import { Button } from '../../ui/Button'
 import { Diagram } from '../../ui/Diagram'
+import { Dialog } from '../../ui/Dialog'
 import { Fractions } from '../../ui/Fractions'
 import { BackIcon } from '../../ui/icons'
+import { FinishedChoices } from './FinishedChoices'
 import { useBlockGuide } from './useBlockGuide'
 import { useTicks } from './useTicks'
 
@@ -35,6 +37,7 @@ type SewingListProps = {
 function SewingList({ blockId, name, guide, colors }: SewingListProps) {
   const navigate = useNavigate()
   const { isTicked, toggle, clear } = useTicks(`ticks:${blockId}:${guide.quantity}`)
+  const [isCelebrating, setIsCelebrating] = useState(false)
 
   const cuts = guide.cutGroups.flatMap((group) =>
     group.rows.map((row) => ({ ...row, name: group.name, color: group.color })),
@@ -43,6 +46,21 @@ function SewingList({ blockId, name, guide, colors }: SewingListProps) {
   const stepKeys = guide.steps.map((step) => [step.id, step.title, ...step.lines].join('|'))
   const allKeys = [...cutKeys, ...stepKeys]
   const doneCount = allKeys.filter(isTicked).length
+  const isFinished = doneCount === allKeys.length
+  const finishedText =
+    guide.quantity === 1
+      ? `Your ${name} block is finished.`
+      : `All ${guide.quantity} of your ${name} blocks are finished.`
+
+  const toggleTick = (key: string) => {
+    toggle(key)
+    if (!isTicked(key) && doneCount === allKeys.length - 1) setIsCelebrating(true)
+  }
+
+  const sewAgain = () => {
+    clear()
+    setIsCelebrating(false)
+  }
 
   return (
     <div className="mx-auto max-w-5xl px-4 pb-16 sm:px-8">
@@ -71,7 +89,7 @@ function SewingList({ blockId, name, guide, colors }: SewingListProps) {
           <TickRow
             key={cut.id}
             isDone={isTicked(cutKeys[index]!)}
-            onToggle={() => toggle(cutKeys[index]!)}
+            onToggle={() => toggleTick(cutKeys[index]!)}
           >
             <span className="flex items-center gap-4">
               <span
@@ -96,7 +114,7 @@ function SewingList({ blockId, name, guide, colors }: SewingListProps) {
           <TickRow
             key={step.id}
             isDone={isTicked(stepKeys[index]!)}
-            onToggle={() => toggle(stepKeys[index]!)}
+            onToggle={() => toggleTick(stepKeys[index]!)}
           >
             <strong className="block">
               <Fractions>{`${index + 1}. ${step.title}`}</Fractions>
@@ -114,6 +132,31 @@ function SewingList({ blockId, name, guide, colors }: SewingListProps) {
           </TickRow>
         ))}
       </ol>
+
+      {isFinished && (
+        <section
+          aria-label="Finished"
+          className="mt-10 rounded-2xl border border-sage bg-white p-6 text-center"
+        >
+          <h2 className="text-4xl">{finishedText}</h2>
+          <FinishedChoices blockId={blockId} onSewAgain={sewAgain} />
+        </section>
+      )}
+
+      {isCelebrating && (
+        <Dialog title="Congratulations!" onClose={() => setIsCelebrating(false)}>
+          <div className="text-center">
+            <Diagram
+              frame={{ ...guide.picture, labels: [] }}
+              colors={colors}
+              className="mx-auto h-56 max-w-full"
+            />
+            <p className="mt-4 text-2xl font-semibold">{finishedText}</p>
+            <p className="mt-1 text-lg">Every piece is cut and every step is done. Lovely work.</p>
+            <FinishedChoices blockId={blockId} onSewAgain={sewAgain} />
+          </div>
+        </Dialog>
+      )}
     </div>
   )
 }
