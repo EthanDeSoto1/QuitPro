@@ -17,6 +17,7 @@ import {
   SMALLEST_DESIGN,
 } from '../../domain/applique'
 import { makeLetters, makeShape, shapeNames } from '../../domain/appliqueShapes'
+import { plainLetters } from '../../domain/letterStyles'
 import {
   boundsSize,
   isCorner,
@@ -89,6 +90,7 @@ export function DesignEditor({ original }: { original: AppliqueDesign }) {
   const { askToDelete, deleteDialog } = useDeleteDesign(() => void navigate('/applique'))
 
   const [chosenSlot, setChosenSlot] = useState<SlotId>(design.slots[0]!.id)
+  const [letterStyle, setLetterStyle] = useState(plainLetters)
   const [dialog, setDialog] = useState<OpenDialog | null>(null)
   const activeSlot = design.slots.find((slot) => slot.id === chosenSlot) ?? design.slots[0]!
 
@@ -428,8 +430,10 @@ export function DesignEditor({ original }: { original: AppliqueDesign }) {
       )}
       {dialog?.kind === 'letters' && (
         <LettersDialog
-          onAdd={(text, height) => {
-            addAndSelect(makeLetters(text, height, center, activeSlot.id, newId))
+          startStyle={letterStyle}
+          onAdd={(text, style, height) => {
+            setLetterStyle(style)
+            addAndSelect(makeLetters(text, style, height, center, activeSlot.id, newId))
             setDialog(null)
           }}
           onClose={() => setDialog(null)}

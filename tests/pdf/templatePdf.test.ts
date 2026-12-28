@@ -2,6 +2,7 @@ import { decodePDFRawStream, PDFArray, PDFDocument, PDFRawStream } from 'pdf-lib
 import { expect, test } from 'vitest'
 import { newAppliqueDesign } from '../../src/data/records'
 import { makeLetters, makeShape } from '../../src/domain/appliqueShapes'
+import { plainLetters } from '../../src/domain/letterStyles'
 import { transformPiece } from '../../src/domain/applique'
 import { scaleBy } from '../../src/domain/paths'
 import {
@@ -74,7 +75,7 @@ test.each([
 })
 
 test('the placement guide keeps letters readable and lists every piece', async () => {
-  const letters = makeLetters('LL', 2, center, 'A', makeId)
+  const letters = makeLetters('LL', plainLetters, 2, center, 'A', makeId)
   const design = designWith(letters)
   const guide = makePlacementGuide(design, options)
   expect(guide.pieces.map(({ label }) => label)).toEqual(['1a', '1b'])

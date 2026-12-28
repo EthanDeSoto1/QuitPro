@@ -81,6 +81,28 @@ test('draws pieces, cuts a hole and keeps them offline', async ({ page, app, con
   await expect(layers(reopened).getByRole('button')).toHaveCount(3)
 })
 
+test('adds letters in a chosen font and remembers it', async ({ page, app }) => {
+  await openApp(page, app.url)
+  await startDesign(page, 'Name')
+  await button(page, 'Draw').tap()
+  await page.getByRole('button', { name: /Letters$/ }).tap()
+  const fonts = page.getByRole('group', { name: 'Font' })
+  await expect(fonts.getByRole('button')).toHaveCount(7)
+  await expect(fonts.getByRole('button', { name: 'Plain' })).toHaveAttribute('aria-pressed', 'true')
+  await fonts.getByRole('button', { name: 'Cursive' }).tap()
+  await expect(page.getByText('Cursive has thin parts at this size')).toBeVisible()
+  await page.getByLabel('Letters and numbers').fill('Eva')
+  await button(page, 'Add letters').tap()
+  await expect(layers(page).getByRole('button')).toHaveCount(3)
+
+  await button(page, 'Draw').tap()
+  await page.getByRole('button', { name: /Letters$/ }).tap()
+  await expect(fonts.getByRole('button', { name: 'Cursive' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+})
+
 test('traces over a photo', async ({ page, app }) => {
   await openApp(page, app.url)
   await startDesign(page, 'Traced')

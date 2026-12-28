@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest'
 import { newAppliqueDesign, newId } from '../../src/data/records'
 import { duplicatePieces } from '../../src/domain/applique'
 import { makeLetters, makeShape } from '../../src/domain/appliqueShapes'
+import { plainLetters } from '../../src/domain/letterStyles'
 import {
   correctionAfterMeasuring,
   crossesFor,
@@ -44,7 +45,7 @@ describe('templates', () => {
   })
 
   test('mirroring flips the shape, and flipping a mirrored print flips it back', () => {
-    const letter = makeLetters('L', 3, { x: 5, y: 5 }, 'A', newId)
+    const letter = makeLetters('L', plainLetters, 3, { x: 5, y: 5 }, 'A', newId)
     const leftReach = (options: Partial<Parameters<typeof makeTemplates>[1]>) => {
       const template = makeTemplates(designOf(letter), { ...plain, ...options }).templates[0]!
       const top = template.runs.flatMap((run) => run.points).filter((point) => point.y < 1)
@@ -62,7 +63,7 @@ describe('templates', () => {
   })
 
   test('small pieces share pages without touching or leaving the page', () => {
-    const word = makeLetters('Quilts 2026', 2, { x: 5, y: 5 }, 'A', newId)
+    const word = makeLetters('Quilts 2026', plainLetters, 2, { x: 5, y: 5 }, 'A', newId)
     const { templates } = makeTemplates(designOf(word), plain)
     const pages = layOutTemplates(templates, area)
     const placed = pages.flatMap((page) => (page.kind === 'pieces' ? page.items : []))

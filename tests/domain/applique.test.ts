@@ -17,6 +17,7 @@ import {
   withGroups,
 } from '../../src/domain/applique'
 import { makeLetters, makeShape, shapeNames } from '../../src/domain/appliqueShapes'
+import { letterStyles, plainLetters } from '../../src/domain/letterStyles'
 import {
   boundsSize,
   cornerNode,
@@ -63,13 +64,36 @@ describe('starter shapes', () => {
   })
 
   test('letters are as tall as asked, with holes and grouped', () => {
-    const pieces = makeLetters('BOAi', 3, middle, 'A', newId)
+    const pieces = makeLetters('BOAi', plainLetters, 3, middle, 'A', newId)
     expect(pieces.map((piece) => piece.holes.length)).toEqual([2, 1, 1, 0, 0])
     expect(new Set(pieces.map((piece) => piece.groupId)).size).toBe(1)
     expect(boundsSize(piecesBounds([pieces[0]!])).height).toBeCloseTo(3, 1)
-    const o = makeLetters('O', 3, middle, 'A', newId)[0]!
+    const o = makeLetters('O', plainLetters, 3, middle, 'A', newId)[0]!
     expect(isOnPiece(o, middle)).toBe(false)
-    expect(makeLetters('  ', 3, middle, 'A', newId)).toEqual([])
+    expect(makeLetters('  ', plainLetters, 3, middle, 'A', newId)).toEqual([])
+  })
+})
+
+describe.each(letterStyles)('the $name font', (style) => {
+  const characters = Object.keys(plainLetters.shapes)
+
+  test('has every letter, wide enough to sew at its smallest height', () => {
+    expect(Object.keys(style.shapes)).toEqual(characters)
+    const isKnownNarrow = (letter: string) => style.name === 'Storybook' && letter === '7'
+    const narrow = characters.filter((letter) =>
+      kindsOf(...makeLetters(letter, style, style.smallestHeight, middle, 'A', newId)).length > 0,
+    )
+    expect(narrow.filter((letter) => !isKnownNarrow(letter))).toEqual([])
+  })
+
+  test('makes capitals the height asked for and words with few thin overlaps', () => {
+    const [capital] = makeLetters('H', style, 4, middle, 'A', newId)
+    expect(boundsSize(piecesBounds([capital!])).height).toBeCloseTo(4, 0)
+    const mostWarnings = style.name === 'Cursive' ? 1 : 0
+    for (const word of ['Emma', 'Grace', 'Oliver', 'Baby', 'Quilts', 'Love']) {
+      const warnings = kindsOf(...makeLetters(word, style, 4, middle, 'A', newId))
+      expect(warnings.length, word).toBeLessThanOrEqual(mostWarnings)
+    }
   })
 })
 
@@ -119,7 +143,7 @@ describe('editing pieces', () => {
   })
 
   test('groups are chosen and copied together', () => {
-    const pieces = makeLetters('Hi', 2, middle, 'A', newId)
+    const pieces = makeLetters('Hi', plainLetters, 2, middle, 'A', newId)
     const design = addPieces(designOf(box(0, 0, 1, 1)), pieces)
     const ids = withGroups(design.pieces, [pieces[0]!.id])
     expect(ids).toHaveLength(3)
