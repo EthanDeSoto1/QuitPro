@@ -61,7 +61,9 @@ Baby and King do not change. Ethan has not confirmed this yet. To go back to the
 - **Printer correction.** Each measurement is applied on top of the correction already saved, because that is what the measured page was printed with.
 - **Size warnings.** Narrow parts and small overlaps are warnings only. Nothing stops her from printing.
 - **Curve handles** are stored as distances from their point, so moving a point moves its curve too.
-- **Letters** come from the Nunito Sans outlines, which the SIL Open Font License allows. They are stored in `src/domain/letterShapes.json`. Each letter is a normal piece that can be changed.
+- **Letters** come in seven fonts with strokes thick enough to cut and sew. The outlines are stored in `src/domain/letters`, with the SIL Open Font License that allows it. Plain is Nunito Sans, Rounded is Fredoka, Playful is Grandstander, Storybook is Caprasimo, Chunky is Alfa Slab One, Script is Oleo Script and Cursive is Pacifico. Each letter is a normal piece that can be changed, so the font is chosen before the letters are added.
+- **Smallest letter height.** Below each font's `smallestHeight`, some of its letters have parts narrower than ¼", so the app says so. Storybook's 7 stays a little narrow at its ends at any usual size.
+- **Cursive letters overlap** the next letter, so a word looks joined while each letter is still cut on its own. A few pairs overlap less than ¼", and the app marks them.
 - **Photos** are stored as plain bytes, not a `Blob` as in the plan, because Safari cannot always keep a `Blob`. They are made smaller first, up to 1600 pixels.
 - **Repeated pieces.** Two pieces with the same shape and fabric share one template with a higher quantity. The placement guide tells them apart as 1a and 1b.
 - **Placed designs.** A design added to a block uses the block fabric of the same color, or adds a new one. A design added to a quilt keeps its own colors until fabrics are chosen.

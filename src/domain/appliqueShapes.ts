@@ -1,4 +1,4 @@
-import letterShapes from './letterShapes.json'
+import type { LetterStyle } from './letterStyles'
 import {
   boundsCenter,
   boundsOf,
@@ -22,7 +22,6 @@ export type ShapeName =
   | 'star'
 
 type ShapePart = Pick<AppliquePiece, 'nodes' | 'holes'>
-type LetterShape = { width: number; parts: { outline: number[][]; holes: number[][][] }[] }
 
 export const shapeNames: ShapeName[] = [
   'circle',
@@ -39,9 +38,7 @@ export const MOST_LETTERS = 20
 const ROUND = 0.5522847
 const STAR_POINTS = 5
 const STAR_INNER = 0.45
-const LETTER_GAP = 0.06
 const SPACE_WIDTH = 0.35
-const letters = letterShapes as Record<string, LetterShape>
 
 function node(x: number, y: number, into: [number, number], out: [number, number]): PathNode {
   return { x, y, inX: into[0], inY: into[1], outX: out[0], outY: out[1] }
@@ -119,12 +116,9 @@ export function makeShape(
   return asPiece({ nodes, holes: [] }, { name, slotId, groupId: null }, newId)
 }
 
-export function hasLetter(letter: string): boolean {
-  return letter in letters || letter === ' '
-}
-
 export function makeLetters(
   text: string,
+  style: LetterStyle,
   height: number,
   center: Point,
   slotId: SlotId,
@@ -133,7 +127,7 @@ export function makeLetters(
   let position = 0
   const found: { letter: string; part: ShapePart }[] = []
   for (const letter of text) {
-    const shape = letters[letter]
+    const shape = style.shapes[letter]
     if (!shape) {
       position += SPACE_WIDTH
       continue
@@ -154,7 +148,7 @@ export function makeLetters(
     for (const { outline, holes } of shape.parts) {
       found.push({ letter, part: { nodes: toNodes(outline), holes: holes.map(toNodes) } })
     }
-    position += shape.width + LETTER_GAP
+    position += shape.width + style.gap
   }
   if (found.length === 0) return []
 
