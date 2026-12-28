@@ -24,7 +24,7 @@ export function PhotoButton({ label, tone, children, onPhoto }: PhotoButtonProps
       const photo = await photoFromFile(file)
       await onPhoto(photo)
     } catch {
-      showToast('That picture could not be opened. Try a JPEG or PNG.')
+      showToast('That picture could not be opened. Try a JPEG, PNG or HEIC.')
     } finally {
       setIsOpening(false)
     }
@@ -35,7 +35,7 @@ export function PhotoButton({ label, tone, children, onPhoto }: PhotoButtonProps
       <input
         ref={inputRef}
         type="file"
-        accept="image/*"
+        accept="image/*,.heic,.heif"
         aria-label={label}
         className="hidden"
         onChange={(event) => void openFile(event)}

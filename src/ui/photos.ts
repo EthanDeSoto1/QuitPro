@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { findPhoto } from '../data/database'
 import { newPhoto } from '../data/records'
 import type { Photo } from '../domain/types'
+import { isHeic, openHeic } from './heic'
 
 const LONGEST_SIDE = 1600
 const JPEG_QUALITY = 0.85
@@ -29,13 +30,23 @@ async function photoFromCanvas(canvas: HTMLCanvasElement): Promise<Photo> {
   return newPhoto({ bytes: new Uint8Array(await jpeg.arrayBuffer()), width, height })
 }
 
+async function openFile(file: Blob) {
+  try {
+    const image = await openImage(file)
+    return { image, width: image.naturalWidth, height: image.naturalHeight }
+  } catch (error) {
+    if (!(await isHeic(file))) throw error
+    const image = await openHeic(file)
+    return { image, width: image.width, height: image.height }
+  }
+}
+
 export async function photoFromFile(file: Blob): Promise<Photo> {
-  const image = await openImage(file)
-  const { naturalWidth, naturalHeight } = image
-  const scale = Math.min(1, LONGEST_SIDE / Math.max(naturalWidth, naturalHeight))
+  const { image, width, height } = await openFile(file)
+  const scale = Math.min(1, LONGEST_SIDE / Math.max(width, height))
   const canvas = document.createElement('canvas')
-  canvas.width = Math.max(1, Math.round(naturalWidth * scale))
-  canvas.height = Math.max(1, Math.round(naturalHeight * scale))
+  canvas.width = Math.max(1, Math.round(width * scale))
+  canvas.height = Math.max(1, Math.round(height * scale))
   const context = canvas.getContext('2d')!
   context.fillStyle = '#FFFFFF'
   context.fillRect(0, 0, canvas.width, canvas.height)

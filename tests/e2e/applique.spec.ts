@@ -116,6 +116,13 @@ test('traces over a photo', async ({ page, app }) => {
   await expect(page.getByLabel('Photo width')).toBeVisible()
 })
 
+test('traces over an iPhone photo', async ({ page, app }) => {
+  await openApp(page, app.url)
+  await startDesign(page, 'Traced')
+  await page.locator('input[type="file"]').setInputFiles('tests/e2e/fixtures/stripes.heic')
+  await expect(canvasOf(page).locator('image')).toHaveAttribute('href', /^blob:/)
+})
+
 test('places a design on a block and a quilt', async ({ page, app }) => {
   await openApp(page, app.url)
   await startDesign(page, 'Name')
