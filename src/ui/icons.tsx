@@ -65,3 +65,82 @@ export function SettingsIcon() {
     </Icon>
   )
 }
+
+export function BackIcon() {
+  return (
+    <Icon>
+      <path d="M14 5l-7 7 7 7" />
+    </Icon>
+  )
+}
+
+export function UndoIcon() {
+  return (
+    <Icon>
+      <path d="M8 5L4 9l4 4" />
+      <path d="M4 9h10a5.5 5.5 0 0 1 0 11h-4" />
+    </Icon>
+  )
+}
+
+export function RedoIcon() {
+  return (
+    <Icon>
+      <path d="M16 5l4 4-4 4" />
+      <path d="M20 9H10a5.5 5.5 0 0 0 0 11h4" />
+    </Icon>
+  )
+}
+
+export function PlaceIcon() {
+  return (
+    <Icon>
+      <path d="M5 5h14v14H5z" />
+      <path d="M12 9v6M9 12h6" />
+    </Icon>
+  )
+}
+
+export function PaintIcon() {
+  return (
+    <Icon>
+      <path d="M12 3.5c3.5 4.2 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2-5.8 5.5-10z" />
+    </Icon>
+  )
+}
+
+export function EraseIcon() {
+  return (
+    <Icon>
+      <path d="M4 15l9-10 7 6-7.5 8.5H8z" />
+      <path d="M8.5 10l7 6.2" />
+    </Icon>
+  )
+}
+
+export function RotateIcon() {
+  return (
+    <Icon>
+      <path d="M19 12a7 7 0 1 1-2.5-5.4" />
+      <path d="M17 2.5v4.5h-4.5" />
+    </Icon>
+  )
+}
+
+export function FlipIcon() {
+  return (
+    <Icon>
+      <path d="M12 3v18" strokeDasharray="2.5 2.5" />
+      <path d="M9 7v10H3zM15 7v10h6z" />
+    </Icon>
+  )
+}
+
+export function FillRowIcon() {
+  return (
+    <Icon>
+      <path d="M3 8.5h18v7H3z" />
+      <path d="M9 8.5v7M15 8.5v7" />
+    </Icon>
+  )
+}

@@ -4,7 +4,7 @@ import { type CutUse, needsForBlock, planCutting } from '../../src/domain/cuttin
 import { patchArea, patchesForBlock } from '../../src/domain/pieces'
 import type { PiecedBlock } from '../../src/domain/types'
 import expectedResults from './starter-blocks-expected.json'
-import starterBlocks from './starter-blocks.json'
+import starterBlocks from '../../src/features/blocks/starterBlocks.json'
 
 const blocks = starterBlocks as (PiecedBlock & { key: string; name: string })[]
 

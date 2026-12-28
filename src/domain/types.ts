@@ -35,3 +35,46 @@ export type PiecedBlock = {
   slots: BlockSlot[]
   units: Unit[]
 }
+
+export type RecordBase = {
+  id: string
+  createdAt: string
+  updatedAt: string
+  deletedAt: string | null
+  schemaVersion: number
+}
+
+export type AppliquePlacement = {
+  id: string
+  designId: string
+  x: number
+  y: number
+  scale: number
+  rotation: number
+  flipped: boolean
+  slotFabrics: Record<SlotId, string>
+}
+
+export type Block = RecordBase &
+  PiecedBlock & {
+    name: string
+    applique: AppliquePlacement[]
+  }
+
+export type Fabric = RecordBase & {
+  name: string
+  color: string
+  photoId: string | null
+  pixelsPerInch: number | null
+  yardsOwned: number
+  directional: boolean
+}
+
+export type Settings = {
+  usableWidth: Eighths
+  extraPercent: number
+  bindingStrip: Eighths
+  paper: 'letter' | 'a4'
+  printerCorrection: number
+  lastBackupAt: string | null
+}

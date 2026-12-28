@@ -1,14 +1,4 @@
-import { expect, test as base, type Page } from '@playwright/test'
-import { AppServer } from './appServer'
-
-const test = base.extend<{ app: { server: AppServer; url: string } }>({
-  app: async ({}, use) => {
-    const server = new AppServer()
-    const url = await server.start()
-    await use({ server, url })
-    await server.stop()
-  },
-})
+import { expect, test, waitUntilReadyOffline } from './appTest'
 
 const tabs = [
   { name: 'Blocks', path: '/blocks' },
@@ -17,10 +7,6 @@ const tabs = [
   { name: 'Fabric', path: '/fabric' },
   { name: 'Settings', path: '/settings' },
 ]
-
-async function waitUntilReadyOffline(page: Page) {
-  await page.waitForFunction(() => navigator.serviceWorker.controller !== null)
-}
 
 test('opens on Blocks and reaches all five tabs', async ({ page, app }) => {
   await page.goto(app.url)
